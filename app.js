@@ -1178,6 +1178,63 @@ async function showQr() {
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && $("#qr-overlay")) { e.stopImmediatePropagation(); closeQr(); } }, true);
 }
 
+// ---------- バグ報告（左上のボタン。3つの版すべて。本人の要望・2026-11-30） ----------
+// 送り先は Googleフォーム「簡単早押しクイズ バグ報告」。回答はスプレッドシート「簡単早押しクイズ バグ報告（回答）」に入る。
+// 版・画面・端末・そのときの問題・URLは自動で添える（報告する人は内容を書くだけ）。
+const BUG_URL = "https://docs.google.com/forms/d/e/1FAIpQLSd41utFJO-IpSmmZGFOvseQ8iiy61yOEzbKLtA82RIkTN6DfQ/formResponse";
+const BUG_FIELDS = { body: "entry.1221034603", where: "entry.588971532", device: "entry.885368661", question: "entry.1858969264", url: "entry.1758969097", name: "entry.818392278" };
+const EDITION_NAME = { all: "一般版", pokemon: "ポケモン版", stock: "株式版" };
+function closeBug() { const ov = $("#bug-overlay"); if (ov) ov.remove(); }
+function showBug() {
+  if ($("#bug-overlay")) return closeBug();
+  const g = client.game, q = g && g.cur && g.cur.q;
+  const screen = (document.querySelector("#app h2") || {}).textContent || "";
+  const ov = document.createElement("div");
+  ov.id = "bug-overlay";
+  ov.innerHTML = `<div class="qr-box bug-box" role="dialog" aria-label="バグ報告">
+    <button class="sub qr-close" title="閉じる（Esc）">✕</button>
+    <h2>バグを報告する</h2>
+    <p class="muted" style="text-align:left;margin:0 0 8px">表示がおかしい・正解なのに×になった・動かない など、気づいたことを教えてください。今の画面・端末${q ? "・出ていた問題" : ""}は自動で添えます。</p>
+    <textarea id="bug-body" rows="5" maxlength="1000" placeholder="どの画面で・何をしたら・どうなったか"></textarea>
+    <label style="display:block;text-align:left;margin-top:6px">名前（任意）<input type="text" id="bug-name" maxlength="20" value="${esc(profile.name || "")}"></label>
+    <div class="row" style="justify-content:center;margin-top:10px"><button id="bug-send">送信する</button><span id="bug-msg" class="muted"></span></div>
+  </div>`;
+  document.body.appendChild(ov);
+  ov.onclick = (e) => { if (e.target === ov) closeBug(); };
+  ov.addEventListener("keydown", (e) => { if (e.key !== "Escape") e.stopPropagation(); }); // 入力中に早押しのキー操作が動かないように
+  ov.querySelector(".qr-close").onclick = closeBug;
+  $("#bug-body").focus();
+  $("#bug-send").onclick = async () => {
+    const msg = (t) => ($("#bug-msg").textContent = t);
+    const body = $("#bug-body").value.trim();
+    if (!body) return msg("内容を書いてください");
+    const d = {
+      body,
+      where: `${EDITION_NAME[EDITION]}／${screen}${g && !g.over ? "（ゲーム中）" : ""}`,
+      device: `${navigator.userAgent} ／ 画面 ${innerWidth}×${innerHeight}`,
+      question: q ? `${q.id}：${q.text}（答え：${q.answer}）` : "",
+      url: `${location.href} ／ ${new Date().toLocaleString("ja-JP")}`,
+      name: $("#bug-name").value.trim(),
+    };
+    const form = new URLSearchParams();
+    for (const [k, f] of Object.entries(BUG_FIELDS)) form.append(f, d[k]);
+    $("#bug-send").disabled = true; msg("送信中…");
+    try {
+      await fetch(BUG_URL, { method: "POST", mode: "no-cors", body: form });
+      msg("送信しました。ありがとうございます！");
+      $("#bug-body").value = "";
+    } catch (e) { msg("送信できませんでした：" + e.message); }
+    $("#bug-send").disabled = false;
+  };
+}
+{
+  const btn = document.createElement("button");
+  btn.id = "bug-btn"; btn.type = "button"; btn.title = "バグを報告する"; btn.textContent = "🐞 バグ報告";
+  btn.onclick = showBug;
+  $("#qr-btn").after(btn);
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && $("#bug-overlay")) { e.stopImmediatePropagation(); closeBug(); } }, true);
+}
+
 // ---------- 画面: 部屋（設定） ----------
 function renderLobby() {
   stopAll();
