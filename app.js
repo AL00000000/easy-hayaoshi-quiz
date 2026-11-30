@@ -363,6 +363,9 @@ const stopSpeak = () => { if ("speechSynthesis" in window) speechSynthesis.cance
 
 // ===================== 部屋（ホスト側のロジック） =====================
 // ホストのブラウザが審判役。オンライン時は PeerJS（WebRTC）で他の参加者とつなぐ。
+// ランクマッチ（簡易版・2026-11-30 本人指定）：相手探しも対戦も PeerJS。決まった部屋の名前（ehq-rk-版-番号）を1番から順に試し、
+// だれもいなければ自分が立てて待つ・いれば入る・満員かゲーム中なら次の番号へ。部屋を立てる人は選べない（先に来た人）
+const RANKED_MAX = 4, RANKED_MIN_MS = 100, RANKED_MAX_DELTA = 32;
 const COLLECT_MS = 150; // 最初の押下から、ほぼ同時の押下を集める猶予（押した時刻は各自の画面基準で比較）
 class Host {
   constructor(online) {
@@ -382,14 +385,15 @@ class Host {
     if (on) this.timers.pause(); else this.timers.resume();
     this.broadcast({ t: "pause", on, by: nameOfPlayer(this.players, by) });
   }
-  open(onReady, onError) {
+  open(onReady, onError, fixedId) {
     if (!this.online) { onReady(null); return; }
     if (typeof Peer === "undefined") { onError("通信ライブラリ（PeerJS）を読み込めませんでした"); return; }
-    const code = String(Math.floor(10000 + Math.random() * 90000));
-    this.peer = new Peer("ehq-" + code);
+    const code = fixedId ? "" : String(Math.floor(10000 + Math.random() * 90000));
+    this.peer = new Peer(fixedId || "ehq-" + code);
     this.peer.on("open", () => { this.code = code; onReady(code); });
     this.peer.on("error", (e) => {
-      if (e.type === "unavailable-id") { this.peer.destroy(); this.open(onReady, onError); }
+      if (e.type === "unavailable-id" && fixedId) { this.peer.destroy(); onError("taken"); } // ランクマッチ：同じ部屋の名前を先に取られた
+      else if (e.type === "unavailable-id") { this.peer.destroy(); this.open(onReady, onError); }
       else onError("通信エラー: " + e.type);
     });
     this.peer.on("connection", (conn) => {
@@ -399,11 +403,12 @@ class Host {
   }
   broadcast(m) { for (const c of this.conns.values()) { try { c.send(m); } catch {} } client.onMsg(m); }
   sendTo(pid, m) { if (pid === profile.id) client.onMsg(m); else { const c = this.conns.get(pid); if (c) try { c.send(m); } catch {} } }
-  lobby() { this.broadcast({ t: "lobby", players: this.players, settings: this.settings, code: this.code, hostId: profile.id, inGame: this.inGame }); }
+  lobby() { this.broadcast({ t: "lobby", players: this.players, settings: this.settings, code: this.code, hostId: profile.id, inGame: this.inGame, ranked: !!this.ranked }); }
   handle(conn, m) {
     const pid = conn ? conn.pid : profile.id;
     if (m.t === "join") {
       if (this.inGame) { conn && conn.send({ t: "reject", reason: "ゲーム中のため入れません。終わるまでお待ちください。" }); return; }
+      if (this.ranked && conn && (this.players.length >= RANKED_MAX || this.finished)) { conn.send({ t: "reject", reason: "この部屋は満員でした", full: true }); return; }
       const p = { id: m.id, name: String(m.name).slice(0, 16), rating: Number(m.rating) || 1000 };
       this.players = this.players.filter((x) => x.id !== p.id).concat(p);
       if (conn) { conn.pid = p.id; this.conns.set(p.id, conn); }
@@ -463,6 +468,7 @@ class Host {
   onBuzz(pid, elapsed, charIdx) {
     const c = this.cur;
     if (!c || c.closed || this.paused || c.buzzes.some((b) => b.pid === pid)) return;
+    if (this.ranked && !(elapsed >= RANKED_MIN_MS)) return; // ランクマッチ：問題文が出てから0.1秒未満の押下（人の反応では無理）や、数字でない申告は捨てる
     if (this.settings.mode === 1 && c.rights.length) { this.sendTo(pid, { t: "noright" }); return; }
     c.buzzes.push({ pid, elapsed, charIdx, done: false });
     if (!c.batch) c.batch = setTimeout(() => this.assign(), COLLECT_MS);
@@ -484,6 +490,7 @@ class Host {
     const c = this.cur;
     if (!c || c.closed || !c.rights.includes(pid) || c.results[pid]) return;
     const b = c.buzzes.find((x) => x.pid === pid), len = qUnits(c.q).length;
+    if (this.ranked && ok && !judgeText(c.q, text)) ok = false; // ランクマッチ：「正解」の申告も、部屋を立てた側で答えを判定し直す
     c.results[pid] = { ok, text, pos: b && len ? Math.min(1, Number(b.charIdx) / len) : null };
     if (text === "（パス）" && !this.online && !this.daily) c.passed = true;
     this.broadcast({ t: "answered", pid, ok, text });
@@ -532,6 +539,7 @@ class Host {
   }
   finish() {
     this.inGame = false;
+    this.finished = true; // ランクマッチ：終わった部屋には新しい人を入れない（次の番号の部屋を探してもらう）
     this.paused = false;
     // レーティングはランクマッチだけで動かす（2026-11-30 本人指定）。ランクマッチはまだ無いので、今はどの対戦でも変動しない
     const ranked = !!this.ranked;
@@ -748,10 +756,10 @@ const client = {
 };
 const handlers = {
   lobby(m) {
-    Object.assign(client, { players: m.players, settings: m.settings, code: m.code, hostId: m.hostId });
+    Object.assign(client, { players: m.players, settings: m.settings, code: m.code, hostId: m.hostId, ranked: !!m.ranked });
     if ((!client.game || client.game.over) && !client.daily) renderLobby();
   },
-  reject(m) { alert(m.reason); leaveRoom(); },
+  reject(m) { if (client.rankedRetry) { const f = client.rankedRetry; client.rankedRetry = null; if (client.peer) client.peer.destroy(); Object.assign(client, { conn: null, peer: null }); return f(); } alert(m.reason); leaveRoom(); },
   players(m) { client.players = m.players; drawScoreboard(); },
   start(m) {
     client.game = { total: m.total, players: m.players, settings: m.settings, roomRank: m.roomRank, scores: {}, over: false, myResults: {}, qs: [] };
@@ -1007,11 +1015,12 @@ function renderHome() {
   <div class="card">
     <h2>名前</h2>
     <div class="row"><input type="text" id="name" maxlength="16" value="${esc(profile.name)}"> <button class="sub" id="save-name">保存</button></div>
-    <p class="muted">ランク <span class="rank">${rankOf(profile.rating)}</span> レーティング ${Math.round(profile.rating)}（ランクマッチでだけ変動。ランクマッチは準備中）</p>
+    <p class="muted">ランク <span class="rank">${rankOf(profile.rating)}</span> レーティング ${Math.round(profile.rating)}（ランクマッチでだけ変動）</p>
   </div>
   <div class="card">
     <h2>遊ぶ</h2>
     <div class="row">
+      <button id="ranked" class="ranked-btn">⚔ ランクマッチ</button>
       <button id="solo">ひとりで練習</button>
       <button id="create">部屋を立てる</button>
       <input type="text" id="code" placeholder="部屋番号（5桁）" maxlength="5" size="10" inputmode="numeric">
@@ -1023,6 +1032,7 @@ function renderHome() {
   <p class="muted" style="text-align:center"><a href="${BASE}privacy.html">プライバシーポリシー</a></p>`;
   $("#save-name").onclick = () => { profile.name = $("#name").value.trim() || profile.name; saveProfile(); };
   $("#solo").onclick = () => { client.daily = null; createRoom(false); };
+  $("#ranked").onclick = () => (typeof startRanked === "function" ? startRanked() : alert("読み込み中です。少し待ってからもう一度押してください"));
   $(`#daily-${EDITION}`).onclick = () => startDaily(EDITION);
   $("#create").onclick = () => { client.daily = null; createRoom(true); };
   $("#join").onclick = () => joinRoom($("#code").value.trim());
@@ -1093,27 +1103,32 @@ function createRoom(online) {
     }
   }, (err) => { alert(err); leaveRoom(); });
 }
-function joinRoom(code) {
-  if (!/^\d{5}$/.test(code)) { alert("部屋番号は5桁の数字です"); return; }
+function joinRoom(code, onFail) {
+  const full = code.startsWith("ehq-"); // ランクマッチは部屋の名前をそのまま渡す
+  if (!full && !/^\d{5}$/.test(code)) { alert("部屋番号は5桁の数字です"); return; }
   if (typeof Peer === "undefined") { alert("通信ライブラリ（PeerJS）を読み込めませんでした"); return; }
   client.isHost = false;
-  app.innerHTML = `<div class="card">部屋 ${esc(code)} に接続しています…</div>`;
+  app.innerHTML = full ? `<div class="card"><h2>ランクマッチ</h2><p>相手を探しています…</p></div>` : `<div class="card">部屋 ${esc(code)} に接続しています…</div>`;
   const peer = new Peer();
   client.peer = peer;
   peer.on("open", () => {
-    const conn = peer.connect("ehq-" + code, { reliable: true });
+    const conn = peer.connect(full ? code : "ehq-" + code, { reliable: true });
     client.conn = conn;
     conn.on("open", () => conn.send({ t: "join", id: profile.id, name: profile.name, rating: profile.rating }));
     conn.on("data", (m) => client.onMsg(m));
     conn.on("close", () => { if (client.conn !== conn) return; alert("部屋との接続が切れました"); leaveRoom(); });
   });
-  peer.on("error", (e) => { alert(e.type === "peer-unavailable" ? "その部屋は見つかりませんでした" : "通信エラー: " + e.type); leaveRoom(); });
+  peer.on("error", (e) => {
+    if (onFail) { peer.destroy(); client.peer = null; return onFail(e); } // ランクマッチ：入れなかったら次の部屋か、自分が部屋を立てる
+    alert(e.type === "peer-unavailable" ? "その部屋は見つかりませんでした" : "通信エラー: " + e.type); leaveRoom();
+  });
 }
 function leaveRoom() {
   stopAll();
+  if (typeof rankedCleanup === "function") rankedCleanup();
   if (client.host) client.host.close();
   if (client.peer) client.peer.destroy();
-  Object.assign(client, { host: null, conn: null, peer: null, isHost: false, game: null, paused: false, daily: null });
+  Object.assign(client, { host: null, conn: null, peer: null, isHost: false, game: null, paused: false, daily: null, ranked: false, rankedRetry: null });
   drawPause();
   renderHome();
 }
@@ -1279,6 +1294,7 @@ function showBug() {
 // ---------- 画面: 部屋（設定） ----------
 function renderLobby() {
   stopAll();
+  if (client.ranked) return renderRankedWait();
   const s = client.settings;
   const solo = client.isHost && !client.host.online;
   const dis = client.isHost ? "" : "disabled";
@@ -1755,7 +1771,7 @@ function onEnd(m) {
   g.endLog = m.log;
   const solo = m.players.length < 2;
   const rated = !!m.ranked && !solo; // レーティングはランクマッチだけで動く（古いホストから deltas が届いても使わない）
-  const myDelta = rated ? m.deltas[profile.id] || 0 : 0;
+  const myDelta = rated ? Math.max(-RANKED_MAX_DELTA, Math.min(RANKED_MAX_DELTA, eloDeltas(m.players, m.scores)[profile.id] || 0)) : 0; // 部屋を立てた人から届く値は使わず、点数から自分で計算する
   if (rated) { profile.rating += myDelta; profile.games = (profile.games || 0) + 1; saveProfile(); }
   const ranking = m.players.slice().sort((a, b) => (m.scores[b.id] || 0) - (m.scores[a.id] || 0));
   const dailyHTML = client.daily ? dailyResultHTML(m) : "";
@@ -1776,7 +1792,7 @@ function onEnd(m) {
         <div class="row"><input type="text" class="boo-text" maxlength="200" placeholder="具体的に（例：○○も正解になる）" style="flex:1;min-width:200px"><button class="sub boo-send">理由を送る</button><span class="muted boo-sent"></span></div>
       </div></td></tr>`; }).join("")}</table>
   </div>
-  <div class="row">${client.daily ? `<button id="leave">トップに戻る</button>` : `${client.isHost ? `<button id="again">部屋に戻る</button>` : `<span class="muted">部屋を立てた人が戻るのを待っています</span>`}<button class="sub" id="leave">部屋を出る</button>`}</div>`;
+  <div class="row">${client.ranked ? `<button id="again-ranked">もう一度ランクマッチ</button><button class="sub" id="leave">トップに戻る</button>` : client.daily ? `<button id="leave">トップに戻る</button>` : `${client.isHost ? `<button id="again">部屋に戻る</button>` : `<span class="muted">部屋を立てた人が戻るのを待っています</span>`}<button class="sub" id="leave">部屋を出る</button>`}</div>`;
   bindDailyShare();
   for (const b of document.querySelectorAll(".boo")) b.onclick = () => client.send({ t: "boo", qid: b.dataset.q, on: !g.myBoos.has(b.dataset.q) });
   for (const f of document.querySelectorAll(".boo-form")) {
@@ -1790,6 +1806,7 @@ function onEnd(m) {
   }
   $("#leave").onclick = leaveRoom;
   if (client.isHost && $("#again")) $("#again").onclick = () => client.host.lobby();
+  if ($("#again-ranked")) $("#again-ranked").onclick = () => { leaveRoom(); startRanked(); };
 }
 function drawBooButtons() {
   const g = client.game;
@@ -1850,3 +1867,85 @@ document.addEventListener("keydown", (e) => {
 drawMe();
 applyMovesModeLook();
 renderHome();
+
+// ===================== ランクマッチ（簡易版・2026-11-30 本人指定） =====================
+// 相手探し：部屋の名前「ehq-rk-版-番号」を1番から順に試す。だれもいなければ自分が立てて待つ／いれば入る／満員・ゲーム中なら次の番号。
+// 2人そろったら10秒待って（最大4人。4人なら2秒）自動で始まる。90秒だれも来なければやめる。
+// 設定は全員同じ（方式1・10問・ふつうの速さ・ひらがな4択・その版の全ジャンル）。
+// ズル対策（簡易）：0.1秒未満の押下は捨てる／「正解」の申告は部屋を立てた側で判定し直す／レーティングは各自が点数から計算し±32に収める。
+// 本格的なズル対策（問題と答えをサーバーが持つ・判定をサーバーでする）は、人が集まってから（本人と相談済み）。
+const RK = { startTimer: null, waitTimer: null, tick: null, startAt: 0, deadline: 0 };
+const RANKED_SLOTS = 30, RANKED_WAIT_SEC = 90, RANKED_FILL_SEC = 10;
+const rankedSlotId = (i) => `ehq-rk-${EDITION}-${i}`;
+function rankedSettings() {
+  return { ...defaultSettings(), mode: 1, input: "choice", count: 10, charMs: 120, tts: false, pstats: "off", pfocus: "normal", genre: EDITION, scope: "all", reviewOn: false };
+}
+function rankedCleanup() {
+  clearTimeout(RK.startTimer); clearTimeout(RK.waitTimer); clearInterval(RK.tick);
+  Object.assign(RK, { startTimer: null, waitTimer: null, tick: null });
+}
+function startRanked() {
+  stopAll();
+  if (typeof Peer === "undefined") { alert("通信ライブラリ（PeerJS）を読み込めませんでした"); return; }
+  app.innerHTML = `<div class="card"><h2>ランクマッチ</h2><p>相手を探しています…</p></div>`;
+  rankedTry(1, 0);
+}
+// i 番の部屋に入ってみる。いなければ立てる。満員・ゲーム中なら次の番号
+function rankedTry(i, races) {
+  if (i > RANKED_SLOTS) { leaveRoom(); alert("ランクマッチの部屋がいっぱいです。少し待ってからもう一度お試しください。"); return; }
+  client.daily = null; client.ranked = true;
+  client.rankedRetry = () => rankedTry(i + 1, 0); // 満員・ゲーム中で断られたら次へ
+  joinRoom(rankedSlotId(i), (e) => {
+    client.rankedRetry = null;
+    if (e && e.type === "peer-unavailable") rankedHost(i, races);
+    else rankedTry(i + 1, 0);
+  });
+}
+function rankedHost(i, races) {
+  client.daily = null; client.ranked = true; client.rankedRetry = null;
+  client.isHost = true;
+  client.host = new Host(true);
+  client.host.ranked = true;
+  client.host.settings = rankedSettings();
+  client.host.open(() => {
+    RK.deadline = Date.now() + RANKED_WAIT_SEC * 1000;
+    RK.waitTimer = setTimeout(() => {
+      if (client.host && !client.host.inGame && client.host.players.length < 2) {
+        leaveRoom();
+        app.insertAdjacentHTML("afterbegin", `<div class="card"><p class="result-ng">ランクマッチの相手が見つかりませんでした。時間をおいて、もう一度お試しください。</p></div>`);
+      }
+    }, RANKED_WAIT_SEC * 1000);
+    client.host.handle(null, { t: "join", id: profile.id, name: profile.name, rating: profile.rating });
+  }, (err) => {
+    client.host = null; client.isHost = false;
+    if (err === "taken" && races < 3) return rankedTry(i, races + 1); // ほぼ同時に別の人が立てた：その部屋に入り直す
+    alert(err === "taken" ? "相手探しに失敗しました。もう一度お試しください。" : err); leaveRoom();
+  }, rankedSlotId(i));
+}
+// 待っている画面（部屋を立てた人も、入った人も）。人数がそろったら、部屋を立てた人の画面が自動で始める
+function renderRankedWait() {
+  const n = client.players.length;
+  app.innerHTML = `<div class="card">
+    <h2>⚔ ランクマッチ</h2>
+    <div class="players">${client.players.map((p) => `<span>${esc(p.name)} <span class="rank">${rankOf(p.rating)}</span> ${Math.round(p.rating)}</span>`).join("")}</div>
+    <p id="rk-status">${n < 2 ? "相手を待っています…" : "まもなく始まります…"}</p>
+    <p class="muted">ルールは全員同じ：最初に押した1人だけが答える・10問・ひらがな4択。勝ち負けでレーティングが変わります（1回で最大±32）。</p>
+    <div class="row"><button class="sub" id="leave">やめる</button></div>
+  </div>`;
+  $("#leave").onclick = leaveRoom;
+  clearInterval(RK.tick);
+  if (!client.isHost || !client.host) return;
+  const h = client.host;
+  if (n >= 2 && (!RK.startTimer || n >= RANKED_MAX)) {
+    clearTimeout(RK.startTimer);
+    RK.startAt = Math.min(RK.startAt && RK.startTimer ? RK.startAt : Infinity, Date.now() + (n >= RANKED_MAX ? 2 : RANKED_FILL_SEC) * 1000);
+    RK.startTimer = setTimeout(() => {
+      RK.startTimer = null;
+      if (!client.host || client.host.inGame || client.host.players.length < 2) return;
+      clearTimeout(RK.waitTimer); clearInterval(RK.tick);
+      h.start();
+    }, RK.startAt - Date.now());
+  } else if (n < 2 && RK.startTimer) { clearTimeout(RK.startTimer); RK.startTimer = null; RK.startAt = 0; }
+  if (RK.startTimer) RK.tick = setInterval(() => { const el = $("#rk-status"); if (el) el.textContent = `あと ${Math.max(0, Math.ceil((RK.startAt - Date.now()) / 1000))} 秒で始まります（最大${RANKED_MAX}人）`; }, 250);
+  else RK.tick = setInterval(() => { const el = $("#rk-status"); if (el) el.textContent = `相手を待っています…（あと ${Math.max(0, Math.ceil((RK.deadline - Date.now()) / 1000))} 秒）`; }, 500);
+}

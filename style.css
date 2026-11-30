@@ -120,3 +120,6 @@ body.moves-mode header h1 a::after { content: "⚔ わざ・道具モード"; ma
 #install-btn:hover { filter: brightness(1.07); }
 #install-overlay { position: fixed; inset: 0; background: rgba(0,0,0,.55); display: flex; align-items: center; justify-content: center; z-index: 100; padding: 16px; }
 .install-steps { text-align: left; margin: 0; padding-left: 1.4em; line-height: 1.7; }
+/* ランクマッチのボタン */
+.ranked-btn { background: #8e2de2; }
+.ranked-btn:hover { filter: brightness(1.1); }
