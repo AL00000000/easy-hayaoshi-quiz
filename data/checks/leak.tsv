@@ -6558,7 +6558,6 @@ id	指紋	機械	目視	日付	メモ
 27_ent_chara-141	4cc5d48711	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 27_ent_chara-142	005fdca423	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 27_ent_chara-144	847c7165fc	ok	ok	2026-11-30	Claude目視
-27_ent_chara-145	54f29147c4	ok	ok	2026-12-01	声優名・答えは問題文に出ていない
 27_ent_chara-146	c794d29a2e	ok	ok	2026-12-01	声優名・答えは問題文に出ていない
 28_tanjouseki-001	f2b267b6c7	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 28_tanjouseki-002	7a0ff9c050	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
@@ -7293,8 +7292,9 @@ hard_26_hokyo_hard-071	c63b1bdc28	ok	ok	2026-11-30	Claude目視
 hard_26_hokyo_hard-072	3941135c12	ok	ok	2026-12-01	
 hard_26_hokyo_hard-073	8d0e42b872	ok	ok	2026-12-01	
 hard_26_hokyo_hard-074	00ccf82255	ok	ok	2026-12-01	声優名・答えは問題文に出ていない
-hard_26_hokyo_hard-075	309637e120	ok	ok	2026-12-01	声優名・答えは問題文に出ていない
-hard_26_hokyo_hard-076	56d230bb6e	ok	ok	2026-12-01	声優名・答えは問題文に出ていない
+hard_26_hokyo_hard-075	cae5b2fefa	ok	ok	2026-12-01	
+hard_26_hokyo_hard-076	f2158e7985	ok	ok	2026-12-01	
+hard_26_hokyo_hard-077	a482f17045	ok	ok	2026-12-01	
 hard_26_zatsugaku_hard-001	3a9eefb25d	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 hard_26_zatsugaku_hard-002	4bc5ba9e18	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 hard_26_zatsugaku_hard-003	82d1022d7a	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
