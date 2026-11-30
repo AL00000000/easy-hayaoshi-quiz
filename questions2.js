@@ -115,7 +115,7 @@ window.QUESTIONS.push(
   { id: "gk-everest", genre: "地理", text: "ネパールと中国の国境にそびえる、標高約8849メートルの世界最高峰は何でしょう？", answer: "エベレスト", reading: "えべれすと", accept: ["チョモランマ", "サガルマータ", "エヴェレスト"] },
   { id: "gk-canberra", genre: "地理", text: "シドニーとメルボルンの間に計画的につくられた、オーストラリアの首都はどこでしょう？", answer: "キャンベラ", reading: "きゃんべら", accept: [] },
   { id: "gk-ottawa", genre: "地理", text: "トロントやバンクーバーではない、カナダの首都はどこでしょう？", answer: "オタワ", reading: "おたわ", accept: [] },
-  { id: "gk-france", genre: "歴史", text: "アメリカ独立100周年を記念して、ニューヨークの「自由の女神」を贈った国はどこでしょう？", answer: "フランス", reading: "ふらんす", accept: [] },
+  { id: "gk-france", genre: "歴史", text: "アメリカ独立100周年を記念して、ニューヨークの「自由の女神」を贈った国はどこでしょう？", variants: [{"text": "アメリカ独立100周年を記念して、ニューヨークの「自由の女神」を贈った国はどこでしょう？"}, {"text": "青・白・赤の3色を旗ざお側から順に縦に並べた三色旗を国旗とする、首都がパリの国はどこでしょう？"}], answer: "フランス", reading: "ふらんす", accept: [] },
   { id: "gk-truffle", genre: "食べ物", text: "キャビア、フォアグラと並んで「世界三大珍味」に数えられる、香り高いキノコは何でしょう？", answer: "トリュフ", reading: "とりゅふ", accept: [] },
   { id: "gk-kiji", genre: "動物", text: "昔話『桃太郎』でイヌ・サルとともにお供をする、日本の国鳥は何でしょう？", answer: "キジ", reading: "きじ", accept: ["雉", "雉子"] },
   { id: "gk-geshi", genre: "科学", text: "毎年6月21日ごろにあたる、北半球で1年のうち昼の時間がいちばん長い日を何というでしょう？", answer: "夏至", reading: "げし", accept: [] },
