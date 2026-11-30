@@ -419,7 +419,7 @@ id	指紋	機械	目視	日付	メモ
 03_world-005	8f78ca4552	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 03_world-006	e50871466f	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 03_world-007	b480c26984	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
-03_world-008	3d5f6697ea	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
+03_world-008	8e39d22fc0	ok	未	2026-12-01	
 03_world-009	1c160fd080	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 03_world-010	4b5bde405a	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 03_world-011	8e9487f348	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
@@ -495,19 +495,19 @@ id	指紋	機械	目視	日付	メモ
 03_world-081	2730b7eaaa	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 03_world-082	326bd23c20	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 03_world-083	f24b6463f4	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
-03_world-084	8e7ba03b3b	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
+03_world-084	3160a9527a	ok	未	2026-12-01	
 03_world-085	51890b5ba8	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 03_world-086	59131f4693	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 03_world-087	9344e96937	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 03_world-088	23657ef99f	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
-03_world-089	76a1e8e9d0	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
+03_world-089	ab11eb41a1	ok	未	2026-12-01	
 03_world-090	3667c82960	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 03_world-091	5f2fea78e9	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 03_world-092	c0a95c574d	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 03_world-093	9291836f1d	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
-03_world-094	4e6e6a4bca	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
+03_world-094	b1e9b87e6f	ok	未	2026-12-01	
 03_world-095	7b9b0995d7	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
-03_world-096	9abfc5143c	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
+03_world-096	60d40d714c	ok	未	2026-12-01	
 03_world-097	54e25229db	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 03_world-098	5363b37ca1	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 03_world-099	30a1bf264b	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
@@ -920,7 +920,7 @@ id	指紋	機械	目視	日付	メモ
 05_more-114	c3527d6c08	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 05_more-115	f8dec09d77	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 05_more-116	a6909d18db	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
-05_more-117	a0b60a7812	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
+05_more-117	45504904ed	ok	未	2026-12-01	
 05_more-118	3ed3929a51	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 05_more-119	341f9b8823	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 05_more-120	1e3dc56cfd	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
@@ -3184,7 +3184,7 @@ id	指紋	機械	目視	日付	メモ
 20_ippan_a-021	13880423cd	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 20_ippan_a-022	f5ab0c22a1	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 20_ippan_a-023	953f8b5139	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
-20_ippan_a-024	97bd931d3b	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
+20_ippan_a-024	67f68edfc9	ok	未	2026-12-01	
 20_ippan_a-025	895a9bfd96	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 20_ippan_a-026	b1ea43d9e9	ok	ok	2026-11-30	AI仕分けで、わざと簡単・定義の説明として残す
 20_ippan_a-027	1d30e491df	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
@@ -3708,7 +3708,7 @@ id	指紋	機械	目視	日付	メモ
 24_gakkou-405	71cf11b519	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 24_gakkou-406	ef2850a313	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 24_gakkou-407	b19727fee8	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
-24_gakkou-408	cb5a9bd1c2	ok	ok	2026-11-30	AI仕分けで答えもれを直した
+24_gakkou-408	8b07b4d5ed	ok	未	2026-12-01	
 24_gakkou-409	e140e07742	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 24_gakkou-410	9f09c29b79	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 24_gakkou-411	4fcd1af5b1	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
@@ -4552,6 +4552,40 @@ id	指紋	機械	目視	日付	メモ
 30_kiriguchi-037	f68b91f403	ok	未	2026-12-01	
 30_kiriguchi-038	d0c2911736	ok	未	2026-12-01	
 30_kiriguchi-039	5567cc36b4	ok	未	2026-12-01	
+30_kiriguchi-040	742438b6cf	ok	未	2026-12-01	
+30_kiriguchi-041	37aeccb826	ok	未	2026-12-01	
+30_kiriguchi-042	68316d7975	ok	未	2026-12-01	
+30_kiriguchi-043	ba6e1cc00b	ok	未	2026-12-01	
+30_kiriguchi-044	a9f4813d90	ok	未	2026-12-01	
+30_kiriguchi-045	0a365ea1a9	ok	未	2026-12-01	
+30_kiriguchi-046	3fd7d68fe6	ok	未	2026-12-01	
+30_kiriguchi-047	e501397ac8	ok	未	2026-12-01	
+30_kiriguchi-048	a160560425	ok	未	2026-12-01	
+30_kiriguchi-049	dba5ba3953	ok	未	2026-12-01	
+30_kiriguchi-050	bd33e8688c	ok	未	2026-12-01	
+30_kiriguchi-051	17d822b7b0	ok	未	2026-12-01	
+30_kiriguchi-052	609876b898	ok	未	2026-12-01	
+30_kiriguchi-053	ed6603839b	ok	未	2026-12-01	
+30_kiriguchi-054	de74288900	ok	未	2026-12-01	
+30_kiriguchi-055	bd83df2b83	ok	未	2026-12-01	
+30_kiriguchi-056	9f01b6f846	ok	未	2026-12-01	
+30_kiriguchi-057	93040ec201	ok	未	2026-12-01	
+30_kiriguchi-058	409e9fe333	ok	未	2026-12-01	
+30_kiriguchi-059	f86e1414dd	ok	未	2026-12-01	
+30_kiriguchi-060	4449138cf6	ok	未	2026-12-01	
+30_kiriguchi-061	4d29bac4f2	ok	未	2026-12-01	
+30_kiriguchi-062	3bf278c3b4	ok	未	2026-12-01	
+30_kiriguchi-063	0e87de8af4	ok	未	2026-12-01	
+30_kiriguchi-064	ad6eb13720	ok	未	2026-12-01	
+30_kiriguchi-065	2b90f8e0fd	ok	未	2026-12-01	
+30_kiriguchi-066	7f6e29714e	ok	未	2026-12-01	
+30_kiriguchi-067	c9605bc3ad	ok	未	2026-12-01	
+30_kiriguchi-068	f232c4ecde	ok	未	2026-12-01	
+30_kiriguchi-069	4719eaf673	ok	未	2026-12-01	
+30_kiriguchi-070	ae029fbd03	ok	未	2026-12-01	
+30_kiriguchi-071	ae36ef8716	ok	未	2026-12-01	
+30_kiriguchi-072	c5acaf56b1	ok	未	2026-12-01	
+30_kiriguchi-073	d21021dc61	ok	未	2026-12-01	
 an-dokin	f62d91729f	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 an-jam	8579686abe	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 an-masuo	dd2df1f73b	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
@@ -5315,6 +5349,23 @@ hard_30_kiriguchi_hard-006	e2caca4be7	ok	未	2026-12-01
 hard_30_kiriguchi_hard-007	5577a4f57a	ok	未	2026-12-01	
 hard_30_kiriguchi_hard-008	d6c26daf38	ok	未	2026-12-01	
 hard_30_kiriguchi_hard-009	8fb9366354	ok	未	2026-12-01	
+hard_30_kiriguchi_hard-010	1de2de3b79	ok	未	2026-12-01	
+hard_30_kiriguchi_hard-011	974eefbfbb	ok	未	2026-12-01	
+hard_30_kiriguchi_hard-012	9e1d07107c	ok	未	2026-12-01	
+hard_30_kiriguchi_hard-013	f1a3f839fd	ok	未	2026-12-01	
+hard_30_kiriguchi_hard-014	23dfc13893	ok	未	2026-12-01	
+hard_30_kiriguchi_hard-015	b7f429fd86	ok	未	2026-12-01	
+hard_30_kiriguchi_hard-016	c48fca1767	ok	未	2026-12-01	
+hard_30_kiriguchi_hard-017	64bfc4b782	ok	未	2026-12-01	
+hard_30_kiriguchi_hard-018	df5d0bf6e3	ok	未	2026-12-01	
+hard_30_kiriguchi_hard-019	1ef2073630	ok	未	2026-12-01	
+hard_30_kiriguchi_hard-020	3b0465b015	ok	未	2026-12-01	
+hard_30_kiriguchi_hard-021	4d97ec5238	ok	未	2026-12-01	
+hard_30_kiriguchi_hard-022	04de9743e1	ok	未	2026-12-01	
+hard_30_kiriguchi_hard-023	f473768411	ok	未	2026-12-01	
+hard_30_kiriguchi_hard-024	6bcf3b72a7	ok	未	2026-12-01	
+hard_30_kiriguchi_hard-025	0607959183	ok	未	2026-12-01	
+hard_30_kiriguchi_hard-026	11da46bc15	ok	未	2026-12-01	
 hh-gon	e10675fbca	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 hh-hisoka	5b848f2bcd	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 hh-killua	a6bf0528ac	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
