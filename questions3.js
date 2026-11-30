@@ -7592,6 +7592,7 @@ window.QUESTIONS.push(
   {"id": "32_songs-076", "genre": "音楽", "text": "「TRUE BLUE」「ROSIER」「I for You」などのヒット曲で知られる日本のロックバンドは何でしょう？", "answer": "LUNA SEA", "reading": "るなしー", "accept": ["ルナシー"], "added": "2026-12-01"},
   {"id": "32_songs-077", "genre": "音楽", "text": "「時の扉」「もっと強く抱きしめたなら」「世界が終るまでは…」などのヒット曲で知られる日本のロックバンドは何でしょう？", "answer": "WANDS", "reading": "わんず", "accept": ["ワンズ"], "added": "2026-12-01"},
   {"id": "32_songs-078", "genre": "音楽", "text": "「RASPBERRY DREAM」「MOON」「フレンズ」などのヒット曲で知られる日本のロックバンドは何でしょう？", "answer": "レベッカ", "reading": "れべっか", "accept": ["REBECCA"], "added": "2026-12-01"},
+  {"id": "32_songs-079", "genre": "音楽", "text": "「傷だらけのローラ」「ギャランドゥ」「YOUNG MAN (Y.M.C.A.)」などのヒット曲で知られる日本の男性歌手は誰でしょう？", "answer": "西城秀樹", "reading": "さいじょうひでき", "accept": [], "added": "2026-12-01"},
   {"id": "rank_d-001", "genre": "動物", "text": "「ワンワン」と鳴く、人に飼われることの多い動物は何でしょう？", "answer": "犬", "reading": "いぬ", "accept": ["イヌ"], "added": "2026-12-01", "rankD": true},
   {"id": "rank_d-002", "genre": "動物", "text": "「ニャー」と鳴く、人に飼われることの多い動物は何でしょう？", "answer": "猫", "reading": "ねこ", "accept": ["ネコ"], "added": "2026-12-01", "rankD": true},
   {"id": "rank_d-003", "genre": "動物", "text": "長い鼻を手のように使う、陸で一番大きな動物は何でしょう？", "answer": "ゾウ", "reading": "ぞう", "accept": ["象"], "added": "2026-12-01", "rankD": true},
