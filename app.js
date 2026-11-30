@@ -645,6 +645,8 @@ function defaultSettings() {
 // 全体版（すべて）には株式の問題を出さない（証券コード・PERなどは一般向けにはマニアックすぎるため。本人の要望・2026-11-28）。株式の問題は株式版（/stock/）だけで出す
 // ポケモン版向けの問題（data/08_pokemon*.txt）も全体版には出さない（全体版でポケモンが多すぎるため。本人の要望・2026-11-28）。全体版のポケモンは 02_manga などの一般向けの約40問だけ
 const isPokemonEditionQ = (q) => /^08_pokemon/.test(q.id);
+// 全ポケモンの「全国図鑑」問題（data/08_pokemon_dex.txt）。今日の10問には出さない（数が多く、10問の大半を占めてしまうため）
+const isDexQ = (q) => q.sub === "全国図鑑";
 // ----- 株式版の「出題の範囲」（本人の要望・2026-11-30）-----
 // 日経225・グロースなど対象を絞って、同じ問題が何度も出て復習しやすいようにする。分類は stock_groups.js（tools/build_stock_groups.py が生成）
 const STOCK_SCOPES = [["all", "すべて"], ["n225", "日経225の銘柄"], ["large", "大型株（TOPIX Core30・Large70）"], ["prime", "プライムの銘柄"], ["standard", "スタンダードの銘柄"], ["growth", "グロースの銘柄"], ["海外の企業", "海外の企業"], ["上場していない会社", "上場していない会社（上場廃止・非上場）"], ["人物", "人物"], ["用語・制度", "用語・制度"], ["歴史・事件", "歴史・事件"]];
@@ -781,6 +783,8 @@ function pickQuestions(count, rank, genre = "all", stats = "off") {
   const subN = {};
   if (so.pfocus === "moves") for (const q of pool) subN[q.sub] = (subN[q.sub] || 0) + 1;
   const subW = (q) => (so.pfocus === "moves" ? pool.length / (Object.keys(subN).length * subN[q.sub]) : 1);
+  // 全国図鑑の問題（1025匹）は数が多いので、ふつうの出題では約3割になるよう重みを下げる（本人の要望「偏らないように」・2026-12-01）
+  const dexN = pool.filter(isDexQ).length, dw = dexN && dexN < pool.length ? (0.3 / 0.7) * ((pool.length - dexN) / dexN) : 1;
   const items = pool.map((q) => {
     const acc = accuracyFor(q.id, rank);
     const p = acc == null ? 0.6 : acc; // データがない問題は「やや易しい」とみなす
@@ -788,6 +792,7 @@ function pickQuestions(count, rank, genre = "all", stats = "off") {
     if (isBadCandidate(stats[q.id])) w *= 0.3;
     if (isStatQ(q)) w *= sw;
     w *= subW(q);
+    if (isDexQ(q)) w *= dw;
     if (genre === "stock") w *= q.weight || 1; // 出やすさ（株式版だけ。日経平均の構成銘柄などの大型株を重くしてある。本人の要望）
     return { q, w };
   });
@@ -925,7 +930,7 @@ function hash32(str) { let h = 0x811c9dc5; for (const ch of str) { h ^= ch.codeP
 // 日付と問題IDのハッシュが小さい順に10問。全員が同じ10問になる（問題が増えても大半は変わらない）
 function dailyQuestions(key, mode = "all") {
   // その日に足した・直した問題（q.added がその日）は、その日の10問には入れない（問題を足すたびに、その日の10問が途中で入れ替わらないように。2026-11-29から）
-  const pool = genrePool(mode, "off").filter((q) => !addedLater(q, key) && !(key >= "2026-11-29" && q.added && q.added >= key));
+  const pool = genrePool(mode, "off").filter((q) => !isDexQ(q) && !addedLater(q, key) && !(key >= "2026-11-29" && q.added && q.added >= key));
   const salt = mode === "all" ? "" : mode + "|";
   // 2026-11-28 からは出やすさ（q.weight）を反映し、ハッシュも混ぜて偏りをなくす（その日の途中で10問が変わらないよう、27日までは従来のまま）
   const useW = key >= "2026-11-28", wOf = (q) => (mode === "stock" ? q.weight || 1 : 1); // 出やすさは株式版だけ
