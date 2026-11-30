@@ -5265,16 +5265,16 @@ id	指紋	機械	目視	日付	メモ
 12_serifu-013	d78fe83e90	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 13_owarai-001	b3aeea2456	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 13_owarai-002	072b0c2157	ok	ok	2026-11-30	AI仕分けで答えもれを直した
-13_owarai-003	ce8fc8ad82	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
+13_owarai-003	3bf17da0a4	ok	ok	2026-12-01	
 13_owarai-004	e6212f373b	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 13_owarai-005	1707dcaba9	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 13_owarai-006	8c02814e9e	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
-13_owarai-007	5c2a485c39	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
+13_owarai-007	91475b9dda	ok	ok	2026-12-01	
 13_owarai-008	9d9188b52a	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 13_owarai-009	646ff6c58d	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
-13_owarai-010	5d6dd23417	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
+13_owarai-010	20bc9c9bd4	ok	ok	2026-12-01	
 13_owarai-011	d239bab4d3	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
-13_owarai-012	f94ad3fbed	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
+13_owarai-012	2fa5ecdfab	ok	ok	2026-12-01	
 13_owarai-013	342b65c223	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 13_owarai-014	380ad253ed	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 13_owarai-015	dcec284c17	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
@@ -5292,7 +5292,7 @@ id	指紋	機械	目視	日付	メモ
 13_owarai-027	9801852682	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 13_owarai-028	fdf8541bd7	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 13_owarai-029	cc3edffc5c	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
-13_owarai-030	659e9057e0	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
+13_owarai-030	b5b8e9b8e0	ok	ok	2026-12-01	
 13_owarai-031	5d9c6bbc9c	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 13_owarai-032	bbc8de9970	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 13_owarai-033	3256a40cf6	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
@@ -5300,7 +5300,7 @@ id	指紋	機械	目視	日付	メモ
 13_owarai-035	a5b61366b3	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 13_owarai-036	ecd3490806	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 13_owarai-037	039890ad8c	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
-13_owarai-038	238070cce2	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
+13_owarai-038	4e646f49f6	ok	ok	2026-12-01	
 13_owarai-039	f32f01dede	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 13_owarai-040	79922039a0	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 13_owarai-041	67c0fc8601	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
@@ -5310,18 +5310,18 @@ id	指紋	機械	目視	日付	メモ
 13_owarai-045	6a60c9b501	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 13_owarai-046	2fc9dcbeba	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 13_owarai-047	1d6a4d9136	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
-13_owarai-048	7128621fa4	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
+13_owarai-048	73f72e294b	ok	ok	2026-12-01	
 13_owarai-049	0b6ad0ca54	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
-13_owarai-050	2cb6a281a5	ok	ok	2026-12-01	
-13_owarai-051	1ce02b6fdf	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
+13_owarai-050	8348a1a242	ok	ok	2026-12-01	
+13_owarai-051	f047ca949a	ok	ok	2026-12-01	
 13_owarai-052	5233edc945	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 13_owarai-053	c14fbca90d	ok	ok	2026-11-30	AI仕分けで答えもれを直した
 13_owarai-054	32c002edb3	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 13_owarai-055	468a04056b	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
-13_owarai-056	46c26b60da	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
-13_owarai-057	f24612747b	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
-13_owarai-058	805251e8a8	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
-13_owarai-059	1867017fe3	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
+13_owarai-056	63e30d8fbf	ok	ok	2026-12-01	
+13_owarai-057	2da398182b	ok	ok	2026-12-01	
+13_owarai-058	387ad872c7	ok	ok	2026-12-01	
+13_owarai-059	71b2ef5f54	ok	ok	2026-12-01	
 13_owarai-060	385ca1efb6	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 13_owarai-061	bc5f91c490	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 13_owarai-062	0131037bb2	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
@@ -5332,15 +5332,22 @@ id	指紋	機械	目視	日付	メモ
 13_owarai-067	5cb17d8a46	ok	ok	2026-11-30	AI仕分けで、わざと簡単・定義の説明として残す
 13_owarai-068	e0e32aa3e3	ok	ok	2026-11-30	AI仕分けで、わざと簡単・定義の説明として残す
 13_owarai-069	a798155d13	ok	ok	2026-11-30	AI仕分けで答えもれを直した
-13_owarai-070	7e85e34d03	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
+13_owarai-070	c9d55f30f5	ok	ok	2026-12-01	
 13_owarai-071	1ba369262e	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 13_owarai-072	b504875fcb	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 13_owarai-073	d266465125	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 13_owarai-074	996693ce1f	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
-13_owarai-075	545c384264	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
+13_owarai-075	8b2475474c	ok	ok	2026-12-01	
 13_owarai-076	01e7b7d6ea	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 13_owarai-077	732e749f3a	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
-13_owarai-078	d1cbb9b751	ok	ok	2026-12-01	
+13_owarai-078	2a4ba8eec3	ok	ok	2026-12-01	
+13_owarai-079	cd404e7fbf	ok	ok	2026-12-01	
+13_owarai-080	d7ea2c0ffc	ok	ok	2026-12-01	
+13_owarai-081	819c4073bc	ok	ok	2026-12-01	
+13_owarai-082	b4f6c1833f	ok	ok	2026-12-01	
+13_owarai-083	d56e4b2eea	ok	ok	2026-12-01	
+13_owarai-084	a114584122	ok	ok	2026-12-01	
+13_owarai-085	e71b16719c	ok	ok	2026-12-01	
 14_honmyo-001	ed54ae9c6d	ok	ok	2026-11-30	AI仕分けで、わざと簡単・定義の説明として残す
 14_honmyo-002	9f8b1a3f2f	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 14_honmyo-003	53f4486b4f	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
@@ -7303,6 +7310,19 @@ gk-uma	21c13125dd	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 gk-yokozuna	ba40730e0e	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 gk-yoritomo	7eb6761a4f	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 gk-yoshinobu	84a2bb466e	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
+hard_13_owarai_hard-001	e5ce6f98f2	ok	ok	2026-12-01	
+hard_13_owarai_hard-002	0648c1b1f9	ok	ok	2026-12-01	
+hard_13_owarai_hard-003	57efaf1654	ok	ok	2026-12-01	
+hard_13_owarai_hard-004	d1600713ae	ok	ok	2026-12-01	
+hard_13_owarai_hard-005	ddb15ae27d	ok	ok	2026-12-01	
+hard_13_owarai_hard-006	b0a7e7d1d3	ok	ok	2026-12-01	
+hard_13_owarai_hard-007	ea60e6a4e0	ok	ok	2026-12-01	
+hard_13_owarai_hard-008	58b9883e79	ok	ok	2026-12-01	
+hard_13_owarai_hard-009	4a46c06f05	ok	ok	2026-12-01	
+hard_13_owarai_hard-010	45ea9feb52	ok	ok	2026-12-01	
+hard_13_owarai_hard-011	3cdb923beb	ok	ok	2026-12-01	
+hard_13_owarai_hard-012	5ef47c4803	ok	ok	2026-12-01	
+hard_13_owarai_hard-013	e16f647040	ok	ok	2026-12-01	
 hard_22_cyber_hard-001	ae4de33bbb	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 hard_22_cyber_hard-002	2560d524e9	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 hard_22_cyber_hard-003	4633a1ddc6	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
