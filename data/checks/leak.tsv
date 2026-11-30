@@ -4618,6 +4618,7 @@ id	指紋	機械	目視	日付	メモ
 30_kiriguchi-103	2192bbfa31	ok	未	2026-12-01	
 30_kiriguchi-104	a85cf567c2	ok	未	2026-12-01	
 30_kiriguchi-105	7f92ddfadc	ok	未	2026-12-01	
+30_kiriguchi-106	5fc3e10f43	ok	未	2026-12-01	
 an-dokin	f62d91729f	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 an-jam	8579686abe	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 an-masuo	dd2df1f73b	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
@@ -4680,7 +4681,7 @@ gk-fuji	631db957ad	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 gk-gari	98f56e7070	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 gk-geshi	1ba3d71b95	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 gk-gogh	431edcc30c	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
-gk-ieyasu	d6e77da0e0	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
+gk-ieyasu	dcea598f15	ok	未	2026-12-01	
 gk-inoshishi	4be90dfbe9	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 gk-ito	af1400f372	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 gk-jupiter	2a0ab37183	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
