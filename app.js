@@ -251,10 +251,23 @@ function inputVariants(s) {
   return [...v].filter(Boolean);
 }
 const isHan = (c) => /\p{Script=Han}/u.test(c);
+// 漢字の音読みの表（onyomi.js。Unicode Unihan から作った JIS第1・第2水準の漢字）。音声入力を使うときだけ読み込む
+let onyomiMap = null, onyomiLoading = null;
+function loadOnyomi() {
+  return onyomiLoading ||= new Promise((ok) => {
+    const sc = document.createElement("script");
+    sc.src = BASE + "onyomi.js";
+    sc.onload = () => { onyomiMap = new Map(String(window.ONYOMI || "").split("|").map((e) => { const [k, v] = e.split(":"); return [k, new Set(String(v || "").split(","))]; })); ok(); };
+    sc.onerror = () => ok();
+    document.head.appendChild(sc);
+  });
+}
+const sameOn = (a, b) => { const A = onyomiMap && onyomiMap.get(a), B = onyomiMap && onyomiMap.get(b); return !!(A && B) && [...A].some((x) => B.has(x)); };
+// 3文字以上で、同じ音読みを持つ漢字1文字だけが違う（東堂葵←藤堂葵：東と藤はどちらも「とう」）。音声入力のときだけ使う（本人指定・2026-11-30）
 function kanjiOneOff(a, b) {
   if (a.length !== b.length || a.length < 3 || a === b) return false;
   let diff = 0;
-  for (let k = 0; k < a.length; k++) if (a[k] !== b[k]) { if (!isHan(a[k]) || !isHan(b[k]) || ++diff > 1) return false; }
+  for (let k = 0; k < a.length; k++) if (a[k] !== b[k]) { if (!isHan(a[k]) || !isHan(b[k]) || !sameOn(a[k], b[k]) || ++diff > 1) return false; }
   return diff === 1;
 }
 function editDistance(a, b) {
@@ -1660,6 +1673,7 @@ function snapPokemon(transcripts) {
 function startRecognition(inp, keep) {
   const c = client.game.cur;
   try { c.rec && c.rec.abort(); } catch {}
+  loadOnyomi(); // 同じ音読みの別の漢字を正解にするための表
   const rec = new SR();
   // 聞き直すときは、それまでに聞き取った文字を残して後ろに足す
   const base = keep ? inp.value : "";
@@ -1672,7 +1686,7 @@ function startRecognition(inp, keep) {
       if (r.isFinal) {
         const alts = [...r].map((x) => x.transcript);
         const hit = alts.find((x) => judgeText(c.q, x));
-        // 同じ読みの別の漢字で聞き取ったとき（東堂葵←藤堂葵）：3文字以上で漢字1文字だけ違えば、答えの表記に直す（本人の要望・2026-11-30「もっと甘めに」）。
+        // 同じ音読みの別の漢字で聞き取ったとき（東堂葵←藤堂葵）：3文字以上で、同じ音読みの漢字1文字だけ違えば、答えの表記に直す（本人の要望・2026-11-30「もっと甘めに」）。
         // 音声入力のときだけ。ほかの問題の答えそのもの（徳川家光など）は直さない
         const forms = [c.q.answer, ...(c.q.accept || [])];
         const near = hit ? null : alts.map((x) => [x, forms.find((f) => kanjiOneOff(loose(x), loose(f)))]).find(([x, f]) => f && !KNOWN_ANSWERS.has(loose(x)));
