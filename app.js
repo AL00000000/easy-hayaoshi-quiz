@@ -403,6 +403,7 @@ class Host {
     if (EDITION === "pokemon") s.pfocus = movesMode() ? "moves" : "normal"; // 部屋を立てたあとに切り替えても効くように
     this.qlist = this.daily ? dailyQuestions(this.daily.key, this.daily.mode) : !this.online && newModeDays() ? pickNewQuestions(s.count, s.genre, s) : pickQuestions(s.count, this.roomRank, s.genre, s);
     this.scores = Object.fromEntries(this.players.map((p) => [p.id, 0]));
+    this.reviewCount = {}; this.isReview = this.qlist.map(() => false);
     this.log = [];
     this.gameId = rid();
     this.qi = -1;
@@ -415,9 +416,10 @@ class Host {
     const q = withVariant(this.qlist[this.qi], this.daily && this.daily.key);
     const n = this.players.length;
     const slots = this.settings.mode === 1 ? 1 : Math.max(1, Math.ceil((n * this.settings.pct) / 100));
-    this.cur = { q, buzzes: [], rights: [], results: {}, closed: false, slots, timeUp: false };
+    const review = !!(this.isReview && this.isReview[this.qi]);
+    this.cur = { q, buzzes: [], rights: [], results: {}, closed: false, slots, timeUp: false, review };
     const delay = 1200;
-    this.broadcast({ t: "q", i: this.qi, total: this.qlist.length, q, delay, slots });
+    this.broadcast({ t: "q", i: this.qi, total: this.qlist.length, q, delay, slots, review });
     const dur = delay + (isStatShow(q) ? 7 * statStepMs(this.settings.charMs) : [...q.text].length * this.settings.charMs) + 5000;
     this.cur.endTimer = this.later(() => this.onTimeUp(), dur);
   }
@@ -453,6 +455,19 @@ class Host {
     const full = c.rights.length >= c.slots || c.rights.length >= this.players.length;
     if (allAnswered && (full || c.timeUp)) this.reveal();
   }
+  // 復習：ひとり練習で、まちがえた・パスした・押さなかった問題を、3問あとにもう一度出す（1問につき2回まで。本人の要望・2026-11-30）
+  // 2回目以降は別の出し方（◇）になることがある。復習の出題は成績（正答率）には数えない
+  queueReview(c) {
+    if (this.online || this.daily || !this.settings.review) return;
+    if (Object.values(c.results).some((r) => r.ok)) return;
+    const orig = this.qlist[this.qi];
+    this.reviewCount = this.reviewCount || {};
+    if ((this.reviewCount[orig.id] || 0) >= 2) return;
+    this.reviewCount[orig.id] = (this.reviewCount[orig.id] || 0) + 1;
+    const at = Math.min(this.qi + 4, this.qlist.length);
+    this.qlist.splice(at, 0, orig);
+    this.isReview.splice(at, 0, true);
+  }
   // ひとり練習のパス：すぐ正解を出して次へ（部屋・今日の10問では使わない）
   onPass(pid) {
     const c = this.cur;
@@ -474,7 +489,8 @@ class Host {
     c.endTimer.cancel(); clearTimeout(c.batch);
     for (const [pid, r] of Object.entries(c.results)) if (r.ok) this.scores[pid] = (this.scores[pid] || 0) + 1;
     this.log.push({ qid: c.q.id, results: c.results });
-    this.broadcast({ t: "reveal", q: c.q, results: c.results, scores: this.scores });
+    this.queueReview(c);
+    this.broadcast({ t: "reveal", q: c.q, results: c.results, scores: this.scores, review: !!c.review });
     this.later(() => this.next(), c.passed ? 1500 : 2500); // パスしたときはテンポよく次へ
   }
   finish() {
@@ -505,7 +521,7 @@ class Host {
 
 const nameOfPlayer = (players, pid) => (players.find((p) => p.id === pid) || {}).name || "？";
 function defaultSettings() {
-  const s = Object.assign({ mode: 1, input: "choice", pct: 50, count: 10, tts: true, charMs: 120, genre: "all", pstats: "off", pfocus: "normal" }, LS.get("ehq.settings", {}));
+  const s = Object.assign({ mode: 1, input: "choice", pct: 50, count: 10, tts: true, charMs: 120, genre: "all", pstats: "off", pfocus: "normal", scope: "all", review: true }, LS.get("ehq.settings", {}));
   if (s.pstats === true) s.pstats = "mix"; else if (s.pstats === false) s.pstats = "off";
   s.pfocus = movesMode() ? "moves" : "normal"; // 出題の範囲は隠しコマンドの「わざ・道具モード」で決める（設定画面には出さない）
   if (EDITION !== "all") s.genre = EDITION; // ポケモン版・株式版は常にそのジャンルだけ
@@ -517,6 +533,17 @@ function defaultSettings() {
 // 全体版（すべて）には株式の問題を出さない（証券コード・PERなどは一般向けにはマニアックすぎるため。本人の要望・2026-11-28）。株式の問題は株式版（/stock/）だけで出す
 // ポケモン版向けの問題（data/08_pokemon*.txt）も全体版には出さない（全体版でポケモンが多すぎるため。本人の要望・2026-11-28）。全体版のポケモンは 02_manga などの一般向けの約40問だけ
 const isPokemonEditionQ = (q) => /^08_pokemon/.test(q.id);
+// ----- 株式版の「出題の範囲」（本人の要望・2026-11-30）-----
+// 日経225・グロースなど対象を絞って、同じ問題が何度も出て復習しやすいようにする。分類は stock_groups.js（tools/build_stock_groups.py が生成）
+const STOCK_SCOPES = [["all", "すべて"], ["n225", "日経225の銘柄"], ["large", "大型株（TOPIX Core30・Large70）"], ["prime", "プライムの銘柄"], ["standard", "スタンダードの銘柄"], ["growth", "グロースの銘柄"], ["海外の企業", "海外の企業"], ["上場していない会社", "上場していない会社（上場廃止・非上場）"], ["人物", "人物"], ["用語・制度", "用語・制度"], ["歴史・事件", "歴史・事件"]];
+const stockGroupsOf = (q) => (window.STOCK_GROUPS && window.STOCK_GROUPS[q.answer]) || [];
+const inStockScope = (q, scope) => !scope || scope === "all" || stockGroupsOf(q).includes(scope);
+// 業種（33業種）は問題が3問以上ある業種だけを選べるようにする
+function stockScopeOptions() {
+  const qs = window.QUESTIONS.filter((q) => q.genre === "株式"), n = (k) => qs.filter((q) => inStockScope(q, k)).length;
+  const sectors = [...new Set(qs.flatMap((q) => stockGroupsOf(q).filter((g) => g.startsWith("sector:"))))].map((k) => [k, "業種：" + k.slice(7)]).filter(([k]) => n(k) >= 3).sort((a, b) => n(b[0]) - n(a[0]));
+  return [...STOCK_SCOPES, ...sectors].map(([k, l]) => [k, l, n(k)]).filter(([k, , c]) => k === "all" || c > 0);
+}
 const GENRE_FILTERS = { all: ["すべて", (q) => q.genre !== "株式" && !isPokemonEditionQ(q)], pokemon: ["ポケモンだけ", (q) => q.genre === "ポケモン" || /ポケモン|ポケットモンスター/.test(q.text)], stock: ["株式だけ", (q) => q.genre === "株式"] };
 // 種族値の問題（ポケモン版の細かいジャンル「種族値」）は、ポケモンだけを出すときに設定で選ぶ（本人の要望・2026-11-28）。
 //   off＝出さない（既定。本人の指定）／mix＝まぜる（数が多いので、出題の約3割になるように重みを下げる）／only＝種族値だけ
@@ -572,7 +599,8 @@ function toggleMovesMode() {
 // stats は種族値の設定（文字）か、設定そのもの（{ pstats, pfocus }）
 function genrePool(genre = "all", opt = "off") {
   const o = typeof opt === "string" ? { pstats: opt } : opt || {}, stats = o.pstats;
-  const base0 = window.QUESTIONS.filter((GENRE_FILTERS[genre] || GENRE_FILTERS.all)[1]);
+  let base0 = window.QUESTIONS.filter((GENRE_FILTERS[genre] || GENRE_FILTERS.all)[1]);
+  if (genre === "stock" && o.scope && o.scope !== "all") { const f = base0.filter((q) => inStockScope(q, o.scope)); if (f.length) base0 = f; } // 範囲に1問もなければ（分類が変わったときなど）すべてから出す
   if (genre === "pokemon" && o.pfocus === "moves") return base0.filter(isMoveItemQ);
   const base = base0.filter((q) => !isMoveItemQ(q));
   if (genre !== "pokemon" || !stats || stats === "off") return base.filter((q) => !isStatQ(q));
@@ -626,6 +654,7 @@ document.addEventListener("pointerdown", (e) => {
 function pickQuestions(count, rank, genre = "all", stats = "off") {
   const target = RANK_TARGET[rank];
   const pool = genrePool(genre, stats);
+  if (!count) count = pool.length; // 問題数「範囲の全部」
   const so = typeof stats === "string" ? { pstats: stats } : stats || {};
   const sw = so.pstats === "mix" && so.pfocus !== "moves" ? statsWeight(pool) : 1;
   const items = pool.map((q) => {
@@ -1138,7 +1167,9 @@ function renderLobby() {
       </select></label>
     <label ${EDITION !== "all" ? 'style="display:none"' : ""}>ジャンル <select id="s-genre" ${dis}>${Object.entries(GENRE_FILTERS).map(([k, [l]]) => `<option value="${k}" ${(s.genre || "all") === k ? "selected" : ""}>${l}</option>`).join("")}</select></label>
     <label id="pstats-row" ${(EDITION === "pokemon" || (EDITION === "all" && s.genre === "pokemon")) && !movesMode() ? "" : 'style="display:none"'}>種族値の問題（合計とHABCDSから答える） <select id="s-pstats" ${dis}>${STATS_MODES.map(([v, l]) => `<option value="${v}" ${(s.pstats || "off") === v ? "selected" : ""}>${l}</option>`).join("")}</select></label>
-    <label>問題数 <select id="s-count" ${dis}>${[5, 10, 15, 20].map((v) => `<option ${s.count === v ? "selected" : ""}>${v}</option>`).join("")}</select></label>
+    <label id="scope-row" ${EDITION === "stock" ? "" : 'style="display:none"'}>出題の範囲 <select id="s-scope" ${dis}>${(EDITION === "stock" ? stockScopeOptions() : [["all", "すべて", 0]]).map(([k, l, c]) => `<option value="${esc(k)}" ${(s.scope || "all") === k ? "selected" : ""}>${esc(l)}（${c}問）</option>`).join("")}</select></label>
+    <label>問題数 <select id="s-count" ${dis}>${[5, 10, 15, 20].map((v) => `<option value="${v}" ${s.count === v ? "selected" : ""}>${v}</option>`).join("")}<option value="0" ${s.count === 0 ? "selected" : ""}>範囲の全部</option></select></label>
+    <label ${solo ? "" : 'style="display:none"'}><input type="checkbox" id="s-review" ${s.review !== false ? "checked" : ""} ${dis}> まちがえた問題を、3問あとにもう一度出す（復習）</label>
     <label>文字の速さ <select id="s-speed" ${dis}>${[[160, "ゆっくり"], [120, "ふつう"], [85, "はやい"]].map(([v, l]) => `<option value="${v}" ${s.charMs === v ? "selected" : ""}>${l}</option>`).join("")}</select></label>
     <label><input type="checkbox" id="s-tts" ${s.tts ? "checked" : ""} ${dis}> 問題文を音声で読み上げる</label>
     <div class="row" style="margin-top:12px">
@@ -1154,12 +1185,12 @@ function renderLobby() {
     if (mode === 2) input = "choice"; // 方式2は同時に複数人が答えるため音声入力は不可
     const pk = EDITION === "pokemon" || (EDITION === "all" && $("#s-genre").value === "pokemon");
     $("#pstats-row").style.display = pk && !movesMode() ? "" : "none"; // わざ・道具モードのときは種族値の設定は使わない
-    const ns = { mode, input, pct: Number($("#s-pct").value), count: Number($("#s-count").value), charMs: Number($("#s-speed").value), tts: $("#s-tts").checked, pstats: $("#s-pstats").value, pfocus: movesMode() ? "moves" : "normal", genre: EDITION !== "all" ? EDITION : $("#s-genre").value };
+    const ns = { mode, input, pct: Number($("#s-pct").value), count: Number($("#s-count").value), charMs: Number($("#s-speed").value), tts: $("#s-tts").checked, pstats: $("#s-pstats").value, pfocus: movesMode() ? "moves" : "normal", genre: EDITION !== "all" ? EDITION : $("#s-genre").value, scope: $("#s-scope").value, review: $("#s-review").checked };
     if (EDITION !== "all") { LS.set("ehq.settings", { ...ns, genre: LS.get("ehq.settings", {}).genre || "all" }); client.host.setSettings(ns); return; }
     LS.set("ehq.settings", ns);
     client.host.setSettings(ns);
   };
-  for (const id of ["s-mode", "s-pct", "s-input", "s-count", "s-speed", "s-tts", "s-genre", "s-pstats"]) $("#" + id).onchange = read;
+  for (const id of ["s-mode", "s-pct", "s-input", "s-count", "s-speed", "s-tts", "s-genre", "s-pstats", "s-scope", "s-review"]) $("#" + id).onchange = read;
   $("#go").onclick = () => client.host.start();
 }
 
@@ -1199,7 +1230,7 @@ function onQuestion(m) {
   g.cur = { q: m.q, chars: qUnits(m.q), shown: 0, t0: null, pausedMs: 0, myState: "wait", token: rid(), slots: m.slots };
   Sound.start();
   g.qs.push(m.q);
-  $("#qno").textContent = `第${m.i + 1}問 / ${m.total}${m.q.sub ? `（${m.q.sub}）` : ""}`;
+  $("#qno").textContent = `第${m.i + 1}問 / ${m.total}${m.q.sub ? `（${m.q.sub}）` : ""}${m.review ? "（復習）" : ""}`;
   $("#answer-area").innerHTML = "";
   drawText();
   drawGhosts(false);
@@ -1566,8 +1597,7 @@ function onReveal(m) {
   g.scores = m.scores;
   drawScoreboard();
   drawText(true);
-  recordReveal(m.q, m.results, g.players);
-  recordMine(m.q, m.results[profile.id]);
+  if (!m.review) { recordReveal(m.q, m.results, g.players); recordMine(m.q, m.results[profile.id]); } // 復習の出題は正答率に数えない
   const rows = Object.entries(m.results).map(([pid, r]) => `<div>${esc(nameOf(pid))}：<span class="${r.ok ? "result-ok" : "result-ng"}">${r.ok ? "○" : "×"}</span> <span class="muted">${esc(r.text)}</span></div>`).join("");
   $("#answer-area").innerHTML = `<div style="font-size:22px">正解：<b>${esc(m.q.answer)}</b> <span class="muted">（${esc(m.q.reading)}）</span></div>${rows || `<div class="muted">誰も押しませんでした</div>`}`;
   setStatus("");
