@@ -4929,7 +4929,7 @@ id	指紋	機械	目視	日付	メモ
 14_honmyo-026	be7293f9f8	ok	ok	2026-11-30	AI仕分けで、わざと簡単・定義の説明として残す
 14_honmyo-027	5db518aa8c	ok	ok	2026-11-30	AI仕分けで、わざと簡単・定義の説明として残す
 14_honmyo-028	52f68b61e1	ok	ok	2026-11-30	AI仕分けで、わざと簡単・定義の説明として残す
-14_honmyo-029	6d2c5c87fe	ok	ok	2026-11-30	並べ替えのみ（言葉は変えていない）
+14_honmyo-029	f7f26fcb36	ok	ok	2026-12-01	
 14_honmyo-030	2bf6025578	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 14_honmyo-031	fcd571f29f	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 14_honmyo-032	392e1b460b	ok	ok	2026-11-30	並べ替えのみ（言葉は変えていない）
@@ -6469,7 +6469,7 @@ id	指紋	機械	目視	日付	メモ
 27_ent_chara-052	0b2c184c01	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 27_ent_chara-053	678c27f5bc	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 27_ent_chara-054	c0af277073	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
-27_ent_chara-055	2914a244da	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
+27_ent_chara-055	491f15229b	ok	ok	2026-12-01	
 27_ent_chara-056	b4d33de7cb	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 27_ent_chara-057	e9e0e0c987	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 27_ent_chara-058	ff93e982ca	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
