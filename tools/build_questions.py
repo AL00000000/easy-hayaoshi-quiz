@@ -27,11 +27,24 @@ def norm(s):
     return re.sub(r"[\s・、。.,，．!！?？「」『』（）()＝=〜~\"'’]", "", s)
 
 
+# 当て字・熟字訓の読みを問う問題（「啄木鳥」と書く…）は、そのまま読み上げると答え（きつつき）を言ってしまう。
+# 読み上げでは1字ずつ別の読みで「漢字で、ついばむ、き、とり、と書く」と言う（本人の指摘・2026-12-01）。
+# 「〇〇」と書く の形の問題を足したら、ここに 漢字→1字ずつの読み を足す（足し忘れは build が「要確認」で出す）
+KANJI_SAY = {
+    "河豚": "かわ、ぶた", "秋刀魚": "あき、かたな、さかな", "心太": "こころ、ふとい", "海老": "うみ、おいる", "土竜": "つち、りゅう",
+    "海豚": "うみ、ぶた", "蝸牛": "か、うし", "胡瓜": "こ、うり", "南瓜": "みなみ、うり", "玉蜀黍": "たま、しょく、きび",
+    "紫陽花": "むらさき、たいよう、はな", "蒲公英": "がま、こう、えい", "檸檬": "ねい、もう", "啄木鳥": "ついばむ、き、とり",
+    "百足": "ひゃく、あし", "薔薇": "しょう、び", "麦酒": "むぎ、さけ", "雲雀": "くも、すずめ", "蜜柑": "みつ、かん", "金糸雀": "きん、いと、すずめ",
+}
+KANJI_WRITE = re.compile(r"「([㐀-鿿々]+)」と書く")
+
+
 def tts_for(text):
     def rep(m):
         sym = m.group(1)
         return "元素記号" + "・".join(LETTER[c.upper()] for c in sym)
     t = re.sub(r"元素記号([A-Z][a-z]?)", rep, text)
+    t = KANJI_WRITE.sub(lambda m: f"漢字で、{KANJI_SAY[m.group(1)]}、と書く" if m.group(1) in KANJI_SAY else m.group(0), t)
     return t if t != text else None
 
 
@@ -102,6 +115,10 @@ def main():
                 genre, sub = [x.strip() for x in genre.split("/", 1)]
             q = {"id": f"{base}-{n:03d}", "genre": genre, **({"sub": sub} if sub else {}), "text": text, "answer": answer, "reading": reading,
                  "accept": [a for a in accept.split(";") if a]}
+            for x in texts:
+                for k in KANJI_WRITE.findall(x):
+                    if k not in KANJI_SAY and "何と読む" in x:
+                        problems.append(f"{base}:{ln} 読み上げで答えを言ってしまう: 「{k}」と書く → tools/build_questions.py の KANJI_SAY に1字ずつの読みを足す")
             t = tts or tts_for(text)
             if t:
                 q["tts"] = t

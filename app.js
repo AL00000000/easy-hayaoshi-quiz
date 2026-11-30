@@ -383,13 +383,34 @@ const SPEECH_MUTED = (() => {
 function speak(q, enabled) {
   if (SPEECH_MUTED || !enabled || !("speechSynthesis" in window)) return;
   speechSynthesis.cancel();
-  const u = new SpeechSynthesisUtterance(q.tts || q.text);
-  u.lang = "ja-JP"; u.rate = 1.15;
+  // 長い問題文を1回で読ませると、Chrome は15秒ほどで途中で黙ることがある（本人の指摘・2026-12-01「最後まで読み切らずに途中で終わる」）。
+  // 句読点で短く区切って順に並べる。読み終わる前に捨てられないよう、区切った読み上げは SPEAK_QUEUE に持っておく
   const v = speechSynthesis.getVoices().find((v) => v.lang && v.lang.startsWith("ja"));
-  if (v) u.voice = v;
-  speechSynthesis.speak(u);
+  SPEAK_QUEUE = splitForSpeech(q.tts || q.text).map((part) => {
+    const u = new SpeechSynthesisUtterance(part);
+    u.lang = "ja-JP"; u.rate = 1.15;
+    if (v) u.voice = v;
+    speechSynthesis.speak(u);
+    return u;
+  });
 }
-const stopSpeak = () => { if ("speechSynthesis" in window) speechSynthesis.cancel(); };
+let SPEAK_QUEUE = [];
+// 「。」「？」「！」で文に分け、40字を超える文は「、」で分ける（それでも長ければ40字ごと）
+function splitForSpeech(text) {
+  const out = [];
+  for (const sent of String(text).match(/[^。？！?!]+[。？！?!]*/g) || []) {
+    if (sent.length <= 40) { out.push(sent); continue; }
+    let buf = "";
+    for (const piece of sent.match(/[^、，,]+[、，,]*/g) || [sent]) {
+      if (buf && (buf + piece).length > 40) { out.push(buf); buf = ""; }
+      buf += piece;
+      while (buf.length > 60) { out.push(buf.slice(0, 40)); buf = buf.slice(40); }
+    }
+    if (buf) out.push(buf);
+  }
+  return out.filter((x) => x.trim());
+}
+const stopSpeak = () => { SPEAK_QUEUE = []; if ("speechSynthesis" in window) speechSynthesis.cancel(); };
 
 // ===================== 部屋（ホスト側のロジック） =====================
 // ホストのブラウザが審判役。オンライン時は PeerJS（WebRTC）で他の参加者とつなぐ。
