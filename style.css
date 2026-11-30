@@ -100,3 +100,10 @@ body.moves-mode header h1 a::after { content: "⚔ わざ・道具モード"; ma
 
 /* 名前の欄（新問モードの5回タップ）はダブルタップ拡大を止める */
 #me-box { touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+/* 復習モード（オンのときは目立たせる） */
+.review-opt { border: 2px solid transparent; border-radius: 8px; padding: 6px 8px; }
+.review-opt .review-note { display: none; }
+.review-opt.on { border-color: #e67e22; background: #fff3e0; }
+.review-opt.on .review-note { display: block; color: #b85c00; font-size: 13px; font-weight: bold; margin-top: 4px; }
+.review-badge { background: #e67e22; color: #fff; font-weight: bold; font-size: 13px; border-radius: 12px; padding: 2px 10px; }
+.review-tag { background: #e67e22; color: #fff; font-size: 13px; border-radius: 4px; padding: 1px 6px; margin-left: 4px; }

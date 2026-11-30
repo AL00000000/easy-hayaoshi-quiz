@@ -1169,7 +1169,8 @@ function renderLobby() {
     <label id="pstats-row" ${(EDITION === "pokemon" || (EDITION === "all" && s.genre === "pokemon")) && !movesMode() ? "" : 'style="display:none"'}>種族値の問題（合計とHABCDSから答える） <select id="s-pstats" ${dis}>${STATS_MODES.map(([v, l]) => `<option value="${v}" ${(s.pstats || "off") === v ? "selected" : ""}>${l}</option>`).join("")}</select></label>
     <label id="scope-row" ${EDITION === "stock" ? "" : 'style="display:none"'}>出題の範囲 <select id="s-scope" ${dis}>${(EDITION === "stock" ? stockScopeOptions() : [["all", "すべて", 0]]).map(([k, l, c]) => `<option value="${esc(k)}" ${(s.scope || "all") === k ? "selected" : ""}>${esc(l)}（${c}問）</option>`).join("")}</select></label>
     <label>問題数 <select id="s-count" ${dis}>${[5, 10, 15, 20].map((v) => `<option value="${v}" ${s.count === v ? "selected" : ""}>${v}</option>`).join("")}<option value="0" ${s.count === 0 ? "selected" : ""}>範囲の全部</option></select></label>
-    <label ${solo ? "" : 'style="display:none"'}><input type="checkbox" id="s-review" ${s.review !== false ? "checked" : ""} ${dis}> まちがえた問題を、3問あとにもう一度出す（復習）</label>
+    <label id="review-row" class="review-opt${s.review !== false ? " on" : ""}" ${solo ? "" : 'style="display:none"'}><input type="checkbox" id="s-review" ${s.review !== false ? "checked" : ""} ${dis}> <b>復習モード</b>：まちがえた問題を、3問あとにもう一度出す
+      <span class="review-note">🔁 オンになっています。まちがえた・パスした問題が何度も出ます（1問につき2回まで）</span></label>
     <label>文字の速さ <select id="s-speed" ${dis}>${[[160, "ゆっくり"], [120, "ふつう"], [85, "はやい"]].map(([v, l]) => `<option value="${v}" ${s.charMs === v ? "selected" : ""}>${l}</option>`).join("")}</select></label>
     <label><input type="checkbox" id="s-tts" ${s.tts ? "checked" : ""} ${dis}> 問題文を音声で読み上げる</label>
     <div class="row" style="margin-top:12px">
@@ -1185,6 +1186,7 @@ function renderLobby() {
     if (mode === 2) input = "choice"; // 方式2は同時に複数人が答えるため音声入力は不可
     const pk = EDITION === "pokemon" || (EDITION === "all" && $("#s-genre").value === "pokemon");
     $("#pstats-row").style.display = pk && !movesMode() ? "" : "none"; // わざ・道具モードのときは種族値の設定は使わない
+    $("#review-row").classList.toggle("on", $("#s-review").checked); // 復習モードがオンのときは目立たせる（知らないうちにオンで同じ問題ばかり出る、と分かりにくかったため・2026-11-30）
     const ns = { mode, input, pct: Number($("#s-pct").value), count: Number($("#s-count").value), charMs: Number($("#s-speed").value), tts: $("#s-tts").checked, pstats: $("#s-pstats").value, pfocus: movesMode() ? "moves" : "normal", genre: EDITION !== "all" ? EDITION : $("#s-genre").value, scope: $("#s-scope").value, review: $("#s-review").checked };
     if (EDITION !== "all") { LS.set("ehq.settings", { ...ns, genre: LS.get("ehq.settings", {}).genre || "all" }); client.host.setSettings(ns); return; }
     LS.set("ehq.settings", ns);
@@ -1199,7 +1201,7 @@ function renderGame() {
   const g = client.game;
   app.innerHTML = `
   <div class="card">
-    <div class="row" style="justify-content:space-between"><b id="qno"></b><span class="muted">部屋のランク <span class="rank">${g.roomRank}</span>・${g.settings.mode === 1 ? "方式1" : "方式2"}・${g.settings.input === "voice" ? "音声入力" : "ひらがな4択"}</span></div>
+    <div class="row" style="justify-content:space-between"><b id="qno"></b>${g.settings.review !== false && !client.daily && client.isHost && !client.host.online ? `<span class="review-badge" title="まちがえた・パスした問題が3問あとにもう一度出ます。設定で切り替えられます">🔁 復習モード オン</span>` : ""}<span class="muted">部屋のランク <span class="rank">${g.roomRank}</span>・${g.settings.mode === 1 ? "方式1" : "方式2"}・${g.settings.input === "voice" ? "音声入力" : "ひらがな4択"}</span></div>
     <div id="scoreboard" class="players"></div>
     ${client.daily ? `<div id="ghostbar" class="players ghostbar"></div>` : ""}
   </div>
@@ -1230,7 +1232,7 @@ function onQuestion(m) {
   g.cur = { q: m.q, chars: qUnits(m.q), shown: 0, t0: null, pausedMs: 0, myState: "wait", token: rid(), slots: m.slots };
   Sound.start();
   g.qs.push(m.q);
-  $("#qno").textContent = `第${m.i + 1}問 / ${m.total}${m.q.sub ? `（${m.q.sub}）` : ""}${m.review ? "（復習）" : ""}`;
+  $("#qno").innerHTML = esc(`第${m.i + 1}問 / ${m.total}${m.q.sub ? `（${m.q.sub}）` : ""}`) + (m.review ? ` <span class="review-tag">🔁 復習の問題</span>` : "");
   $("#answer-area").innerHTML = "";
   drawText();
   drawGhosts(false);
