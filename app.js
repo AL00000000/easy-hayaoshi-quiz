@@ -1275,12 +1275,12 @@ async function showQr() {
   const btn = document.createElement("button");
   btn.id = "qr-btn"; btn.type = "button"; btn.title = "このページのQRコードを表示"; btn.textContent = "QR";
   btn.onclick = showQr;
-  // ロゴは一番左上、QR・バグ報告は右側へ（本人の要望・2026-12-01）。株式版はロゴの右に一般版へのリンク
+  // ロゴは一番左上、QR・バグ報告は右側へ（本人の要望・2026-12-01）。株式版・ポケモン版はロゴの右に一般版へのリンク
   const h1 = document.querySelector("header h1");
   const wrap = document.createElement("div");
   wrap.className = "head-left";
   h1.before(wrap); wrap.append(h1);
-  if (EDITION === "stock") {
+  if (EDITION !== "all") {
     const a = document.createElement("a");
     a.id = "ed-link"; a.href = "../"; a.textContent = "一般版へ"; a.title = "かんたん早押しクイズ（一般版）を開く";
     wrap.append(a);
