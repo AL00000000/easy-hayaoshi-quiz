@@ -159,6 +159,21 @@ def main():
             if norm(r) in ok_forms:
                 problems.append(f"{w} 「もう一回」に正解と同じ答えがある: {r}")
 
+    # 作品のタグ（2026-12-01 本人指定「ジャンルの中のワンピースの問題…そういうくらい」）：data/tags.tsv（問題ID<TAB>タグ;タグ）から付ける。
+    # 問題の行に書かないのは、行を書き換えると「新問モード」の日付（その行を最後に変えた日）が変わってしまうため。
+    # 細かいジャンル（sub）と違い、タグは出題中の画面に出さない（作品名が答えのヒントになるため）。自動で付けるのは tools/make_tags.py
+    tags_path = os.path.join(ROOT, "data", "tags.tsv")
+    if os.path.exists(tags_path):
+        tag_map = {}
+        for line in open(tags_path, encoding="utf-8"):
+            if line.startswith("#") or chr(9) not in line:
+                continue
+            qid, t = line.rstrip(chr(10)).split(chr(9), 1)
+            tag_map[qid] = [x for x in t.split(";") if x]
+        for q in rows:
+            if tag_map.get(q["id"]):
+                q["tags"] = tag_map[q["id"]]
+
     def write_js(fname, qs, head):
         js = head
         for q in qs:
