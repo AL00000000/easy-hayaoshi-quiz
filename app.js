@@ -250,6 +250,13 @@ function inputVariants(s) {
   for (const x of [...v]) v.add(numToKanji(x)); // 3→三
   return [...v].filter(Boolean);
 }
+const isHan = (c) => /\p{Script=Han}/u.test(c);
+function kanjiOneOff(a, b) {
+  if (a.length !== b.length || a.length < 3 || a === b) return false;
+  let diff = 0;
+  for (let k = 0; k < a.length; k++) if (a[k] !== b[k]) { if (!isHan(a[k]) || !isHan(b[k]) || ++diff > 1) return false; }
+  return diff === 1;
+}
 function editDistance(a, b) {
   const d = Array.from({ length: a.length + 1 }, (_, i) => [i]);
   for (let j = 1; j <= b.length; j++) d[0][j] = j;
@@ -1665,7 +1672,16 @@ function startRecognition(inp, keep) {
       if (r.isFinal) {
         const alts = [...r].map((x) => x.transcript);
         const hit = alts.find((x) => judgeText(c.q, x));
+        // 同じ読みの別の漢字で聞き取ったとき（東堂葵←藤堂葵）：3文字以上で漢字1文字だけ違えば、答えの表記に直す（本人の要望・2026-11-30「もっと甘めに」）。
+        // 音声入力のときだけ。ほかの問題の答えそのもの（徳川家光など）は直さない
+        const forms = [c.q.answer, ...(c.q.accept || [])];
+        const near = hit ? null : alts.map((x) => [x, forms.find((f) => kanjiOneOff(loose(x), loose(f)))]).find(([x, f]) => f && !KNOWN_ANSWERS.has(loose(x)));
         if (hit) best = hit;
+        else if (near) {
+          const el = $("#snap-msg");
+          if (el) el.innerHTML = `<span class="muted">聞き取り「${esc(near[0])}」→ <b>${esc(near[1])}</b> にしました（違うときは書き換えてください）</span>`;
+          best = near[1];
+        }
         else if (isPokemonAnswer(c.q)) {
           const sn = snapPokemon(alts);
           if (sn) {
