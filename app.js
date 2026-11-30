@@ -814,14 +814,28 @@ const handlers = {
     if (s.booReasons.length > 100) s.booReasons.splice(0, s.booReasons.length - 100);
     saveStats();
     if (m.pid === profile.id) { const el = document.querySelector(`.boo-form[data-q="${CSS.escape(m.qid)}"] .boo-sent`); if (el) el.textContent = "送りました"; }
+    if (m.pid === profile.id) sendFeedback({ q: m.qid, c: m.cat, r: m.reasons, t: m.text });
   },
   boo(m) {
     const s = qs(m.qid);
     s.boo[m.cat] = Math.max(0, s.boo[m.cat] + (m.on ? 1 : -1));
     saveStats();
     if (m.pid === profile.id) { const g = client.game; if (g) { if (m.on) g.myBoos.add(m.qid); else g.myBoos.delete(m.qid); drawBooButtons(); } }
+    if (m.pid === profile.id) sendFeedback({ q: m.qid, c: m.cat, b: m.on ? 1 : 0 });
   },
 };
+// ===================== 運営への意見（👎と理由）を集める =====================
+// 押した人のクラウドの記録（players/{uid} の me.fb）に、最近の40件まで書き足す。tools/feedback_collect.py が毎日全員分を集めて
+// data/feedback/ の課題（問題ごと）にまとめる（本人の要望・2026-12-01「ユーザーからもらった意見を自動的にイシューとしてまとめ…定期的にアップデートしていく仕組み」）
+const FB_MAX = 40;
+function sendFeedback(e) {
+  me.fb ||= [];
+  const kind = e.b !== undefined ? "b" : "r"; // 👎の押し外し（b）と、理由（r）は、問題ごとに1件ずつ（あとの操作で置き換える）
+  me.fb = me.fb.filter((x) => !(x.q === e.q && (x.b !== undefined ? "b" : "r") === kind));
+  me.fb.push({ ...e, ed: EDITION, at: new Date().toISOString() });
+  if (me.fb.length > FB_MAX) me.fb.splice(0, me.fb.length - FB_MAX);
+  saveMe();
+}
 
 // ===================== 今日の10問（全員共通の出題・ゴースト対戦・シェア） =====================
 // 記録は Google フォーム「簡単早押しクイズ 今日の10問の記録」に送り、回答シート（リンクを知っている人は閲覧可）から
@@ -1836,7 +1850,7 @@ function onEnd(m) {
     <p class="muted">悪い問題だと思ったら ${THUMB_DOWN.replace('width="22" height="22"', 'width="14" height="14"')} を押してください（もう一度押すと取り消し）。</p>
     <table>${m.log.map((l) => { const q = QMAP[l.qid] || g.qs.find((x) => x.id === l.qid); const r = l.results[profile.id]; return `<tr><td>${esc(q.text)}<br><b>${esc(q.answer)}</b> <span class="muted">あなた：${!r ? "答えず" : r.ok ? "○" : "×"}</span></td><td><button class="boo" data-q="${esc(l.qid)}" title="よくない問題" aria-label="よくない問題" aria-pressed="false">${THUMB_DOWN}</button></td></tr>
       <tr class="boo-row" data-q="${esc(l.qid)}" hidden><td colspan="2"><div class="boo-form" data-q="${esc(l.qid)}">
-        <div class="muted">よくないと思った理由（任意・いくつでも）</div>
+        <div class="muted">よくないと思った理由（任意・いくつでも）。送った内容は運営に届き、問題を直すのに使います（名前と一緒に公開の場所に保存されます）</div>
         <div class="boo-reasons">${BOO_REASONS.map((x) => `<label><input type="checkbox" value="${esc(x)}"> ${esc(x)}</label>`).join("")}</div>
         <div class="row"><input type="text" class="boo-text" maxlength="200" placeholder="具体的に（例：○○も正解になる）" style="flex:1;min-width:200px"><button class="sub boo-send">理由を送る</button><span class="muted boo-sent"></span></div>
       </div></td></tr>`; }).join("")}</table>
