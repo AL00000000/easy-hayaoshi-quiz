@@ -6144,7 +6144,7 @@ id	指紋	機械	目視	日付	メモ
 24_gakkou-289	da560037b9	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 24_gakkou-290	4c762ad902	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 24_gakkou-291	dadbfc5ac8	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
-24_gakkou-292	ce7426a08c	ok	未	2026-12-01	
+24_gakkou-292	ce7426a08c	ok	ok	2026-12-01	上級から格下げ。上級のときに目視済みの文（15問は後ろに易しい情報を足し、機械で答え・別解が文中にないことを確認）
 24_gakkou-293	69d5c00095	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 24_gakkou-294	b50a69f673	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 24_gakkou-295	514cd4867d	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
@@ -6260,7 +6260,7 @@ id	指紋	機械	目視	日付	メモ
 24_gakkou-405	71cf11b519	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 24_gakkou-406	ef2850a313	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 24_gakkou-407	b19727fee8	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
-24_gakkou-408	8b07b4d5ed	ok	未	2026-12-01	
+24_gakkou-408	8b07b4d5ed	ok	ok	2026-12-01	上級から格下げ。上級のときに目視済みの文（15問は後ろに易しい情報を足し、機械で答え・別解が文中にないことを確認）
 24_gakkou-409	e140e07742	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 24_gakkou-410	9f09c29b79	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 24_gakkou-411	4fcd1af5b1	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
@@ -6379,7 +6379,7 @@ id	指紋	機械	目視	日付	メモ
 24_gakkou-524	6173f4d1ab	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 24_gakkou-525	c10a77ad91	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 24_gakkou-526	fead2a5604	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
-24_gakkou-527	82a02482a1	ok	未	2026-12-01	
+24_gakkou-527	82a02482a1	ok	ok	2026-12-01	上級から格下げ。上級のときに目視済みの文（15問は後ろに易しい情報を足し、機械で答え・別解が文中にないことを確認）
 24_gakkou-528	d1621e244e	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 24_gakkou-529	17db251528	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 24_gakkou-530	25bd17a2b4	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
@@ -6394,6 +6394,57 @@ id	指紋	機械	目視	日付	メモ
 24_gakkou-539	a47292ad0e	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 24_gakkou-540	d0eabaa1f7	ok	ok	2026-11-30	AI仕分けで、わざと簡単・定義の説明として残す
 24_gakkou-541	b3b8625470	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
+24_gakkou-542	a983cf8259	ok	ok	2026-12-01	上級から格下げ。上級のときに目視済みの文（15問は後ろに易しい情報を足し、機械で答え・別解が文中にないことを確認）
+24_gakkou-543	d468dabc58	ok	ok	2026-12-01	上級から格下げ。上級のときに目視済みの文（15問は後ろに易しい情報を足し、機械で答え・別解が文中にないことを確認）
+24_gakkou-544	aa17b6f637	ok	ok	2026-12-01	上級から格下げ。上級のときに目視済みの文（15問は後ろに易しい情報を足し、機械で答え・別解が文中にないことを確認）
+24_gakkou-545	394fe9fefb	ok	ok	2026-12-01	上級から格下げ。上級のときに目視済みの文（15問は後ろに易しい情報を足し、機械で答え・別解が文中にないことを確認）
+24_gakkou-546	15d4b92a8a	ok	ok	2026-12-01	上級から格下げ。上級のときに目視済みの文（15問は後ろに易しい情報を足し、機械で答え・別解が文中にないことを確認）
+24_gakkou-547	78fffdeb17	ok	ok	2026-12-01	上級から格下げ。上級のときに目視済みの文（15問は後ろに易しい情報を足し、機械で答え・別解が文中にないことを確認）
+24_gakkou-548	6c35b120e3	ok	ok	2026-12-01	上級から格下げ。上級のときに目視済みの文（15問は後ろに易しい情報を足し、機械で答え・別解が文中にないことを確認）
+24_gakkou-549	8e2627a11c	ok	ok	2026-12-01	上級から格下げ。上級のときに目視済みの文（15問は後ろに易しい情報を足し、機械で答え・別解が文中にないことを確認）
+24_gakkou-550	ddb37e756c	ok	ok	2026-12-01	上級から格下げ。上級のときに目視済みの文（15問は後ろに易しい情報を足し、機械で答え・別解が文中にないことを確認）
+24_gakkou-551	ebbe5a2e3e	ok	ok	2026-12-01	上級から格下げ。上級のときに目視済みの文（15問は後ろに易しい情報を足し、機械で答え・別解が文中にないことを確認）
+24_gakkou-552	8059781f57	ok	ok	2026-12-01	上級から格下げ。上級のときに目視済みの文（15問は後ろに易しい情報を足し、機械で答え・別解が文中にないことを確認）
+24_gakkou-553	818bbf4774	ok	ok	2026-12-01	上級から格下げ。上級のときに目視済みの文（15問は後ろに易しい情報を足し、機械で答え・別解が文中にないことを確認）
+24_gakkou-554	39a3e1f959	ok	ok	2026-12-01	上級から格下げ。上級のときに目視済みの文（15問は後ろに易しい情報を足し、機械で答え・別解が文中にないことを確認）
+24_gakkou-555	37ab6ebffd	ok	ok	2026-12-01	上級から格下げ。上級のときに目視済みの文（15問は後ろに易しい情報を足し、機械で答え・別解が文中にないことを確認）
+24_gakkou-556	943a4d97fb	ok	ok	2026-12-01	上級から格下げ。上級のときに目視済みの文（15問は後ろに易しい情報を足し、機械で答え・別解が文中にないことを確認）
+24_gakkou-557	39c858ccc7	ok	ok	2026-12-01	上級から格下げ。上級のときに目視済みの文（15問は後ろに易しい情報を足し、機械で答え・別解が文中にないことを確認）
+24_gakkou-558	252c963b80	ok	ok	2026-12-01	上級から格下げ。上級のときに目視済みの文（15問は後ろに易しい情報を足し、機械で答え・別解が文中にないことを確認）
+24_gakkou-559	2184c6a5e4	ok	ok	2026-12-01	上級から格下げ。上級のときに目視済みの文（15問は後ろに易しい情報を足し、機械で答え・別解が文中にないことを確認）
+24_gakkou-560	19fa62c00d	ok	ok	2026-12-01	上級から格下げ。上級のときに目視済みの文（15問は後ろに易しい情報を足し、機械で答え・別解が文中にないことを確認）
+24_gakkou-561	3deb78aba8	ok	ok	2026-12-01	上級から格下げ。上級のときに目視済みの文（15問は後ろに易しい情報を足し、機械で答え・別解が文中にないことを確認）
+24_gakkou-562	06f3d60aa3	ok	ok	2026-12-01	上級から格下げ。上級のときに目視済みの文（15問は後ろに易しい情報を足し、機械で答え・別解が文中にないことを確認）
+24_gakkou-563	fc002227df	ok	ok	2026-12-01	上級から格下げ。上級のときに目視済みの文（15問は後ろに易しい情報を足し、機械で答え・別解が文中にないことを確認）
+24_gakkou-564	52de9c3680	ok	ok	2026-12-01	上級から格下げ。上級のときに目視済みの文（15問は後ろに易しい情報を足し、機械で答え・別解が文中にないことを確認）
+24_gakkou-565	a6d9e737d2	ok	ok	2026-12-01	上級から格下げ。上級のときに目視済みの文（15問は後ろに易しい情報を足し、機械で答え・別解が文中にないことを確認）
+24_gakkou-566	47142bf7f6	ok	ok	2026-12-01	上級から格下げ。上級のときに目視済みの文（15問は後ろに易しい情報を足し、機械で答え・別解が文中にないことを確認）
+24_gakkou-567	c6685fd431	ok	ok	2026-12-01	上級から格下げ。上級のときに目視済みの文（15問は後ろに易しい情報を足し、機械で答え・別解が文中にないことを確認）
+24_gakkou-568	2a6424d73a	ok	ok	2026-12-01	上級から格下げ。上級のときに目視済みの文（15問は後ろに易しい情報を足し、機械で答え・別解が文中にないことを確認）
+24_gakkou-569	528b4dfbda	ok	ok	2026-12-01	上級から格下げ。上級のときに目視済みの文（15問は後ろに易しい情報を足し、機械で答え・別解が文中にないことを確認）
+24_gakkou-570	15920288d4	ok	ok	2026-12-01	上級から格下げ。上級のときに目視済みの文（15問は後ろに易しい情報を足し、機械で答え・別解が文中にないことを確認）
+24_gakkou-571	92fc6ab3bd	ok	ok	2026-12-01	上級から格下げ。上級のときに目視済みの文（15問は後ろに易しい情報を足し、機械で答え・別解が文中にないことを確認）
+24_gakkou-572	00074095bc	ok	ok	2026-12-01	上級から格下げ。上級のときに目視済みの文（15問は後ろに易しい情報を足し、機械で答え・別解が文中にないことを確認）
+24_gakkou-573	4320607e44	ok	ok	2026-12-01	上級から格下げ。上級のときに目視済みの文（15問は後ろに易しい情報を足し、機械で答え・別解が文中にないことを確認）
+24_gakkou-574	92400feb5f	ok	ok	2026-12-01	上級から格下げ。上級のときに目視済みの文（15問は後ろに易しい情報を足し、機械で答え・別解が文中にないことを確認）
+24_gakkou-575	e8deafb4ef	ok	ok	2026-12-01	上級から格下げ。上級のときに目視済みの文（15問は後ろに易しい情報を足し、機械で答え・別解が文中にないことを確認）
+24_gakkou-576	cb0c7f0825	ok	ok	2026-12-01	上級から格下げ。上級のときに目視済みの文（15問は後ろに易しい情報を足し、機械で答え・別解が文中にないことを確認）
+24_gakkou-577	8e6af765b2	ok	ok	2026-12-01	上級から格下げ。上級のときに目視済みの文（15問は後ろに易しい情報を足し、機械で答え・別解が文中にないことを確認）
+24_gakkou-578	a62d58896b	ok	ok	2026-12-01	上級から格下げ。上級のときに目視済みの文（15問は後ろに易しい情報を足し、機械で答え・別解が文中にないことを確認）
+24_gakkou-579	1c6a89820c	ok	ok	2026-12-01	上級から格下げ。上級のときに目視済みの文（15問は後ろに易しい情報を足し、機械で答え・別解が文中にないことを確認）
+24_gakkou-580	0bce865447	ok	ok	2026-12-01	上級から格下げ。上級のときに目視済みの文（15問は後ろに易しい情報を足し、機械で答え・別解が文中にないことを確認）
+24_gakkou-581	6e84102f8c	ok	ok	2026-12-01	上級から格下げ。上級のときに目視済みの文（15問は後ろに易しい情報を足し、機械で答え・別解が文中にないことを確認）
+24_gakkou-582	655468affd	ok	ok	2026-12-01	上級から格下げ。上級のときに目視済みの文（15問は後ろに易しい情報を足し、機械で答え・別解が文中にないことを確認）
+24_gakkou-583	bd23d60a68	ok	ok	2026-12-01	上級から格下げ。上級のときに目視済みの文（15問は後ろに易しい情報を足し、機械で答え・別解が文中にないことを確認）
+24_gakkou-584	2274962cea	ok	ok	2026-12-01	上級から格下げ。上級のときに目視済みの文（15問は後ろに易しい情報を足し、機械で答え・別解が文中にないことを確認）
+24_gakkou-585	564728e24d	ok	ok	2026-12-01	上級から格下げ。上級のときに目視済みの文（15問は後ろに易しい情報を足し、機械で答え・別解が文中にないことを確認）
+24_gakkou-586	f9b21d9ac4	ok	ok	2026-12-01	上級から格下げ。上級のときに目視済みの文（15問は後ろに易しい情報を足し、機械で答え・別解が文中にないことを確認）
+24_gakkou-587	66c9a3c738	ok	ok	2026-12-01	上級から格下げ。上級のときに目視済みの文（15問は後ろに易しい情報を足し、機械で答え・別解が文中にないことを確認）
+24_gakkou-588	5b12424a5b	ok	ok	2026-12-01	上級から格下げ。上級のときに目視済みの文（15問は後ろに易しい情報を足し、機械で答え・別解が文中にないことを確認）
+24_gakkou-589	2094382abc	ok	ok	2026-12-01	上級から格下げ。上級のときに目視済みの文（15問は後ろに易しい情報を足し、機械で答え・別解が文中にないことを確認）
+24_gakkou-590	882f20465b	ok	ok	2026-12-01	上級から格下げ。上級のときに目視済みの文（15問は後ろに易しい情報を足し、機械で答え・別解が文中にないことを確認）
+24_gakkou-591	b7b11ec986	ok	ok	2026-12-01	上級から格下げ。上級のときに目視済みの文（15問は後ろに易しい情報を足し、機械で答え・別解が文中にないことを確認）
+24_gakkou-592	64c628ade9	ok	ok	2026-12-01	上級から格下げ。上級のときに目視済みの文（15問は後ろに易しい情報を足し、機械で答え・別解が文中にないことを確認）
 25_chiri_set-001	5f2c43272b	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 25_chiri_set-002	0c1d165f6b	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 25_chiri_set-003	cac2ead1a4	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
@@ -6871,6 +6922,32 @@ id	指紋	機械	目視	日付	メモ
 26_hokyo-380	473bb9ca15	ok	ok	2026-11-30	Claude目視
 26_hokyo-381	e0b8727a8a	ok	ok	2026-11-30	Claude目視
 26_hokyo-382	57024cc4b5	ok	ok	2026-11-30	Claude目視
+26_hokyo-383	d25cedd867	ok	ok	2026-12-01	上級から格下げ。上級のときに目視済みの文（15問は後ろに易しい情報を足し、機械で答え・別解が文中にないことを確認）
+26_hokyo-384	ac32d378f5	ok	ok	2026-12-01	上級から格下げ。上級のときに目視済みの文（15問は後ろに易しい情報を足し、機械で答え・別解が文中にないことを確認）
+26_hokyo-385	390f3437c5	ok	ok	2026-12-01	上級から格下げ。上級のときに目視済みの文（15問は後ろに易しい情報を足し、機械で答え・別解が文中にないことを確認）
+26_hokyo-386	c43aa4bc97	ok	ok	2026-12-01	上級から格下げ。上級のときに目視済みの文（15問は後ろに易しい情報を足し、機械で答え・別解が文中にないことを確認）
+26_hokyo-387	aed5023ced	ok	ok	2026-12-01	上級から格下げ。上級のときに目視済みの文（15問は後ろに易しい情報を足し、機械で答え・別解が文中にないことを確認）
+26_hokyo-388	cb9a4adaca	ok	ok	2026-12-01	上級から格下げ。上級のときに目視済みの文（15問は後ろに易しい情報を足し、機械で答え・別解が文中にないことを確認）
+26_hokyo-389	effb310a6c	ok	ok	2026-12-01	上級から格下げ。上級のときに目視済みの文（15問は後ろに易しい情報を足し、機械で答え・別解が文中にないことを確認）
+26_hokyo-390	5ef940a135	ok	ok	2026-12-01	上級から格下げ。上級のときに目視済みの文（15問は後ろに易しい情報を足し、機械で答え・別解が文中にないことを確認）
+26_hokyo-391	91ad6e691e	ok	ok	2026-12-01	上級から格下げ。上級のときに目視済みの文（15問は後ろに易しい情報を足し、機械で答え・別解が文中にないことを確認）
+26_hokyo-392	dca08bbbc0	ok	ok	2026-12-01	上級から格下げ。上級のときに目視済みの文（15問は後ろに易しい情報を足し、機械で答え・別解が文中にないことを確認）
+26_hokyo-393	ace08ebc86	ok	ok	2026-12-01	上級から格下げ。上級のときに目視済みの文（15問は後ろに易しい情報を足し、機械で答え・別解が文中にないことを確認）
+26_hokyo-394	521cde3f1e	ok	ok	2026-12-01	上級から格下げ。上級のときに目視済みの文（15問は後ろに易しい情報を足し、機械で答え・別解が文中にないことを確認）
+26_hokyo-395	8c69467ccf	ok	ok	2026-12-01	上級から格下げ。上級のときに目視済みの文（15問は後ろに易しい情報を足し、機械で答え・別解が文中にないことを確認）
+26_hokyo-396	7dfd4524f0	ok	ok	2026-12-01	上級から格下げ。上級のときに目視済みの文（15問は後ろに易しい情報を足し、機械で答え・別解が文中にないことを確認）
+26_hokyo-397	26ac7beff7	ok	ok	2026-12-01	上級から格下げ。上級のときに目視済みの文（15問は後ろに易しい情報を足し、機械で答え・別解が文中にないことを確認）
+26_hokyo-398	55e93cdfe0	ok	ok	2026-12-01	上級から格下げ。上級のときに目視済みの文（15問は後ろに易しい情報を足し、機械で答え・別解が文中にないことを確認）
+26_hokyo-399	ffd6796945	ok	ok	2026-12-01	上級から格下げ。上級のときに目視済みの文（15問は後ろに易しい情報を足し、機械で答え・別解が文中にないことを確認）
+26_hokyo-400	7ef2d97357	ok	ok	2026-12-01	上級から格下げ。上級のときに目視済みの文（15問は後ろに易しい情報を足し、機械で答え・別解が文中にないことを確認）
+26_hokyo-401	8363c71a08	ok	ok	2026-12-01	上級から格下げ。上級のときに目視済みの文（15問は後ろに易しい情報を足し、機械で答え・別解が文中にないことを確認）
+26_hokyo-402	885980c590	ok	ok	2026-12-01	上級から格下げ。上級のときに目視済みの文（15問は後ろに易しい情報を足し、機械で答え・別解が文中にないことを確認）
+26_hokyo-403	a73748e724	ok	ok	2026-12-01	上級から格下げ。上級のときに目視済みの文（15問は後ろに易しい情報を足し、機械で答え・別解が文中にないことを確認）
+26_hokyo-404	95b68e1a25	ok	ok	2026-12-01	上級から格下げ。上級のときに目視済みの文（15問は後ろに易しい情報を足し、機械で答え・別解が文中にないことを確認）
+26_hokyo-405	c6d011ab4c	ok	ok	2026-12-01	上級から格下げ。上級のときに目視済みの文（15問は後ろに易しい情報を足し、機械で答え・別解が文中にないことを確認）
+26_hokyo-406	ade35eb74e	ok	ok	2026-12-01	上級から格下げ。上級のときに目視済みの文（15問は後ろに易しい情報を足し、機械で答え・別解が文中にないことを確認）
+26_hokyo-407	536c9d2c28	ok	ok	2026-12-01	上級から格下げ。上級のときに目視済みの文（15問は後ろに易しい情報を足し、機械で答え・別解が文中にないことを確認）
+26_hokyo-408	1e8aa149b1	ok	ok	2026-12-01	上級から格下げ。上級のときに目視済みの文（15問は後ろに易しい情報を足し、機械で答え・別解が文中にないことを確認）
 26_zatsugaku-001	3a9eefb25d	ok	ok	2026-12-01	上級から格下げ。上級のときに目視済みの文（4問は易しい情報を足して読み直し）
 26_zatsugaku-002	4bc5ba9e18	ok	ok	2026-12-01	上級から格下げ。上級のときに目視済みの文（4問は易しい情報を足して読み直し）
 26_zatsugaku-003	82d1022d7a	ok	ok	2026-12-01	上級から格下げ。上級のときに目視済みの文（4問は易しい情報を足して読み直し）
@@ -7316,6 +7393,37 @@ id	指紋	機械	目視	日付	メモ
 30_kiriguchi-143	e79bbb8565	ok	ok	2026-12-01	
 30_kiriguchi-144	99ac3fa983	ok	ok	2026-12-01	
 30_kiriguchi-145	d38579f96a	ok	ok	2026-12-01	
+30_kiriguchi-146	22cf3ae887	ok	ok	2026-12-01	上級から格下げ。上級のときに目視済みの文（15問は後ろに易しい情報を足し、機械で答え・別解が文中にないことを確認）
+30_kiriguchi-147	6f53d1eec1	ok	ok	2026-12-01	上級から格下げ。上級のときに目視済みの文（15問は後ろに易しい情報を足し、機械で答え・別解が文中にないことを確認）
+30_kiriguchi-148	23728953d1	ok	ok	2026-12-01	上級から格下げ。上級のときに目視済みの文（15問は後ろに易しい情報を足し、機械で答え・別解が文中にないことを確認）
+30_kiriguchi-149	364e8e0008	ok	ok	2026-12-01	上級から格下げ。上級のときに目視済みの文（15問は後ろに易しい情報を足し、機械で答え・別解が文中にないことを確認）
+30_kiriguchi-150	bb8fe49f50	ok	ok	2026-12-01	上級から格下げ。上級のときに目視済みの文（15問は後ろに易しい情報を足し、機械で答え・別解が文中にないことを確認）
+30_kiriguchi-151	e2caca4be7	ok	ok	2026-12-01	上級から格下げ。上級のときに目視済みの文（15問は後ろに易しい情報を足し、機械で答え・別解が文中にないことを確認）
+30_kiriguchi-152	fec0a3b551	ok	ok	2026-12-01	上級から格下げ。上級のときに目視済みの文（15問は後ろに易しい情報を足し、機械で答え・別解が文中にないことを確認）
+30_kiriguchi-153	d6c26daf38	ok	ok	2026-12-01	上級から格下げ。上級のときに目視済みの文（15問は後ろに易しい情報を足し、機械で答え・別解が文中にないことを確認）
+30_kiriguchi-154	8fb9366354	ok	ok	2026-12-01	上級から格下げ。上級のときに目視済みの文（15問は後ろに易しい情報を足し、機械で答え・別解が文中にないことを確認）
+30_kiriguchi-155	1de2de3b79	ok	ok	2026-12-01	上級から格下げ。上級のときに目視済みの文（15問は後ろに易しい情報を足し、機械で答え・別解が文中にないことを確認）
+30_kiriguchi-156	974eefbfbb	ok	ok	2026-12-01	上級から格下げ。上級のときに目視済みの文（15問は後ろに易しい情報を足し、機械で答え・別解が文中にないことを確認）
+30_kiriguchi-157	f1a3f839fd	ok	ok	2026-12-01	上級から格下げ。上級のときに目視済みの文（15問は後ろに易しい情報を足し、機械で答え・別解が文中にないことを確認）
+30_kiriguchi-158	b458e64224	ok	ok	2026-12-01	上級から格下げ。上級のときに目視済みの文（15問は後ろに易しい情報を足し、機械で答え・別解が文中にないことを確認）
+30_kiriguchi-159	1ef2073630	ok	ok	2026-12-01	上級から格下げ。上級のときに目視済みの文（15問は後ろに易しい情報を足し、機械で答え・別解が文中にないことを確認）
+30_kiriguchi-160	3b0465b015	ok	ok	2026-12-01	上級から格下げ。上級のときに目視済みの文（15問は後ろに易しい情報を足し、機械で答え・別解が文中にないことを確認）
+30_kiriguchi-161	1e7ca16446	ok	ok	2026-12-01	上級から格下げ。上級のときに目視済みの文（15問は後ろに易しい情報を足し、機械で答え・別解が文中にないことを確認）
+30_kiriguchi-162	04de9743e1	ok	ok	2026-12-01	上級から格下げ。上級のときに目視済みの文（15問は後ろに易しい情報を足し、機械で答え・別解が文中にないことを確認）
+30_kiriguchi-163	f473768411	ok	ok	2026-12-01	上級から格下げ。上級のときに目視済みの文（15問は後ろに易しい情報を足し、機械で答え・別解が文中にないことを確認）
+30_kiriguchi-164	7bf704e6da	ok	ok	2026-12-01	上級から格下げ。上級のときに目視済みの文（15問は後ろに易しい情報を足し、機械で答え・別解が文中にないことを確認）
+30_kiriguchi-165	b5bf39bf68	ok	ok	2026-12-01	上級から格下げ。上級のときに目視済みの文（15問は後ろに易しい情報を足し、機械で答え・別解が文中にないことを確認）
+30_kiriguchi-166	833c8b1fe5	ok	ok	2026-12-01	上級から格下げ。上級のときに目視済みの文（15問は後ろに易しい情報を足し、機械で答え・別解が文中にないことを確認）
+30_kiriguchi-167	8fd161c861	ok	ok	2026-12-01	上級から格下げ。上級のときに目視済みの文（15問は後ろに易しい情報を足し、機械で答え・別解が文中にないことを確認）
+30_kiriguchi-168	b5416dfe7d	ok	ok	2026-12-01	上級から格下げ。上級のときに目視済みの文（15問は後ろに易しい情報を足し、機械で答え・別解が文中にないことを確認）
+30_kiriguchi-169	cd32eb3b2f	ok	ok	2026-12-01	上級から格下げ。上級のときに目視済みの文（15問は後ろに易しい情報を足し、機械で答え・別解が文中にないことを確認）
+30_kiriguchi-170	f0484f7ffd	ok	ok	2026-12-01	上級から格下げ。上級のときに目視済みの文（15問は後ろに易しい情報を足し、機械で答え・別解が文中にないことを確認）
+30_kiriguchi-171	8fc319cb34	ok	ok	2026-12-01	上級から格下げ。上級のときに目視済みの文（15問は後ろに易しい情報を足し、機械で答え・別解が文中にないことを確認）
+30_kiriguchi-172	3b7d7694be	ok	ok	2026-12-01	上級から格下げ。上級のときに目視済みの文（15問は後ろに易しい情報を足し、機械で答え・別解が文中にないことを確認）
+30_kiriguchi-173	fb4fe8f627	ok	ok	2026-12-01	上級から格下げ。上級のときに目視済みの文（15問は後ろに易しい情報を足し、機械で答え・別解が文中にないことを確認）
+30_kiriguchi-174	8214cbc177	ok	ok	2026-12-01	上級から格下げ。上級のときに目視済みの文（15問は後ろに易しい情報を足し、機械で答え・別解が文中にないことを確認）
+30_kiriguchi-175	49340257f0	ok	ok	2026-12-01	上級から格下げ。上級のときに目視済みの文（15問は後ろに易しい情報を足し、機械で答え・別解が文中にないことを確認）
+30_kiriguchi-176	b6d079bcbf	ok	ok	2026-12-01	上級から格下げ。上級のときに目視済みの文（15問は後ろに易しい情報を足し、機械で答え・別解が文中にないことを確認）
 31_beta-001	57460f4fe9	ok	ok	2026-12-01	Claude目視（社名の核も確認）
 31_beta-002	9bd5dcbe1a	ok	ok	2026-12-01	Claude目視（社名の核も確認）
 31_beta-003	2f6e80031a	ok	ok	2026-12-01	Claude目視（社名の核も確認）
@@ -7498,60 +7606,9 @@ hard_22_cyber_hard-027	25b21200d2	ok	ok	2026-11-30	AI目視（Sonnet・全問読
 hard_22_cyber_hard-028	d2209db455	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 hard_23_tv_hard-005	2685ecd30f	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 hard_23_tv_hard-006	cb5ac5e5a6	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
-hard_24_gakkou_hard-001	a983cf8259	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
-hard_24_gakkou_hard-002	d468dabc58	ok	ok	2026-11-30	AI仕分けで、わざと簡単・定義の説明として残す
-hard_24_gakkou_hard-003	aa17b6f637	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
-hard_24_gakkou_hard-004	394fe9fefb	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
-hard_24_gakkou_hard-005	15d4b92a8a	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
-hard_24_gakkou_hard-006	78fffdeb17	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
-hard_24_gakkou_hard-007	6c35b120e3	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
-hard_24_gakkou_hard-008	8e2627a11c	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
-hard_24_gakkou_hard-009	ddb37e756c	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
-hard_24_gakkou_hard-010	ebbe5a2e3e	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
-hard_24_gakkou_hard-011	8059781f57	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
-hard_24_gakkou_hard-012	818bbf4774	ok	ok	2026-11-30	AI仕分けで、わざと簡単・定義の説明として残す
-hard_24_gakkou_hard-013	39a3e1f959	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
-hard_24_gakkou_hard-014	37ab6ebffd	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
-hard_24_gakkou_hard-015	943a4d97fb	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
-hard_24_gakkou_hard-016	39c858ccc7	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
-hard_24_gakkou_hard-017	252c963b80	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
-hard_24_gakkou_hard-018	2184c6a5e4	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
-hard_24_gakkou_hard-019	19fa62c00d	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
-hard_24_gakkou_hard-020	3deb78aba8	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
-hard_24_gakkou_hard-021	06f3d60aa3	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
-hard_24_gakkou_hard-022	fc002227df	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
-hard_24_gakkou_hard-023	52de9c3680	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
-hard_24_gakkou_hard-024	a6d9e737d2	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
-hard_24_gakkou_hard-025	47142bf7f6	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
-hard_24_gakkou_hard-026	c6685fd431	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
-hard_24_gakkou_hard-027	2a6424d73a	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
-hard_24_gakkou_hard-028	528b4dfbda	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
-hard_24_gakkou_hard-029	15920288d4	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 hard_24_gakkou_hard-030	1060f440bf	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 hard_24_gakkou_hard-031	378f940412	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
-hard_24_gakkou_hard-032	92fc6ab3bd	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
-hard_24_gakkou_hard-033	00074095bc	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
-hard_24_gakkou_hard-034	4320607e44	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
-hard_24_gakkou_hard-035	92400feb5f	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
-hard_24_gakkou_hard-036	e8deafb4ef	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 hard_24_gakkou_hard-037	14379a6e71	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
-hard_24_gakkou_hard-038	cb0c7f0825	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
-hard_24_gakkou_hard-039	8e6af765b2	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
-hard_24_gakkou_hard-040	a62d58896b	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
-hard_24_gakkou_hard-041	1c6a89820c	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
-hard_24_gakkou_hard-042	0bce865447	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
-hard_24_gakkou_hard-043	6e84102f8c	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
-hard_24_gakkou_hard-044	655468affd	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
-hard_24_gakkou_hard-045	bd23d60a68	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
-hard_24_gakkou_hard-046	2274962cea	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
-hard_24_gakkou_hard-047	564728e24d	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
-hard_24_gakkou_hard-048	f9b21d9ac4	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
-hard_24_gakkou_hard-049	66c9a3c738	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
-hard_24_gakkou_hard-050	5b12424a5b	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
-hard_24_gakkou_hard-051	2094382abc	ok	ok	2026-11-30	AI仕分けで、わざと簡単・定義の説明として残す
-hard_24_gakkou_hard-052	882f20465b	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
-hard_24_gakkou_hard-053	b7b11ec986	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
-hard_24_gakkou_hard-054	64c628ade9	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 hard_25_chiri_set_hard-001	b28308e1e4	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 hard_25_chiri_set_hard-002	1d5fe098ee	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 hard_25_chiri_set_hard-003	9fea92e460	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
@@ -7818,7 +7875,6 @@ hard_25_chiri_set_hard-263	beb2dd0639	ok	ok	2026-11-30	AI目視（Sonnet・全�
 hard_25_chiri_set_hard-264	6eeff04e06	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 hard_25_chiri_set_hard-265	363eebe872	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 hard_25_chiri_set_hard-266	0b2f589c62	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
-hard_26_hokyo_hard-001	d25cedd867	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 hard_26_hokyo_hard-002	29cb05efa3	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 hard_26_hokyo_hard-003	950ac15008	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 hard_26_hokyo_hard-004	fe749f8280	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
@@ -7827,42 +7883,21 @@ hard_26_hokyo_hard-006	a5210d2011	ok	ok	2026-11-30	AI目視（Sonnet・全問読
 hard_26_hokyo_hard-007	20c687013e	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 hard_26_hokyo_hard-008	081b9ba82f	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 hard_26_hokyo_hard-009	343371be6a	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
-hard_26_hokyo_hard-010	ac32d378f5	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 hard_26_hokyo_hard-011	4ef5b936d4	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 hard_26_hokyo_hard-012	b90f56e7d3	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 hard_26_hokyo_hard-013	dc7d72601e	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 hard_26_hokyo_hard-014	1c52c5b499	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
-hard_26_hokyo_hard-015	390f3437c5	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 hard_26_hokyo_hard-016	9a2adcca19	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
-hard_26_hokyo_hard-017	c43aa4bc97	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 hard_26_hokyo_hard-018	7c88ed34ce	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 hard_26_hokyo_hard-019	5086797e5e	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 hard_26_hokyo_hard-020	62a08ff62a	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 hard_26_hokyo_hard-021	5d45f200de	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 hard_26_hokyo_hard-022	60a7fea216	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
-hard_26_hokyo_hard-023	aed5023ced	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 hard_26_hokyo_hard-024	1680c04589	ok	ok	2026-11-30	AI仕分けで答えもれを直した
-hard_26_hokyo_hard-025	514f8e2ddd	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
-hard_26_hokyo_hard-026	effb310a6c	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 hard_26_hokyo_hard-027	da2a82f759	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
-hard_26_hokyo_hard-028	1a70e355f8	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
-hard_26_hokyo_hard-029	91ad6e691e	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
-hard_26_hokyo_hard-030	dca08bbbc0	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
-hard_26_hokyo_hard-031	ace08ebc86	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 hard_26_hokyo_hard-032	f811c597d4	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
-hard_26_hokyo_hard-033	521cde3f1e	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
-hard_26_hokyo_hard-034	8c69467ccf	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
-hard_26_hokyo_hard-035	7dfd4524f0	ok	ok	2026-11-30	AI仕分けで、わざと簡単・定義の説明として残す
 hard_26_hokyo_hard-036	b8ba732176	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
-hard_26_hokyo_hard-037	26ac7beff7	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
-hard_26_hokyo_hard-038	55e93cdfe0	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
-hard_26_hokyo_hard-039	ffd6796945	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 hard_26_hokyo_hard-040	4cdfb73f35	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
-hard_26_hokyo_hard-041	7ef2d97357	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
-hard_26_hokyo_hard-042	8363c71a08	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
-hard_26_hokyo_hard-043	ff03daaffd	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
-hard_26_hokyo_hard-044	a73748e724	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
-hard_26_hokyo_hard-045	c9d64d6d1c	ok	ok	2026-11-30	AI仕分けで答えもれを直した
 hard_26_hokyo_hard-046	5ab5165438	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 hard_26_hokyo_hard-047	07a013704c	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 hard_26_hokyo_hard-048	a050a59dda	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
@@ -7878,10 +7913,7 @@ hard_26_hokyo_hard-057	e9c8473605	ok	ok	2026-11-30	AI目視（Sonnet・全問読
 hard_26_hokyo_hard-058	d71a5b7da8	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 hard_26_hokyo_hard-059	1234c681a9	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 hard_26_hokyo_hard-060	0f43406334	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
-hard_26_hokyo_hard-061	9912fc0085	ok	ok	2026-11-30	Claude目視
 hard_26_hokyo_hard-062	e0127a0929	ok	ok	2026-11-30	Claude目視
-hard_26_hokyo_hard-063	6f6a10a84c	ok	ok	2026-11-30	Claude目視
-hard_26_hokyo_hard-064	bbb78bae38	ok	ok	2026-11-30	Claude目視
 hard_26_hokyo_hard-066	4d8c8d20c3	ok	ok	2026-11-30	Claude目視
 hard_26_hokyo_hard-067	a9c66abdc4	ok	ok	2026-11-30	Claude目視
 hard_26_hokyo_hard-068	e85dee0abc	ok	ok	2026-11-30	Claude目視
@@ -7895,7 +7927,6 @@ hard_26_hokyo_hard-075	cae5b2fefa	ok	ok	2026-12-01
 hard_26_hokyo_hard-076	f2158e7985	ok	ok	2026-12-01	
 hard_26_hokyo_hard-077	a482f17045	ok	ok	2026-12-01	
 hard_26_hokyo_hard-078	40c465578f	ok	ok	2026-12-01	
-hard_26_hokyo_hard-079	d8d335c118	ok	ok	2026-12-01	
 hard_26_zatsugaku_hard-011	0a2a737c9c	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 hard_26_zatsugaku_hard-024	064d91f1e8	ok	ok	2026-11-30	AI仕分けで答えもれを直した
 hard_26_zatsugaku_hard-025	1dc07a1ded	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
@@ -8022,48 +8053,17 @@ hard_29_youtube_hard-010	19c8b3a14c	ok	ok	2026-11-30	AI目視（Sonnet・全問�
 hard_29_youtube_hard-011	d5e0ec2b63	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 hard_29_youtube_hard-012	e6a1606307	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 hard_29_youtube_hard-013	e283b4e925	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
-hard_30_kiriguchi_hard-001	22cf3ae887	ok	ok	2026-12-01	
-hard_30_kiriguchi_hard-002	6f53d1eec1	ok	ok	2026-12-01	略語・由来の切り口は名前の元（正式名称・人名・地名）を読み上げるのが問題の作り。答えそのものが出ていた5問は直して読み直した
-hard_30_kiriguchi_hard-003	23728953d1	ok	ok	2026-12-01	
-hard_30_kiriguchi_hard-004	364e8e0008	ok	ok	2026-12-01	
-hard_30_kiriguchi_hard-005	bb8fe49f50	ok	ok	2026-12-01	
-hard_30_kiriguchi_hard-006	e2caca4be7	ok	ok	2026-12-01	
-hard_30_kiriguchi_hard-007	fec0a3b551	ok	ok	2026-12-01	略語・由来の切り口は名前の元（正式名称・人名・地名）を読み上げるのが問題の作り。答えそのものが出ていた5問は直して読み直した
-hard_30_kiriguchi_hard-008	d6c26daf38	ok	ok	2026-12-01	
-hard_30_kiriguchi_hard-009	8fb9366354	ok	ok	2026-12-01	
-hard_30_kiriguchi_hard-010	1de2de3b79	ok	ok	2026-12-01	
-hard_30_kiriguchi_hard-011	974eefbfbb	ok	ok	2026-12-01	
 hard_30_kiriguchi_hard-012	9e1d07107c	ok	ok	2026-12-01	
-hard_30_kiriguchi_hard-013	f1a3f839fd	ok	ok	2026-12-01	
 hard_30_kiriguchi_hard-014	23dfc13893	ok	ok	2026-12-01	
 hard_30_kiriguchi_hard-015	b7f429fd86	ok	ok	2026-12-01	
 hard_30_kiriguchi_hard-016	c48fca1767	ok	ok	2026-12-01	
 hard_30_kiriguchi_hard-017	64bfc4b782	ok	ok	2026-12-01	
-hard_30_kiriguchi_hard-018	df5d0bf6e3	ok	ok	2026-12-01	
-hard_30_kiriguchi_hard-019	1ef2073630	ok	ok	2026-12-01	
-hard_30_kiriguchi_hard-020	3b0465b015	ok	ok	2026-12-01	
-hard_30_kiriguchi_hard-021	4d97ec5238	ok	ok	2026-12-01	
-hard_30_kiriguchi_hard-022	04de9743e1	ok	ok	2026-12-01	
-hard_30_kiriguchi_hard-023	f473768411	ok	ok	2026-12-01	
 hard_30_kiriguchi_hard-024	6bcf3b72a7	ok	ok	2026-12-01	
 hard_30_kiriguchi_hard-025	0607959183	ok	ok	2026-12-01	
 hard_30_kiriguchi_hard-026	11da46bc15	ok	ok	2026-12-01	
-hard_30_kiriguchi_hard-027	7bf704e6da	ok	ok	2026-12-01	
-hard_30_kiriguchi_hard-028	ef5d307443	ok	ok	2026-12-01	
-hard_30_kiriguchi_hard-029	ad44df29e1	ok	ok	2026-12-01	
-hard_30_kiriguchi_hard-030	58631e139d	ok	ok	2026-12-01	
-hard_30_kiriguchi_hard-031	b5416dfe7d	ok	ok	2026-12-01	略語・由来の切り口は名前の元（正式名称・人名・地名）を読み上げるのが問題の作り。答えそのものが出ていた5問は直して読み直した
-hard_30_kiriguchi_hard-032	fb142c7db9	ok	ok	2026-12-01	略語・由来の切り口は名前の元（正式名称・人名・地名）を読み上げるのが問題の作り。答えそのものが出ていた5問は直して読み直した
-hard_30_kiriguchi_hard-033	f0484f7ffd	ok	ok	2026-12-01	略語・由来の切り口は名前の元（正式名称・人名・地名）を読み上げるのが問題の作り。答えそのものが出ていた5問は直して読み直した
-hard_30_kiriguchi_hard-034	8fc319cb34	ok	ok	2026-12-01	
-hard_30_kiriguchi_hard-035	3b7d7694be	ok	ok	2026-12-01	
-hard_30_kiriguchi_hard-036	fb4fe8f627	ok	ok	2026-12-01	略語・由来の切り口は名前の元（正式名称・人名・地名）を読み上げるのが問題の作り。答えそのものが出ていた5問は直して読み直した
 hard_30_kiriguchi_hard-037	553b445d79	ok	ok	2026-12-01	
 hard_30_kiriguchi_hard-038	6942905db5	ok	ok	2026-12-01	
 hard_30_kiriguchi_hard-039	72073d2350	ok	ok	2026-12-01	
-hard_30_kiriguchi_hard-040	20abc07b6d	ok	ok	2026-12-01	
-hard_30_kiriguchi_hard-041	49340257f0	ok	ok	2026-12-01	
-hard_30_kiriguchi_hard-042	b6d079bcbf	ok	ok	2026-12-01	略語・由来の切り口は名前の元（正式名称・人名・地名）を読み上げるのが問題の作り。答えそのものが出ていた5問は直して読み直した
 hard_30_kiriguchi_hard-043	61bb99c315	ok	ok	2026-12-01	
 hard_30_kiriguchi_hard-044	329560ad4d	ok	ok	2026-12-01	
 hard_30_kiriguchi_hard-045	0e254dfc99	ok	ok	2026-12-01	
