@@ -112,3 +112,11 @@ body.moves-mode header h1 a::after { content: "⚔ わざ・道具モード"; ma
 #bug-body { width: 100%; box-sizing: border-box; font-size: 15px; }
 #bug-name { width: 100%; box-sizing: border-box; }
 @media (max-width: 520px) { #bug-btn { padding: 3px 6px; font-size: 12px; } }
+
+/* ホーム画面に追加（トップ画面のいちばん上） */
+.install-card { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; background: linear-gradient(135deg, #fff4d6, #ffe0b2); border: 2px solid #f0a020; }
+.install-card .install-text { font-size: 16px; }
+#install-btn { background: #e67e22; color: #fff; font-size: 17px; font-weight: bold; padding: 10px 20px; border: none; border-radius: 10px; box-shadow: 0 3px 0 #b85f10; cursor: pointer; }
+#install-btn:hover { filter: brightness(1.07); }
+#install-overlay { position: fixed; inset: 0; background: rgba(0,0,0,.55); display: flex; align-items: center; justify-content: center; z-index: 100; padding: 16px; }
+.install-steps { text-align: left; margin: 0; padding-left: 1.4em; line-height: 1.7; }

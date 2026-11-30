@@ -998,7 +998,7 @@ function renderHome() {
     return `<div class="row daily-row"><button id="daily-${mode}">${done ? "もう一度（練習）" : "挑戦する"}</button>${done ? `<span>今日：<b>${today.score}</b> / ${DAILY_COUNT}</span>` : ""}${st ? `<span>🔥${st}日連続</span>` : ""}</div>`;
   };
   const nm = newModeDays();
-  app.innerHTML = `${movesMode() ? `<div class="card moves-banner" id="home-moves"><b>⚔ わざ・道具モード</b>　ひとり練習と部屋では、わざ・道具の問題（${genrePool("pokemon", { pfocus: "moves" }).length}問）だけが出ます。<span class="muted">今日の10問はふつうのまま。戻すときは Alt+W（スマホは左上のタイトルを5回タップ）</span></div>` : ""}${nm ? `<div class="card" style="border:2px dashed #e67e22"><b>🧪 新問モード</b>（直近${nm}日に足した・直した問題 ${newPool(EDITION).length}問。ひとり練習だけ。Alt+N で切り替え）</div>` : ""}
+  app.innerHTML = `${isInstalled() ? "" : `<div class="card install-card"><span class="install-text">📲 <b>ホーム画面に追加</b>すると、アプリのようにワンタップで開けます</span><button id="install-btn">ホーム画面に追加する</button></div>`}${movesMode() ? `<div class="card moves-banner" id="home-moves"><b>⚔ わざ・道具モード</b>　ひとり練習と部屋では、わざ・道具の問題（${genrePool("pokemon", { pfocus: "moves" }).length}問）だけが出ます。<span class="muted">今日の10問はふつうのまま。戻すときは Alt+W（スマホは左上のタイトルを5回タップ）</span></div>` : ""}${nm ? `<div class="card" style="border:2px dashed #e67e22"><b>🧪 新問モード</b>（直近${nm}日に足した・直した問題 ${newPool(EDITION).length}問。ひとり練習だけ。Alt+N で切り替え）</div>` : ""}
   <div class="card daily-card">
     <h2>今日の10問 <span class="muted">${todayKey().slice(5).replace("-", "/")}</span></h2>
     <p class="muted">全員共通の10問。ほかの人の記録（ゴースト）と早押しで勝負できます。</p>
@@ -1177,6 +1177,47 @@ async function showQr() {
   h1.before(wrap); wrap.append(btn, h1);
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && $("#qr-overlay")) { e.stopImmediatePropagation(); closeQr(); } }, true);
 }
+
+// ---------- ホーム画面に追加（トップ画面の目立つボタン。本人の要望・2026-11-30「習慣的に遊ぶゲームになりやすい」） ----------
+// Android・PC の Chrome / Edge は、ブラウザの「インストール」画面をそのまま出す（beforeinstallprompt）。
+// iPhone・iPad の Safari にはその仕組みがないので、共有ボタンからの手順を絵文字つきで案内する。追加済み（アプリとして開いている）ときは出さない。
+let installEvt = null;
+function isInstalled() { return matchMedia("(display-mode: standalone)").matches || navigator.standalone === true; }
+window.addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); installEvt = e; });
+window.addEventListener("appinstalled", () => { installEvt = null; const c = $(".install-card"); if (c) c.remove(); });
+function closeInstallHelp() { const ov = $("#install-overlay"); if (ov) ov.remove(); }
+function showInstallHelp() {
+  const ua = navigator.userAgent;
+  const ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  const inApp = /Line\/|FBAN|FBAV|Instagram|Twitter/i.test(ua);
+  const steps = inApp
+    ? `<li>この画面はアプリの中のブラウザです。右上や右下のメニューから<b>「ブラウザで開く」</b>（iPhone は Safari、Android は Chrome）を選んでください</li><li>開いたページで、もう一度このボタンを押してください</li>`
+    : ios
+      ? `<li>Safari の下（iPad は上）にある<b>共有ボタン</b>（四角から上向きの矢印）を押す</li><li>メニューを下にずらして<b>「ホーム画面に追加」</b>を押す</li><li>右上の<b>「追加」</b>を押すと、ホーム画面にアイコンができます</li>`
+      : /Android/.test(ua)
+        ? `<li>Chrome の右上の<b>︙（メニュー）</b>を押す</li><li><b>「ホーム画面に追加」</b>または<b>「アプリをインストール」</b>を押す</li><li><b>「インストール」</b>（または「追加」）を押すと、ホーム画面にアイコンができます</li>`
+        : `<li>Chrome や Edge なら、アドレスバーの右にある<b>インストールのマーク</b>（画面に↓の付いたアイコン）を押す</li><li>見つからないときは、右上の<b>︙（メニュー）</b>から<b>「アプリとして…インストール」</b>を選ぶ</li><li>スマホでは、このページを Safari（iPhone）か Chrome（Android）で開いて同じボタンを押してください</li>`;
+  const ov = document.createElement("div");
+  ov.id = "install-overlay";
+  ov.innerHTML = `<div class="qr-box" role="dialog" aria-label="ホーム画面に追加する方法">
+    <button class="sub qr-close" title="閉じる（Esc）">✕</button>
+    <h2>ホーム画面に追加する方法</h2>
+    <ol class="install-steps">${steps}</ol>
+  </div>`;
+  document.body.appendChild(ov);
+  ov.onclick = (e) => { if (e.target === ov) closeInstallHelp(); };
+  ov.querySelector(".qr-close").onclick = closeInstallHelp;
+}
+document.addEventListener("click", async (e) => {
+  if (!e.target.closest("#install-btn")) return;
+  if (installEvt) {
+    installEvt.prompt();
+    const { outcome } = await installEvt.userChoice;
+    installEvt = null;
+    if (outcome === "accepted") { const c = $(".install-card"); if (c) c.remove(); }
+  } else showInstallHelp();
+});
+document.addEventListener("keydown", (e) => { if (e.key === "Escape" && $("#install-overlay")) { e.stopImmediatePropagation(); closeInstallHelp(); } }, true);
 
 // ---------- バグ報告（左上のボタン。3つの版すべて。本人の要望・2026-11-30） ----------
 // 送り先は Googleフォーム「簡単早押しクイズ バグ報告」。回答はスプレッドシート「簡単早押しクイズ バグ報告（回答）」に入る。
