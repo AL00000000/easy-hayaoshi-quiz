@@ -384,13 +384,20 @@ const SPEECH_MUTED = (() => {
     return localStorage.getItem("ehq_speech_muted") === "1";
   } catch { return false; }
 })();
+// 読み上げの読み間違いを直す辞書（本人の指摘・2026-12-01「名探偵コナンのことを…読むのだけ直してほしい」）。
+// 端末の読み上げ音声が読み間違える言葉を [書き方, 読ませ方] で並べる。読み上げにだけ使い、画面の文字は変えない。
+// 読み間違いを見つけたらここに足す（問題1つだけの読み方は、その問題の「読み上げ用文」の欄で直す）
+const SPEECH_READINGS = [
+  ["名探偵", "めいたんてい"],
+];
+function fixReadings(t) { for (const [w, r] of SPEECH_READINGS) t = t.split(w).join(r); return t; }
 function speak(q, enabled) {
   if (SPEECH_MUTED || !enabled || !("speechSynthesis" in window)) return;
   speechSynthesis.cancel();
   // 長い問題文を1回で読ませると、Chrome は15秒ほどで途中で黙ることがある（本人の指摘・2026-12-01「最後まで読み切らずに途中で終わる」）。
   // 句読点で短く区切って順に並べる。読み終わる前に捨てられないよう、区切った読み上げは SPEAK_QUEUE に持っておく
   const v = speechSynthesis.getVoices().find((v) => v.lang && v.lang.startsWith("ja"));
-  SPEAK_QUEUE = splitForSpeech(q.tts || q.text).map((part) => {
+  SPEAK_QUEUE = splitForSpeech(fixReadings(q.tts || q.text)).map((part) => {
     const u = new SpeechSynthesisUtterance(part);
     u.lang = "ja-JP"; u.rate = 1.15;
     if (v) u.voice = v;
