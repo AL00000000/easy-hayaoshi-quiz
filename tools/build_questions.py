@@ -139,23 +139,11 @@ def main():
             rows.append(q)
 
     old = existing_questions()
-    seen = {norm(q["answer"]): q["id"] for q in old}
-    # 同じ読みでも別のものを指す答え（果物のミカンと、ジムリーダーのミカン）は重複として扱わない
-    DUP_OK = {"みかん"}
-    # ポケモン版だけの問題（08_pokemon）と全体版の問題は同時に出ないので、答えが重なってよい
-    DUP_OK |= {norm("大谷育江")}
-    seen_stats = {}
-    seen_moves = {}  # 種族値の問題は、ほかの問題と答えが重なってよい（種族値の問題どうしでは重ならないようにする）
+    # ほかの問題と答えが同じでもよい（本人指定・2026-11-30「何の問題もないから、そのフロー消していいよ」）ので、答えの重複は検査しない
     for q in rows:
         w = q["_where"]
         if not re.fullmatch(r"[ぁ-んー]+", q["reading"]):
             problems.append(f"{w} 読みがひらがなでない: {q['reading']} ({q['answer']})")
-        na = norm(q["answer"])
-        # 種族値・わざ・道具の問題は、ほかのジャンルと答えが重なってよい（じしん＝地震、ふうせん＝風船など）。それぞれの中では重ならないようにする
-        sd = seen_stats if q.get("sub") == "種族値" else seen_moves if q.get("sub") in ("わざ", "道具") else seen
-        if na in sd and na not in DUP_OK:
-            problems.append(f"{w} 答えが重複: {q['answer']}（{sd[na]}）")
-        sd[na] = q["id"]
         for vt in [v["text"] for v in q.get("variants", [])] or [q["text"]]:
             t = norm(vt)
             # 「A、B、CのうちXはどれ？」のように、選択肢を並べる問題は答えが文中にあってよい
