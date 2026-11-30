@@ -4,8 +4,11 @@
 // 2) 問題文（出し方が複数ならすべて）が「？」で終わっているか
 // 3) ひらがな4択が、全問・全文字で「4つ・重複なし・正解を含む」か（各3回）
 // 4) ほかの問題の答えを入れたときに誤って○になる組み合わせ（増えていないかを見る。2026-11-28時点で32組、どれも許容範囲）
+// 読み上げが鳴らないよう、サイトは http://localhost:8766/?mute=1 で開いてから貼る（下でもこのタブの読み上げを止める）
 (() => {
+  localStorage.setItem("ehq_speech_muted", "1");
   speechSynthesis.cancel();
+  speechSynthesis.speak = () => {};
   const Q = window.QUESTIONS, out = { total: Q.length, selfFail: [], noQ: [], choiceFail: [], dupId: [], falsePositive: [] };
   const ids = new Set();
   for (const q of Q) {

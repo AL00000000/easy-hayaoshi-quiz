@@ -313,8 +313,17 @@ function makeChoices(q, pos) {
 }
 
 // ===================== 読み上げ =====================
+// 読み上げを止める切り替え（本人の要望・2026-11-30「テストのときにこのパソコンで問題文を流さないで」）。
+// URL に ?mute=1 を付けて開くとこの端末では読み上げない（端末に記憶する。?mute=0 で戻す）。AI がブラウザで確認するときは必ず ?mute=1 で開く
+const SPEECH_MUTED = (() => {
+  try {
+    const m = new URLSearchParams(location.search).get("mute");
+    if (m !== null) localStorage.setItem("ehq_speech_muted", m === "0" ? "0" : "1");
+    return localStorage.getItem("ehq_speech_muted") === "1";
+  } catch { return false; }
+})();
 function speak(q, enabled) {
-  if (!enabled || !("speechSynthesis" in window)) return;
+  if (SPEECH_MUTED || !enabled || !("speechSynthesis" in window)) return;
   speechSynthesis.cancel();
   const u = new SpeechSynthesisUtterance(q.tts || q.text);
   u.lang = "ja-JP"; u.rate = 1.15;
