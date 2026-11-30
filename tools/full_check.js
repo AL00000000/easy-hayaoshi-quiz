@@ -15,7 +15,7 @@
     if (ids.has(q.id)) out.dupId.push(q.id);
     ids.add(q.id);
     for (const s of [q.answer, q.reading, ...(q.accept || [])]) if (!judgeText(q, s)) out.selfFail.push(q.id + " " + s);
-    for (const v of q.variants || [{ text: q.text }]) if (!v.text.endsWith("？") && q.sub !== "わざ図鑑") out.noQ.push(q.id); // わざ図鑑は「次のわざは何でしょう？」で始まる形
+    for (const v of q.variants || [{ text: q.text }]) if (!v.text.endsWith("？") && !v.text.startsWith("次の")) out.noQ.push(q.id); // 「次の〇〇は何でしょう？」と問いを先に言う形は「？」で終わらなくてよい
     const r = [...q.reading];
     for (let pos = 0; pos < r.length; pos++) for (let k = 0; k < 3; k++) {
       const ch = makeChoices(q, pos);
