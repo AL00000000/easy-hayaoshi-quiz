@@ -5811,6 +5811,10 @@ id	指紋	機械	目視	日付	メモ
 22_cyber-012	ce0ffbe7e6	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 22_cyber-013	6ccf92710d	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 22_cyber-014	a1e16bbfa7	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
+22_cyber-015	5fadd90e3d	ok	ok	2026-12-01	上級から格下げ。読み直して答えが文中にないことを確認
+22_cyber-016	9c32a5af8c	ok	ok	2026-12-01	上級から格下げ。読み直して答えが文中にないことを確認
+22_cyber-017	ce2d9d0512	ok	ok	2026-12-01	上級から格下げ。読み直して答えが文中にないことを確認
+22_cyber-018	38cd6f426a	ok	ok	2026-12-01	上級から格下げ。読み直して答えが文中にないことを確認
 23_tv-001	aefb5f60f3	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 23_tv-002	046a243d0d	ok	ok	2026-11-30	AI仕分けで、わざと簡単・定義の説明として残す
 23_tv-003	974193479e	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
@@ -5844,6 +5848,11 @@ id	指紋	機械	目視	日付	メモ
 23_tv-031	0ada0681f9	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 23_tv-032	da0be6b09b	ok	ok	2026-11-30	AI仕分けで答えもれを直した
 23_tv-033	0fbf569f20	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
+23_tv-034	d2ac0b15b8	ok	ok	2026-12-01	上級から格下げ。読み直して答えが文中にないことを確認
+23_tv-035	a8eecd0726	ok	ok	2026-12-01	上級から格下げ。読み直して答えが文中にないことを確認
+23_tv-036	7761c07f7c	ok	ok	2026-12-01	上級から格下げ。読み直して答えが文中にないことを確認
+23_tv-037	1e4500021f	ok	ok	2026-12-01	上級から格下げ。読み直して答えが文中にないことを確認
+23_tv-038	1db8424da6	ok	ok	2026-12-01	上級から格下げ。読み直して答えが文中にないことを確認
 24_gakkou-001	d0ae720800	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 24_gakkou-002	6eafa35069	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 24_gakkou-003	6408af9a5a	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
@@ -7118,6 +7127,10 @@ id	指紋	機械	目視	日付	メモ
 28_tanjouseki-010	58ef62c37a	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 28_tanjouseki-011	5f6eac8a13	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 28_tanjouseki-012	3ac79536db	ok	ok	2026-11-30	AI仕分けで、わざと簡単・定義の説明として残す
+28_tanjouseki-013	516a79fb56	ok	ok	2026-12-01	上級から格下げ。読み直して答えが文中にないことを確認
+28_tanjouseki-014	dc0c1d44fd	ok	ok	2026-12-01	上級から格下げ。読み直して答えが文中にないことを確認
+28_tanjouseki-015	98097fc436	ok	ok	2026-12-01	上級から格下げ。読み直して答えが文中にないことを確認
+28_tanjouseki-016	8ef64f3d15	ok	ok	2026-12-01	上級から格下げ。読み直して答えが文中にないことを確認
 29_youtube-001	79aefce068	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 29_youtube-002	fd534b25f8	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 29_youtube-003	0623db503b	ok	ok	2026-11-30	AI仕分けで答えもれを直した
@@ -7157,6 +7170,7 @@ id	指紋	機械	目視	日付	メモ
 29_youtube-037	f691a38fb2	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 29_youtube-038	d4e391dc6e	ok	ok	2026-12-01	曲名だけを並べ、アーティスト名は出していない
 29_youtube-039	d3dbb6f971	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
+29_youtube-040	7f2e74273a	ok	ok	2026-12-01	上級から格下げ。読み直して答えが文中にないことを確認
 30_kiriguchi-001	220364abec	ok	ok	2026-12-01	略語・由来の切り口は名前の元（正式名称・人名・地名）を読み上げるのが問題の作り。答えそのものが出ていた5問は直して読み直した
 30_kiriguchi-002	8c11e53adf	ok	ok	2026-12-01	略語・由来の切り口は名前の元（正式名称・人名・地名）を読み上げるのが問題の作り。答えそのものが出ていた5問は直して読み直した
 30_kiriguchi-003	9fcb292bf3	ok	ok	2026-12-01	
@@ -7313,6 +7327,7 @@ id	指紋	機械	目視	日付	メモ
 31_beta-009	6807e09a18	ok	ok	2026-12-01	Claude目視（社名の核も確認）
 31_beta-010	b9e0fcf3d7	ok	ok	2026-12-01	Claude目視（社名の核も確認）
 31_beta-011	985d415122	ok	ok	2026-12-01	Claude目視（社名の核も確認）
+31_beta-012	fa31609ceb	ok	ok	2026-12-01	上級から格下げ。読み直して答えが文中にないことを確認
 32_songs-001	ed5c74cba2	ok	ok	2026-12-01	曲名だけを並べ、アーティスト名は出していない
 32_songs-002	b865b98312	ok	ok	2026-12-01	曲名だけを並べ、アーティスト名は出していない
 32_songs-003	21cbf5e257	ok	ok	2026-12-01	曲名だけを並べ、アーティスト名は出していない
@@ -7464,11 +7479,9 @@ hard_22_cyber_hard-005	f24bd5f071	ok	ok	2026-11-30	AI目視（Sonnet・全問読
 hard_22_cyber_hard-006	c295d639fc	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 hard_22_cyber_hard-007	91c3c805b7	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 hard_22_cyber_hard-008	075e79d6d9	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
-hard_22_cyber_hard-009	0be6a7f9e4	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 hard_22_cyber_hard-010	608eb1a743	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 hard_22_cyber_hard-011	8a1d5089da	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 hard_22_cyber_hard-012	fcb5384618	ok	ok	2026-11-30	AI仕分けで答えもれを直した
-hard_22_cyber_hard-013	d3e7ed96ca	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 hard_22_cyber_hard-014	a52910728e	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 hard_22_cyber_hard-015	b6a59dabd4	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 hard_22_cyber_hard-016	edfa65982a	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
@@ -7477,21 +7490,14 @@ hard_22_cyber_hard-018	2132bacbf7	ok	ok	2026-11-30	AI目視（Sonnet・全問読
 hard_22_cyber_hard-019	3a53bf773f	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 hard_22_cyber_hard-020	40a2f3c05c	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 hard_22_cyber_hard-021	eb6c626f36	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
-hard_22_cyber_hard-022	8969007be6	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 hard_22_cyber_hard-023	91034ef9fa	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 hard_22_cyber_hard-024	545e505b4d	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 hard_22_cyber_hard-025	c8fcc5c62f	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 hard_22_cyber_hard-026	d90adf6e13	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 hard_22_cyber_hard-027	25b21200d2	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 hard_22_cyber_hard-028	d2209db455	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
-hard_22_cyber_hard-029	9842b15065	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
-hard_23_tv_hard-001	e95b11474e	ok	ok	2026-11-30	AI仕分けで答えもれを直した
-hard_23_tv_hard-002	a8eecd0726	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
-hard_23_tv_hard-003	7761c07f7c	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
-hard_23_tv_hard-004	11f446ee7e	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 hard_23_tv_hard-005	2685ecd30f	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 hard_23_tv_hard-006	cb5ac5e5a6	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
-hard_23_tv_hard-007	2f1c8e9e44	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 hard_24_gakkou_hard-001	a983cf8259	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 hard_24_gakkou_hard-002	d468dabc58	ok	ok	2026-11-30	AI仕分けで、わざと簡単・定義の説明として残す
 hard_24_gakkou_hard-003	aa17b6f637	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
@@ -7991,20 +7997,16 @@ hard_27_ent_chara_hard-089	38923d7833	ok	ok	2026-11-30	AI目視（Sonnet・全�
 hard_27_ent_chara_hard-090	cfe7f193e9	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 hard_27_ent_chara_hard-091	dfc4c0df33	ok	ok	2026-11-30	AI仕分けで答えもれを直した
 hard_27_ent_chara_hard-092	7984042386	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
-hard_28_tanjouseki_hard-001	15769a7839	ok	ok	2026-11-30	AI仕分けで答えもれを直した
 hard_28_tanjouseki_hard-002	ac4a5a9077	ok	ok	2026-11-30	AI仕分けで答えもれを直した
 hard_28_tanjouseki_hard-003	eafa760596	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 hard_28_tanjouseki_hard-004	be4aeb4e68	ok	ok	2026-11-30	AI仕分けで答えもれを直した
-hard_28_tanjouseki_hard-005	487d75e830	ok	ok	2026-11-30	AI仕分けで答えもれを直した
 hard_28_tanjouseki_hard-006	0c9507ad3d	ok	ok	2026-11-30	AI仕分けで答えもれを直した
 hard_28_tanjouseki_hard-007	5a224a066e	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 hard_28_tanjouseki_hard-008	698310941c	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 hard_28_tanjouseki_hard-009	142b5f18bc	ok	ok	2026-11-30	AI仕分けで答えもれを直した
 hard_28_tanjouseki_hard-010	69eee179a3	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 hard_28_tanjouseki_hard-011	56f8f59065	ok	ok	2026-11-30	AI仕分けで答えもれを直した
-hard_28_tanjouseki_hard-012	d851a0ae7a	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 hard_28_tanjouseki_hard-013	deacb7725e	ok	ok	2026-11-30	AI仕分けで答えもれを直した
-hard_28_tanjouseki_hard-014	8ef64f3d15	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 hard_28_tanjouseki_hard-015	bd5f483dba	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 hard_28_tanjouseki_hard-016	9c822caf6b	ok	ok	2026-11-30	AI仕分けで答えもれを直した
 hard_29_youtube_hard-001	0836d83585	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
@@ -8020,7 +8022,6 @@ hard_29_youtube_hard-010	19c8b3a14c	ok	ok	2026-11-30	AI目視（Sonnet・全問�
 hard_29_youtube_hard-011	d5e0ec2b63	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 hard_29_youtube_hard-012	e6a1606307	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 hard_29_youtube_hard-013	e283b4e925	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
-hard_29_youtube_hard-014	7f2e74273a	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 hard_30_kiriguchi_hard-001	22cf3ae887	ok	ok	2026-12-01	
 hard_30_kiriguchi_hard-002	6f53d1eec1	ok	ok	2026-12-01	略語・由来の切り口は名前の元（正式名称・人名・地名）を読み上げるのが問題の作り。答えそのものが出ていた5問は直して読み直した
 hard_30_kiriguchi_hard-003	23728953d1	ok	ok	2026-12-01	
@@ -8069,7 +8070,6 @@ hard_30_kiriguchi_hard-045	0e254dfc99	ok	ok	2026-12-01
 hard_30_kiriguchi_hard-046	eb43981d45	ok	ok	2026-12-01	
 hard_30_kiriguchi_hard-047	3f9629e716	ok	ok	2026-12-01	
 hard_31_beta_hard-001	007eaa91f7	ok	ok	2026-12-01	Claude目視（社名の核も確認）
-hard_31_beta_hard-002	c702917124	ok	ok	2026-12-01	Claude目視（社名の核も確認）
 hard_32_songs_hard-001	d33f3cbc91	ok	ok	2026-12-01	曲名だけを並べ、アーティスト名は出していない
 hard_32_songs_hard-002	e72aa28222	ok	ok	2026-12-01	曲名だけを並べ、アーティスト名は出していない
 hard_32_songs_hard-003	b4a25c8595	ok	ok	2026-12-01	曲名だけを並べ、アーティスト名は出していない
