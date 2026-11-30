@@ -265,7 +265,9 @@ function mixedMatch(inp, ans, rd) {
 function judgeText(q, text) {
   const raw = loose(text);
   if (!raw) return false;
-  const inputs = inputVariants(raw), pairs = answerPairs(q);
+  // 入力そのものがほかの問題の答え（例：青森市の問題に「青森県」）なら、「県」などを外した形では判定しない（青森県→青森 で○になるのを防ぐ）
+  const own = new Set([q.answer, q.reading, ...(q.accept || [])].map(loose));
+  const inputs = KNOWN_ANSWERS.has(raw) && !own.has(raw) ? [raw] : inputVariants(raw), pairs = answerPairs(q);
   // 完全一致（分類語を外した形どうしも含む）
   const exact = (i) => pairs.some(([f, r, safe]) => (i === f || i === r) && (safe || !KNOWN_ANSWERS.has(i)));
   if (inputs.some(exact)) return true;
