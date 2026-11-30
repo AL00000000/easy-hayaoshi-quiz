@@ -235,9 +235,19 @@ function companyShortPairs(answer, reading) {
   }
   return out;
 }
+// 数字を漢数字に直す（3→三、88→八十八、2026→二千二十六）。答えが漢数字の問題に、数字や音声入力（「3」と入る）で答えても正解にするため（本人の要望・2026-11-30）
+function kanjiNum(n) {
+  const D = "〇一二三四五六七八九", small = (x) => [[1000, "千"], [100, "百"], [10, "十"]].reduce((o, [u, k]) => { const d = Math.floor(x / u) % 10; return o + (d ? (d === 1 ? "" : D[d]) + k : ""); }, "") + (x % 10 ? D[x % 10] : "");
+  if (n === 0) return "〇";
+  if (n >= 1e8) return null;
+  const man = Math.floor(n / 1e4), rest = n % 1e4;
+  return (man ? small(man) + "万" : "") + small(rest);
+}
+const numToKanji = (x) => (/\d/.test(x) ? x.replace(/\d+/g, (d) => kanjiNum(Number(d)) ?? d) : x);
 function inputVariants(s) {
   const v = new Set([s, s.replace(/です$/, ""), s.replace(/^(こたえは|えーと|えっと)/, ""), s.replace(/^(株式会社|かぶしきがいしゃ)|(株式会社|かぶしきがいしゃ)$/, "")]);
   for (const x of [...v]) for (const suf of INPUT_SUFFIXES) if (x.length - suf.length >= 2 && x.endsWith(suf)) v.add(x.slice(0, -suf.length));
+  for (const x of [...v]) v.add(numToKanji(x)); // 3→三
   return [...v].filter(Boolean);
 }
 function editDistance(a, b) {
@@ -267,7 +277,7 @@ function judgeText(q, text) {
   if (!raw) return false;
   // 入力そのものがほかの問題の答え（例：青森市の問題に「青森県」）なら、「県」などを外した形では判定しない（青森県→青森 で○になるのを防ぐ）
   const own = new Set([q.answer, q.reading, ...(q.accept || [])].map(loose));
-  const inputs = KNOWN_ANSWERS.has(raw) && !own.has(raw) ? [raw] : inputVariants(raw), pairs = answerPairs(q);
+  const inputs = KNOWN_ANSWERS.has(raw) && !own.has(raw) ? [...new Set([raw, numToKanji(raw)])] : inputVariants(raw), pairs = answerPairs(q);
   // 完全一致（分類語を外した形どうしも含む）
   const exact = (i) => pairs.some(([f, r, safe]) => (i === f || i === r) && (safe || !KNOWN_ANSWERS.has(i)));
   if (inputs.some(exact)) return true;
