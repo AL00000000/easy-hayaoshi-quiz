@@ -684,7 +684,7 @@ const statSteps = (q) => [`合計種族値${q.bs.reduce((a, b) => a + b, 0)}`, .
 const qUnits = (q) => (isStatShow(q) ? statSteps(q) : [...q.text]);
 // 2026-11-28 に足したポケモンの問題（08_pokemon の113問目以降）は、その日の今日の10問を途中で変えないように 11/29 から入れる
 // [ファイル, この番号以降, この日から今日の10問に入れる]。足した日の今日の10問を途中で変えないため
-const LATE_ADDS = [["08_pokemon", 113, "2026-11-29"], ["08_pokemon", 179, "2026-12-01"]];
+const LATE_ADDS = [["08_pokemon", 113, "2026-11-29"], ["08_pokemon", 179, "2026-12-01"], ["08_pokemon", 251, "2026-12-02"]];
 const addedLater = (q, key) => { const m = /^(.+)-(\d+)$/.exec(q.id); return !!m && LATE_ADDS.some(([f, n, from]) => key < from && m[1] === f && Number(m[2]) >= n); };
 // わざ・道具の問題（data/08_pokemon_moves.txt）は対戦寄りなので、本人が一覧を確認するまでは「出題の範囲：わざ・道具だけ」のときだけ出す（2026-11-28）
 const isMoveItemQ = (q) => q.sub === "わざ" || q.sub === "道具" || q.sub === "わざ図鑑";
