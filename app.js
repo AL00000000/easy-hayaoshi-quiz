@@ -689,7 +689,7 @@ const qUnits = (q) => (isStatShow(q) ? statSteps(q) : [...q.text]);
 const LATE_ADDS = [["08_pokemon", 113, "2026-11-29"], ["08_pokemon", 179, "2026-12-01"], ["08_pokemon", 251, "2026-12-02"]];
 const addedLater = (q, key) => { const m = /^(.+)-(\d+)$/.exec(q.id); return !!m && LATE_ADDS.some(([f, n, from]) => key < from && m[1] === f && Number(m[2]) >= n); };
 // わざ・道具の問題（data/08_pokemon_moves.txt）は対戦寄りなので、本人が一覧を確認するまでは「出題の範囲：わざ・道具だけ」のときだけ出す（2026-11-28）
-const isMoveItemQ = (q) => q.sub === "わざ" || q.sub === "道具" || q.sub === "わざ図鑑";
+const isMoveItemQ = (q) => ["わざ", "道具", "わざ図鑑", "専用わざ", "特性"].includes(q.sub); // 専用わざ・特性も対戦寄りなので、わざ・道具モードだけ（2026-12-01）
 // ----- わざ・道具モード（隠しコマンド。ポケモン版だけ。本人の要望・2026-11-28）-----
 // Alt+W（スマホはトップ画面で左上のタイトルを5回続けてタップ）でオン／オフ。
 // オンのとき、ひとり練習と部屋（立てた人の画面の状態で決まる）ではわざ・道具の問題だけを出す。今日の10問には効かない。
