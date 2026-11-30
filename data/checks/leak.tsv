@@ -5076,13 +5076,13 @@ id	指紋	機械	目視	日付	メモ
 17_rekishi_gaka_seiyu-053	d8d8e5a12c	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 17_rekishi_gaka_seiyu-054	a0e73b3b1b	ok	ok	2026-12-01	声優名は問題文に出ていない（役名と作品名だけ）
 17_rekishi_gaka_seiyu-055	1960dc5d36	ok	ok	2026-12-01	声優名は問題文に出ていない（役名と作品名だけ）
-17_rekishi_gaka_seiyu-056	098bb9d235	ok	ok	2026-12-01	声優名は問題文に出ていない（役名と作品名だけ）
+17_rekishi_gaka_seiyu-056	5659e7d0b8	ok	ok	2026-12-01	声優名・答えは問題文に出ていない
 17_rekishi_gaka_seiyu-057	43e42a0d6c	ok	ok	2026-11-30	Claude目視
-17_rekishi_gaka_seiyu-058	427fa79818	ok	ok	2026-11-30	Claude目視
+17_rekishi_gaka_seiyu-058	04007bc296	ok	ok	2026-12-01	声優名・答えは問題文に出ていない
 17_rekishi_gaka_seiyu-059	64306f522e	ok	ok	2026-12-01	声優名は問題文に出ていない（役名と作品名だけ）
 17_rekishi_gaka_seiyu-060	a7126dbfdc	ok	ok	2026-11-30	Claude目視
 17_rekishi_gaka_seiyu-061	aa0e5ec40e	ok	ok	2026-12-01	声優名は問題文に出ていない（役名と作品名だけ）
-17_rekishi_gaka_seiyu-062	dfc510017b	ok	ok	2026-12-01	声優名は問題文に出ていない（役名と作品名だけ）
+17_rekishi_gaka_seiyu-062	25c2ac6ddc	ok	ok	2026-12-01	声優名・答えは問題文に出ていない
 17_rekishi_gaka_seiyu-063	4a44c629c8	ok	ok	2026-12-01	声優名は問題文に出ていない（役名と作品名だけ）
 17_rekishi_gaka_seiyu-064	bc203c7a91	ok	ok	2026-12-01	声優名は問題文に出ていない（役名と作品名だけ）
 17_rekishi_gaka_seiyu-065	0ce6bce071	ok	ok	2026-12-01	声優名は問題文に出ていない（役名と作品名だけ）
@@ -5095,14 +5095,15 @@ id	指紋	機械	目視	日付	メモ
 17_rekishi_gaka_seiyu-072	82cd7daa86	ok	ok	2026-12-01	声優名は問題文に出ていない（役名と作品名だけ）
 17_rekishi_gaka_seiyu-073	d3275ea5b3	ok	ok	2026-12-01	声優名は問題文に出ていない（役名と作品名だけ）
 17_rekishi_gaka_seiyu-074	6817ca8529	ok	ok	2026-12-01	声優名は問題文に出ていない（役名と作品名だけ）
-17_rekishi_gaka_seiyu-075	10769af36b	ok	ok	2026-12-01	声優名は問題文に出ていない（役名と作品名だけ）
+17_rekishi_gaka_seiyu-075	673ec4b2aa	ok	ok	2026-12-01	声優名・答えは問題文に出ていない
 17_rekishi_gaka_seiyu-076	d6a16c6650	ok	ok	2026-12-01	声優名は問題文に出ていない（役名と作品名だけ）
 17_rekishi_gaka_seiyu-077	e568d15661	ok	ok	2026-12-01	声優名は問題文に出ていない（役名と作品名だけ）
-17_rekishi_gaka_seiyu-078	ef20474bd3	ok	ok	2026-12-01	声優名は問題文に出ていない（役名と作品名だけ）
+17_rekishi_gaka_seiyu-078	a344bbaccc	ok	ok	2026-12-01	声優名・答えは問題文に出ていない
 17_rekishi_gaka_seiyu-079	b28f65e178	ok	ok	2026-12-01	声優名は問題文に出ていない（役名と作品名だけ）
 17_rekishi_gaka_seiyu-080	48376ea80c	ok	ok	2026-12-01	声優名は問題文に出ていない（役名と作品名だけ）
 17_rekishi_gaka_seiyu-081	19af86bc2f	ok	ok	2026-12-01	声優名は問題文に出ていない（役名と作品名だけ）
 17_rekishi_gaka_seiyu-082	f36b87c7cd	ok	ok	2026-12-01	
+17_rekishi_gaka_seiyu-083	e8bedf6815	ok	ok	2026-12-01	声優名・答えは問題文に出ていない
 18_geino_game_net-001	7c6d272303	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 18_geino_game_net-002	c8ebf2e6ba	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 18_geino_game_net-003	7248ff351b	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
@@ -6557,6 +6558,8 @@ id	指紋	機械	目視	日付	メモ
 27_ent_chara-141	4cc5d48711	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 27_ent_chara-142	005fdca423	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 27_ent_chara-144	847c7165fc	ok	ok	2026-11-30	Claude目視
+27_ent_chara-145	54f29147c4	ok	ok	2026-12-01	声優名・答えは問題文に出ていない
+27_ent_chara-146	c794d29a2e	ok	ok	2026-12-01	声優名・答えは問題文に出ていない
 28_tanjouseki-001	f2b267b6c7	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 28_tanjouseki-002	7a0ff9c050	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 28_tanjouseki-003	e8b275a05a	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
@@ -7289,6 +7292,9 @@ hard_26_hokyo_hard-070	9ac71c0bd7	ok	ok	2026-11-30	Claude目視
 hard_26_hokyo_hard-071	c63b1bdc28	ok	ok	2026-11-30	Claude目視
 hard_26_hokyo_hard-072	3941135c12	ok	ok	2026-12-01	
 hard_26_hokyo_hard-073	8d0e42b872	ok	ok	2026-12-01	
+hard_26_hokyo_hard-074	00ccf82255	ok	ok	2026-12-01	声優名・答えは問題文に出ていない
+hard_26_hokyo_hard-075	309637e120	ok	ok	2026-12-01	声優名・答えは問題文に出ていない
+hard_26_hokyo_hard-076	56d230bb6e	ok	ok	2026-12-01	声優名・答えは問題文に出ていない
 hard_26_zatsugaku_hard-001	3a9eefb25d	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 hard_26_zatsugaku_hard-002	4bc5ba9e18	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 hard_26_zatsugaku_hard-003	82d1022d7a	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
