@@ -72,6 +72,9 @@ a.btn { display: inline-block; padding: 8px 16px; border-radius: 6px; background
 .head-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
 #qr-btn, #bug-btn { background: transparent; color: #fff; border: 1.5px solid rgba(255,255,255,.7); padding: 3px 8px; font-size: 13px; font-weight: bold; border-radius: 6px; cursor: pointer; flex-shrink: 0; }
 #qr-btn:hover, #bug-btn:hover { background: rgba(255,255,255,.15); }
+#ed-link { color: #fff; font-size: 13px; font-weight: bold; text-decoration: none; border: 1.5px solid rgba(255,255,255,.7); padding: 3px 8px; border-radius: 6px; white-space: nowrap; flex-shrink: 0; }
+#ed-link:hover { background: rgba(255,255,255,.15); }
+header .row { justify-content: flex-end; }
 #qr-overlay, #bug-overlay { position: fixed; inset: 0; background: rgba(0,0,0,.55); display: flex; align-items: center; justify-content: center; z-index: 100; padding: 16px; }
 .qr-box { position: relative; background: #fff; border-radius: 12px; padding: 20px; width: min(360px, 100%); text-align: center; }
 .qr-box h2 { font-size: 17px; margin: 0 0 12px; }

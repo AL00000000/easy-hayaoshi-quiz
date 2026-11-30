@@ -439,6 +439,8 @@ class Host {
     if (m.t === "join") {
       if (this.inGame) { conn && conn.send({ t: "reject", reason: "ゲーム中のため入れません。終わるまでお待ちください。" }); return; }
       if (this.ranked && conn && (this.players.length >= RANKED_MAX || this.finished)) { conn.send({ t: "reject", reason: "この部屋は満員でした", full: true }); return; }
+      // ランクマッチ：同じ記録（引き継ぎコードで同じにした別の端末）どうしは対戦させない。以前は同じ人の入り直しとして1人にまとめてしまい、いつまでも始まらなかった（2026-12-01）
+      if (this.ranked && conn && this.players.some((x) => x.id === m.id)) { conn.send({ t: "reject", same: true, reason: "同じ記録の端末どうしでは、ランクマッチで対戦できません（引き継ぎコードで同じ記録にした端末は、同じ人として扱われます）。別の人の端末か、引き継ぎをしていない端末で試してください。" }); return; }
       const p = { id: m.id, name: String(m.name).slice(0, 16), rating: Number(m.rating) || 1000 };
       this.players = this.players.filter((x) => x.id !== p.id).concat(p);
       if (conn) { conn.pid = p.id; this.conns.set(p.id, conn); }
@@ -791,7 +793,7 @@ const handlers = {
     Object.assign(client, { players: m.players, settings: m.settings, code: m.code, hostId: m.hostId, ranked: !!m.ranked });
     if ((!client.game || client.game.over) && !client.daily) renderLobby();
   },
-  reject(m) { if (client.rankedRetry) { const f = client.rankedRetry; client.rankedRetry = null; if (client.peer) client.peer.destroy(); Object.assign(client, { conn: null, peer: null }); return f(); } alert(m.reason); leaveRoom(); },
+  reject(m) { if (client.rankedRetry && !m.same) { const f = client.rankedRetry; client.rankedRetry = null; if (client.peer) client.peer.destroy(); Object.assign(client, { conn: null, peer: null }); return f(); } alert(m.reason); leaveRoom(); },
   players(m) { client.players = m.players; drawScoreboard(); },
   start(m) {
     client.game = { total: m.total, players: m.players, settings: m.settings, roomRank: m.roomRank, scores: {}, over: false, myResults: {}, qs: [] };
@@ -1160,6 +1162,8 @@ function joinRoom(code, onFail) {
   peer.on("open", () => {
     const conn = peer.connect(full ? code : "ehq-" + code, { reliable: true });
     client.conn = conn;
+    // ランクマッチ：部屋の名前は残っているのに相手が応答しない（スマホでタブが裏に回った・閉じた直後など）と、いつまでも「相手を探しています」のままだった。8秒で見切って次の部屋へ（2026-12-01）
+    if (onFail) setTimeout(() => { if (client.peer === peer && !conn.open) { client.peer = null; client.conn = null; peer.destroy(); onFail({ type: "timeout" }); } }, 8000);
     conn.on("open", () => conn.send({ t: "join", id: profile.id, name: profile.name, rating: profile.rating }));
     conn.on("data", (m) => client.onMsg(m));
     conn.on("close", () => {
@@ -1180,6 +1184,7 @@ function leaveRoom() {
   if (client.host) client.host.close();
   const oldPeer = client.peer;
   client.peer = null; // 先に外してから閉じる（閉じたときに出るエラーで、ランクマッチの「次の部屋を探す」が動かないように）
+  client.conn = null; // 同じく、閉じたときの「部屋との接続が切れました」を出さないように
   if (oldPeer) oldPeer.destroy();
   Object.assign(client, { host: null, conn: null, peer: null, isHost: false, game: null, paused: false, daily: null, ranked: false, rankedRetry: null });
   drawPause();
@@ -1239,10 +1244,17 @@ async function showQr() {
   const btn = document.createElement("button");
   btn.id = "qr-btn"; btn.type = "button"; btn.title = "このページのQRコードを表示"; btn.textContent = "QR";
   btn.onclick = showQr;
+  // ロゴは一番左上、QR・バグ報告は右側へ（本人の要望・2026-12-01）。株式版はロゴの右に一般版へのリンク
   const h1 = document.querySelector("header h1");
   const wrap = document.createElement("div");
   wrap.className = "head-left";
-  h1.before(wrap); wrap.append(btn, h1);
+  h1.before(wrap); wrap.append(h1);
+  if (EDITION === "stock") {
+    const a = document.createElement("a");
+    a.id = "ed-link"; a.href = "../"; a.textContent = "一般版へ"; a.title = "かんたん早押しクイズ（一般版）を開く";
+    wrap.append(a);
+  }
+  document.querySelector("header .row").prepend(btn);
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && $("#qr-overlay")) { e.stopImmediatePropagation(); closeQr(); } }, true);
 }
 
@@ -1287,7 +1299,7 @@ document.addEventListener("click", async (e) => {
 });
 document.addEventListener("keydown", (e) => { if (e.key === "Escape" && $("#install-overlay")) { e.stopImmediatePropagation(); closeInstallHelp(); } }, true);
 
-// ---------- バグ報告（左上のボタン。3つの版すべて。本人の要望・2026-11-30） ----------
+// ---------- ご意見（右上のボタン。3つの版すべて。本人の要望・2026-11-30。2026-12-01に「バグ報告」から「ご意見」へ名前を変更、送り先のフォームは同じ） ----------
 // 送り先は Googleフォーム「簡単早押しクイズ バグ報告」。回答はスプレッドシート「簡単早押しクイズ バグ報告（回答）」に入る。
 // 版・画面・端末・そのときの問題・URLは自動で添える（報告する人は内容を書くだけ）。
 const BUG_URL = "https://docs.google.com/forms/d/e/1FAIpQLSd41utFJO-IpSmmZGFOvseQ8iiy61yOEzbKLtA82RIkTN6DfQ/formResponse";
@@ -1300,11 +1312,11 @@ function showBug() {
   const screen = (document.querySelector("#app h2") || {}).textContent || "";
   const ov = document.createElement("div");
   ov.id = "bug-overlay";
-  ov.innerHTML = `<div class="qr-box bug-box" role="dialog" aria-label="バグ報告">
+  ov.innerHTML = `<div class="qr-box bug-box" role="dialog" aria-label="ご意見">
     <button class="sub qr-close" title="閉じる（Esc）">✕</button>
-    <h2>バグを報告する</h2>
-    <p class="muted" style="text-align:left;margin:0 0 8px">表示がおかしい・正解なのに×になった・動かない など、気づいたことを教えてください。今の画面・端末${q ? "・出ていた問題" : ""}は自動で添えます。</p>
-    <textarea id="bug-body" rows="5" maxlength="1000" placeholder="どの画面で・何をしたら・どうなったか"></textarea>
+    <h2>ご意見を送る</h2>
+    <p class="muted" style="text-align:left;margin:0 0 8px">ご意見・ご要望や、表示がおかしい・正解なのに×になった・動かない など、気づいたことを教えてください。今の画面・端末${q ? "・出ていた問題" : ""}は自動で添えます。</p>
+    <textarea id="bug-body" rows="5" maxlength="1000" placeholder="ご意見・ご要望／不具合なら、どの画面で・何をしたら・どうなったか"></textarea>
     <label style="display:block;text-align:left;margin-top:6px">名前（任意）<input type="text" id="bug-name" maxlength="20" value="${esc(profile.name || "")}"></label>
     <div class="row" style="justify-content:center;margin-top:10px"><button id="bug-send">送信する</button><span id="bug-msg" class="muted"></span></div>
   </div>`;
@@ -1338,7 +1350,7 @@ function showBug() {
 }
 {
   const btn = document.createElement("button");
-  btn.id = "bug-btn"; btn.type = "button"; btn.title = "バグを報告する"; btn.textContent = "🐞 バグ報告";
+  btn.id = "bug-btn"; btn.type = "button"; btn.title = "ご意見を送る"; btn.textContent = "💬 ご意見";
   btn.onclick = showBug;
   $("#qr-btn").after(btn);
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && $("#bug-overlay")) { e.stopImmediatePropagation(); closeBug(); } }, true);
@@ -1961,6 +1973,7 @@ function rankedTry(i, races) {
   joinRoom(rankedSlotId(i), (e) => {
     client.rankedRetry = null;
     if (e && e.type === "peer-unavailable") rankedHost(i, races);
+    else if (e && e.type === "timeout") rankedTry(i + 1, 0);
     else { leaveRoom(); alert("通信エラーで相手を探せませんでした: " + (e && e.type)); }
   });
 }
@@ -1975,7 +1988,7 @@ function rankedHost(i, races) {
     RK.waitTimer = setTimeout(() => {
       if (client.host && !client.host.inGame && client.host.players.length < 2) {
         leaveRoom();
-        app.insertAdjacentHTML("afterbegin", `<div class="card"><p class="result-ng">ランクマッチの相手が見つかりませんでした。時間をおいて、もう一度お試しください。</p></div>`);
+        app.insertAdjacentHTML("afterbegin", `<div class="card"><p class="result-ng">ランクマッチの相手が見つかりませんでした。時間をおいて、もう一度お試しください。</p><p class="muted">2台で試すときは、引き継ぎコードで同じ記録にした端末どうしでは対戦できません。回線の組み合わせによっては、つながらないこともあります。</p></div>`);
       }
     }, RANKED_WAIT_SEC * 1000);
     client.host.handle(null, { t: "join", id: profile.id, name: profile.name, rating: profile.rating });
