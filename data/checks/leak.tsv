@@ -2908,29 +2908,29 @@ id	指紋	機械	目視	日付	メモ
 17_rekishi_gaka_seiyu-051	b714900c6e	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 17_rekishi_gaka_seiyu-052	6967ee6f3d	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 17_rekishi_gaka_seiyu-053	d8d8e5a12c	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
-17_rekishi_gaka_seiyu-054	65838a657a	ok	未	2026-11-30	
-17_rekishi_gaka_seiyu-055	0d1f3a40ae	ok	未	2026-11-30	
-17_rekishi_gaka_seiyu-056	ee4d86a707	ok	未	2026-11-30	
-17_rekishi_gaka_seiyu-057	43e42a0d6c	ok	未	2026-11-30	
-17_rekishi_gaka_seiyu-058	427fa79818	ok	未	2026-11-30	
-17_rekishi_gaka_seiyu-059	cddc098802	ok	未	2026-11-30	
-17_rekishi_gaka_seiyu-060	a7126dbfdc	ok	未	2026-11-30	
-17_rekishi_gaka_seiyu-061	f9ecb0480e	ok	未	2026-11-30	
+17_rekishi_gaka_seiyu-054	65838a657a	ok	ok	2026-11-30	Claude目視
+17_rekishi_gaka_seiyu-055	0d1f3a40ae	ok	ok	2026-11-30	Claude目視
+17_rekishi_gaka_seiyu-056	ee4d86a707	ok	ok	2026-11-30	Claude目視
+17_rekishi_gaka_seiyu-057	43e42a0d6c	ok	ok	2026-11-30	Claude目視
+17_rekishi_gaka_seiyu-058	427fa79818	ok	ok	2026-11-30	Claude目視
+17_rekishi_gaka_seiyu-059	cddc098802	ok	ok	2026-11-30	Claude目視
+17_rekishi_gaka_seiyu-060	a7126dbfdc	ok	ok	2026-11-30	Claude目視
+17_rekishi_gaka_seiyu-061	f9ecb0480e	ok	ok	2026-11-30	Claude目視
 17_rekishi_gaka_seiyu-062	c8c372e097	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
-17_rekishi_gaka_seiyu-063	f29e363f51	ok	未	2026-11-30	
+17_rekishi_gaka_seiyu-063	f29e363f51	ok	ok	2026-11-30	Claude目視
 17_rekishi_gaka_seiyu-064	25572ff2f8	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
-17_rekishi_gaka_seiyu-065	ea2c68aa22	ok	未	2026-11-30	
-17_rekishi_gaka_seiyu-066	aad17e9cd6	ok	未	2026-11-30	
-17_rekishi_gaka_seiyu-067	db0e823f74	ok	未	2026-11-30	
-17_rekishi_gaka_seiyu-068	874ec1b5c4	ok	未	2026-11-30	
-17_rekishi_gaka_seiyu-069	c7805e0a95	ok	未	2026-11-30	
-17_rekishi_gaka_seiyu-070	00f0f2cda9	ok	未	2026-11-30	
-17_rekishi_gaka_seiyu-071	fdfbd117d3	ok	未	2026-11-30	
+17_rekishi_gaka_seiyu-065	ea2c68aa22	ok	ok	2026-11-30	Claude目視
+17_rekishi_gaka_seiyu-066	aad17e9cd6	ok	ok	2026-11-30	Claude目視
+17_rekishi_gaka_seiyu-067	db0e823f74	ok	ok	2026-11-30	Claude目視
+17_rekishi_gaka_seiyu-068	874ec1b5c4	ok	ok	2026-11-30	Claude目視
+17_rekishi_gaka_seiyu-069	c7805e0a95	ok	ok	2026-11-30	Claude目視
+17_rekishi_gaka_seiyu-070	00f0f2cda9	ok	ok	2026-11-30	Claude目視
+17_rekishi_gaka_seiyu-071	fdfbd117d3	ok	ok	2026-11-30	Claude目視
 17_rekishi_gaka_seiyu-072	26863d80aa	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 17_rekishi_gaka_seiyu-073	b4f88a67bb	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 17_rekishi_gaka_seiyu-074	fcd93033de	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 17_rekishi_gaka_seiyu-075	e4194252b4	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
-17_rekishi_gaka_seiyu-076	8b7f191c7c	ok	未	2026-11-30	
+17_rekishi_gaka_seiyu-076	8b7f191c7c	ok	ok	2026-11-30	Claude目視
 17_rekishi_gaka_seiyu-077	54da8230fb	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 17_rekishi_gaka_seiyu-078	6c6130f3dd	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 17_rekishi_gaka_seiyu-079	5db73b0091	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
@@ -4236,6 +4236,17 @@ id	指紋	機械	目視	日付	メモ
 26_hokyo-369	16dd3f77b1	ok	ok	2026-11-30	Claude目視
 26_hokyo-370	c7e6f702e4	ok	ok	2026-11-30	Claude目視
 26_hokyo-371	e97ceb1cac	ok	ok	2026-11-30	Claude目視
+26_hokyo-372	d9c5cf0132	ok	ok	2026-11-30	Claude目視
+26_hokyo-373	95a4524541	ok	ok	2026-11-30	Claude目視
+26_hokyo-374	04178f340a	ok	ok	2026-11-30	Claude目視
+26_hokyo-375	b614bfce6b	ok	ok	2026-11-30	Claude目視
+26_hokyo-376	0de2be0841	ok	ok	2026-11-30	Claude目視
+26_hokyo-377	2d718a9318	ok	ok	2026-11-30	Claude目視
+26_hokyo-378	b9e8fc63bd	ok	ok	2026-11-30	Claude目視
+26_hokyo-379	dda49be1f6	ok	ok	2026-11-30	Claude目視
+26_hokyo-380	473bb9ca15	ok	ok	2026-11-30	Claude目視
+26_hokyo-381	e0b8727a8a	ok	ok	2026-11-30	Claude目視
+26_hokyo-382	57024cc4b5	ok	ok	2026-11-30	Claude目視
 27_ent_chara-001	f8dab5ec05	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 27_ent_chara-002	79db3c0607	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 27_ent_chara-003	c3a3e3d7e9	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
@@ -4948,6 +4959,11 @@ hard_26_hokyo_hard-062	e0127a0929	ok	ok	2026-11-30	Claude目視
 hard_26_hokyo_hard-063	6f6a10a84c	ok	ok	2026-11-30	Claude目視
 hard_26_hokyo_hard-064	bbb78bae38	ok	ok	2026-11-30	Claude目視
 hard_26_hokyo_hard-066	4d8c8d20c3	ok	ok	2026-11-30	Claude目視
+hard_26_hokyo_hard-067	a9c66abdc4	ok	ok	2026-11-30	Claude目視
+hard_26_hokyo_hard-068	e85dee0abc	ok	ok	2026-11-30	Claude目視
+hard_26_hokyo_hard-069	2439102b0c	ok	ok	2026-11-30	Claude目視
+hard_26_hokyo_hard-070	9ac71c0bd7	ok	ok	2026-11-30	Claude目視
+hard_26_hokyo_hard-071	c63b1bdc28	ok	ok	2026-11-30	Claude目視
 hard_26_zatsugaku_hard-001	3a9eefb25d	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 hard_26_zatsugaku_hard-002	4bc5ba9e18	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 hard_26_zatsugaku_hard-003	82d1022d7a	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
