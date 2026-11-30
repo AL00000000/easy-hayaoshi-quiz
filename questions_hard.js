@@ -433,4 +433,7 @@ window.HARD_QUESTIONS.push(
   {"id": "hard_32_songs_hard-002", "genre": "音楽", "text": "「ドラマツルギー」「心予報」「廻廻奇譚」などのヒット曲で知られる、日本のシンガーソングライターは誰でしょう？", "answer": "Eve", "reading": "いぶ", "accept": ["イブ"], "added": "2026-12-01", "hard": true},
   {"id": "hard_32_songs_hard-003", "genre": "音楽", "text": "「プロローグ」「あなたがいることで」「それを愛と呼ぶなら」などのヒット曲で知られる、日本の歌手は誰でしょう？", "answer": "Uru", "reading": "うる", "accept": ["ウル"], "added": "2026-12-01", "hard": true},
   {"id": "hard_32_songs_hard-004", "genre": "音楽", "text": "「Lovers」「フィクション」「ファンファーレ」などのヒット曲で知られる、日本のロックバンドは何でしょう？", "answer": "sumika", "reading": "すみか", "accept": ["スミカ"], "added": "2026-12-01", "hard": true},
+  {"id": "hard_32_songs_hard-005", "genre": "音楽", "text": "「恋するカレン」「幸せな結末」「君は天然色」などのヒット曲で知られる日本のシンガーソングライターは誰でしょう？", "answer": "大瀧詠一", "reading": "おおたきえいいち", "accept": ["大滝詠一"], "added": "2026-12-01", "hard": true},
+  {"id": "hard_32_songs_hard-006", "genre": "音楽", "text": "「夏なんです」「12月の雨の日」「風をあつめて」などのヒット曲で知られる日本のロックバンドは何でしょう？", "answer": "はっぴいえんど", "reading": "はっぴいえんど", "accept": [], "added": "2026-12-01", "hard": true},
+  {"id": "hard_32_songs_hard-007", "genre": "音楽", "text": "「カローラIIにのって」「ラブリー」「今夜はブギー・バック」などのヒット曲で知られる日本のシンガーソングライターは誰でしょう？", "answer": "小沢健二", "reading": "おざわけんじ", "accept": ["オザケン"], "added": "2026-12-01", "hard": true},
 );
