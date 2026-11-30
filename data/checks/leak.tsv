@@ -2927,7 +2927,7 @@ id	指紋	機械	目視	日付	メモ
 16_zatsugaku-039	de37d0bca8	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 16_zatsugaku-040	8d261fd46c	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 16_zatsugaku-041	1138bcc952	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
-17_rekishi_gaka_seiyu-001	26e34522cf	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
+17_rekishi_gaka_seiyu-001	863e2f755e	ok	未	2026-12-01	
 17_rekishi_gaka_seiyu-002	94321157f0	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 17_rekishi_gaka_seiyu-003	9a9fa477b9	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 17_rekishi_gaka_seiyu-004	46a383571c	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
@@ -4704,7 +4704,7 @@ gk-amundsen	7ef24b40f0	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 gk-ao	84e5205f30	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 gk-aomori	767e205b83	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 gk-armstrong	cdf4285d98	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
-gk-beethoven	10686e13e6	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
+gk-beethoven	d116e70e75	ok	未	2026-12-01	
 gk-bell	0e17a8c374	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 gk-biwako	8190e9b7b5	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 gk-canberra	66160f3098	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
@@ -4748,7 +4748,7 @@ gk-shimane	5f43ad1495	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 gk-shinano	4ca7b446eb	ok	未	2026-12-01	
 gk-shotoku	82c9e71b0a	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 gk-soseki	20d1162933	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
-gk-tokyo	fce28215ad	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
+gk-tokyo	87aacd87f0	ok	未	2026-12-01	
 gk-tottori	ddae93d6f9	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 gk-truffle	b6a18be9cf	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 gk-uma	21c13125dd	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）

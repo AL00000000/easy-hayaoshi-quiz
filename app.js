@@ -89,7 +89,11 @@ const saveProfile = () => { LS.set("ehq.profile", profile); drawMe(); if (typeof
 // レーティング → ランク（境界は暫定）
 const RANKS = [["S", 1500], ["A", 1300], ["B", 1100], ["C", -Infinity]];
 const rankOf = (r) => RANKS.find(([, t]) => r >= t)[0];
-const RANK_TARGET = { C: 0.7, B: 0.55, A: 0.4, S: 0.25 }; // そのランクの部屋で狙う正答率
+// ランクD（2026-12-01 本人指定）：レーティング1000未満は、表示はCのまま、出題では内部のランクDとして扱い、
+// 4割をランクD専用の超簡単な問題（データの「印」欄に「ランクD」・q.rankD）から出す。専用の問題はランクD以外・今日の10問には出さない
+const RANK_D_BELOW = 1000, RANK_D_SHARE = 0.4;
+const playRankOf = (r) => (r < RANK_D_BELOW ? "D" : rankOf(r));
+const RANK_TARGET = { D: 0.8, C: 0.7, B: 0.55, A: 0.4, S: 0.25 }; // そのランクの部屋で狙う正答率
 function drawMe() {
   $("#me-box").innerHTML = `${esc(profile.name)} <span class="rank">${rankOf(profile.rating)}</span> ${Math.round(profile.rating)}`;
 }
@@ -496,7 +500,7 @@ class Host {
     const avg = this.players.reduce((a, p) => a + p.rating, 0) / this.players.length;
     this.roomRank = rankOf(avg);
     if (EDITION === "pokemon") s.pfocus = movesMode() ? "moves" : "normal"; // 部屋を立てたあとに切り替えても効くように
-    this.qlist = this.daily ? dailyQuestions(this.daily.key, this.daily.mode) : !this.online && newModeDays() ? pickNewQuestions(s.count, s.genre, s) : pickQuestions(s.count, this.roomRank, s.genre, s);
+    this.qlist = this.daily ? dailyQuestions(this.daily.key, this.daily.mode) : !this.online && newModeDays() ? pickNewQuestions(s.count, s.genre, s) : pickQuestions(s.count, avg < RANK_D_BELOW ? "D" : this.roomRank, s.genre, s); // 表示の部屋のランクはCのまま、出題だけランクD
     this.scores = Object.fromEntries(this.players.map((p) => [p.id, 0]));
     this.reviewCount = {}; this.isReview = this.qlist.map(() => false);
     this.log = [];
@@ -700,7 +704,7 @@ function toggleMovesMode() {
 // stats は種族値の設定（文字）か、設定そのもの（{ pstats, pfocus }）
 function genrePool(genre = "all", opt = "off") {
   const o = typeof opt === "string" ? { pstats: opt } : opt || {}, stats = o.pstats;
-  let base0 = window.QUESTIONS.filter((GENRE_FILTERS[genre] || GENRE_FILTERS.all)[1]);
+  let base0 = window.QUESTIONS.filter((GENRE_FILTERS[genre] || GENRE_FILTERS.all)[1]).filter((q) => !q.rankD);
   if (genre === "stock" && o.scope && o.scope !== "all") { const f = base0.filter((q) => inStockScope(q, o.scope)); if (f.length) base0 = f; } // 範囲に1問もなければ（分類が変わったときなど）すべてから出す
   if (genre === "pokemon" && o.pfocus === "moves") return base0.filter(isMoveItemQ);
   const base = base0.filter((q) => !isMoveItemQ(q));
@@ -730,7 +734,7 @@ function newPool(genre = "all", stats = defaultSettings()) {
 }
 function pickNewQuestions(count, genre, stats) {
   const pool = newPool(genre, stats);
-  if (!pool.length) return pickQuestions(count, rankOf(profile.rating), genre, stats);
+  if (!pool.length) return pickQuestions(count, playRankOf(profile.rating), genre, stats);
   return shuffle(pool).sort((a, b) => (a.added < b.added ? 1 : a.added > b.added ? -1 : 0)).slice(0, count);
 }
 // 日本語入力がオンでも効くように、キーの位置（code）と文字（key：n・N・全角のｎ）のどちらでも判定する
@@ -753,7 +757,13 @@ document.addEventListener("pointerdown", (e) => {
 });
 
 function pickQuestions(count, rank, genre = "all", stats = "off") {
-  const target = RANK_TARGET[rank];
+  if (rank === "D" && count) {
+    // ランクD：4割をランクD専用の問題から、残りをふつうの問題（ランクCの狙い）から出し、混ぜる
+    const dpool = shuffle(window.QUESTIONS.filter((GENRE_FILTERS[genre] || GENRE_FILTERS.all)[1]).filter((q) => q.rankD));
+    const nd = Math.min(dpool.length, Math.round(count * RANK_D_SHARE));
+    return shuffle(dpool.slice(0, nd).concat(pickQuestions(count - nd, "C", genre, stats)));
+  }
+  const target = RANK_TARGET[rank] ?? RANK_TARGET.C;
   const pool = genrePool(genre, stats);
   if (!count) count = pool.length; // 問題数「範囲の全部」
   const so = typeof stats === "string" ? { pstats: stats } : stats || {};
@@ -836,7 +846,7 @@ const handlers = {
     if (i >= 0) s.booReasons[i] = e; else s.booReasons.push(e);
     if (s.booReasons.length > 100) s.booReasons.splice(0, s.booReasons.length - 100);
     saveStats();
-    if (m.pid === profile.id) { const el = document.querySelector(`.boo-form[data-q="${CSS.escape(m.qid)}"] .boo-sent`); if (el) el.textContent = "送りました"; }
+    if (m.pid === profile.id) { const el = document.querySelector(`.boo-form[data-q="${CSS.escape(m.qid)}"] .boo-sent`); if (el) el.textContent = m.reasons.length || m.text ? "送りました" : "送りました（理由なし）"; }
     if (m.pid === profile.id) sendFeedback({ q: m.qid, c: m.cat, r: m.reasons, t: m.text });
   },
   boo(m) {
@@ -1883,9 +1893,9 @@ function onEnd(m) {
     <p class="muted">悪い問題だと思ったら ${THUMB_DOWN.replace('width="22" height="22"', 'width="14" height="14"')} を押してください（もう一度押すと取り消し）。</p>
     <table>${m.log.map((l) => { const q = QMAP[l.qid] || g.qs.find((x) => x.id === l.qid); const r = l.results[profile.id]; return `<tr><td>${esc(q.text)}<br><b>${esc(q.answer)}</b> <span class="muted">あなた：${!r ? "答えず" : r.ok ? "○" : "×"}</span></td><td><button class="boo" data-q="${esc(l.qid)}" title="よくない問題" aria-label="よくない問題" aria-pressed="false">${THUMB_DOWN}</button></td></tr>
       <tr class="boo-row" data-q="${esc(l.qid)}" hidden><td colspan="2"><div class="boo-form" data-q="${esc(l.qid)}">
-        <div class="muted">よくないと思った理由（任意・いくつでも）。送った内容は運営に届き、問題を直すのに使います（名前と一緒に公開の場所に保存されます）</div>
+        <div class="muted">よくないと思った理由（任意・いくつでも。書かずに「送信する」でも、送らずに画面を移っても👎は届きます）。送った内容は運営に届き、問題を直すのに使います（名前と一緒に公開の場所に保存されます）</div>
         <div class="boo-reasons">${BOO_REASONS.map((x) => `<label><input type="checkbox" value="${esc(x)}"> ${esc(x)}</label>`).join("")}</div>
-        <div class="row"><input type="text" class="boo-text" maxlength="200" placeholder="具体的に（例：○○も正解になる）" style="flex:1;min-width:200px"><button class="sub boo-send">理由を送る</button><span class="muted boo-sent"></span></div>
+        <div class="row"><input type="text" class="boo-text" maxlength="200" placeholder="具体的に（例：○○も正解になる）" style="flex:1;min-width:200px"><button class="sub boo-send">送信する</button><span class="muted boo-sent"></span></div>
       </div></td></tr>`; }).join("")}</table>
   </div>
   <div class="row">${client.ranked ? `<button id="again-ranked">もう一度ランクマッチ</button><button class="sub" id="leave">トップに戻る</button>` : client.daily ? `<button id="leave">トップに戻る</button>` : `${client.isHost ? `<button id="again">部屋に戻る</button>` : `<span class="muted">部屋を立てた人が戻るのを待っています</span>`}<button class="sub" id="leave">部屋を出る</button>`}</div>`;
@@ -1895,7 +1905,7 @@ function onEnd(m) {
     f.querySelector(".boo-send").onclick = () => {
       const reasons = [...f.querySelectorAll("input[type=checkbox]:checked")].map((x) => x.value);
       const text = f.querySelector(".boo-text").value.trim();
-      if (!reasons.length && !text) { f.querySelector(".boo-sent").textContent = "理由を選ぶか書いてください"; return; }
+      // 理由を書かずに送ってもよい（👎が入ったことだけが届く）。送らずに画面を移っても、👎を押した時点で記録済み（本人の要望・2026-12-01）
       f.querySelector(".boo-sent").textContent = "送信中…";
       client.send({ t: "booReason", qid: f.dataset.q, reasons, text });
     };

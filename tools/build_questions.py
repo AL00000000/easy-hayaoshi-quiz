@@ -150,6 +150,8 @@ def main():
                 q["added"] = dates[ln]  # この行を最後に変えた日（新問モード用）
             if "文中可" in flags:
                 q["inText"] = True
+            if "ランクD" in flags:
+                q["rankD"] = True  # ランクD（レーティング1000未満）専用の超簡単な問題。ほかのランク・今日の10問には出さない（2026-12-01 本人指定）
             if hard:
                 q["hard"] = True
             q["_where"] = f"{base}:{ln}"
