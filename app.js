@@ -331,6 +331,7 @@ class Host {
   constructor(online) {
     this.online = online;
     this.players = []; // {id,name,rating}
+    this.ranked = false; // ランクマッチの部屋か（ランクマッチは未実装なので今は常に false。true のときだけレーティングが動く）
     this.conns = new Map(); // pid -> conn
     this.settings = defaultSettings();
     this.inGame = false;
@@ -479,9 +480,11 @@ class Host {
   finish() {
     this.inGame = false;
     this.paused = false;
-    const deltas = eloDeltas(this.startPlayers, this.scores);
+    // レーティングはランクマッチだけで動かす（2026-11-30 本人指定）。ランクマッチはまだ無いので、今はどの対戦でも変動しない
+    const ranked = !!this.ranked;
+    const deltas = ranked ? eloDeltas(this.startPlayers, this.scores) : {};
     for (const p of this.players) p.rating += deltas[p.id] || 0;
-    this.broadcast({ t: "end", scores: this.scores, deltas, log: this.log, players: this.startPlayers });
+    this.broadcast({ t: "end", scores: this.scores, deltas, ranked, log: this.log, players: this.startPlayers });
   }
   onBoo(pid, qid, on) {
     if (!this.log || !this.log.some((l) => l.qid === qid)) return;
@@ -937,7 +940,7 @@ function renderHome() {
   <div class="card">
     <h2>名前</h2>
     <div class="row"><input type="text" id="name" maxlength="16" value="${esc(profile.name)}"> <button class="sub" id="save-name">保存</button></div>
-    <p class="muted">ランク <span class="rank">${rankOf(profile.rating)}</span> レーティング ${Math.round(profile.rating)}（2人以上の対戦で変動）</p>
+    <p class="muted">ランク <span class="rank">${rankOf(profile.rating)}</span> レーティング ${Math.round(profile.rating)}（ランクマッチでだけ変動。ランクマッチは準備中）</p>
   </div>
   <div class="card">
     <h2>遊ぶ</h2>
@@ -1583,15 +1586,16 @@ function onEnd(m) {
   g.myBoos = new Set();
   g.endLog = m.log;
   const solo = m.players.length < 2;
-  const myDelta = m.deltas[profile.id] || 0;
-  if (!solo) { profile.rating += myDelta; profile.games = (profile.games || 0) + 1; saveProfile(); }
+  const rated = !!m.ranked && !solo; // レーティングはランクマッチだけで動く（古いホストから deltas が届いても使わない）
+  const myDelta = rated ? m.deltas[profile.id] || 0 : 0;
+  if (rated) { profile.rating += myDelta; profile.games = (profile.games || 0) + 1; saveProfile(); }
   const ranking = m.players.slice().sort((a, b) => (m.scores[b.id] || 0) - (m.scores[a.id] || 0));
   const dailyHTML = client.daily ? dailyResultHTML(m) : "";
   app.innerHTML = dailyHTML + (client.daily ? "" : `
   <div class="card">
     <h2>結果</h2>
     <table><tr><th>順位</th><th>名前</th><th>正解数</th><th>レーティング</th></tr>
-    ${ranking.map((p, i) => `<tr><td>${i + 1}</td><td>${esc(p.name)}</td><td>${m.scores[p.id] || 0}</td><td>${solo ? "（1人プレイは変動なし）" : `${Math.round(p.rating)} → ${Math.round(p.rating + (m.deltas[p.id] || 0))}（${(m.deltas[p.id] || 0) >= 0 ? "+" : ""}${m.deltas[p.id] || 0}）`}</td></tr>`).join("")}
+    ${ranking.map((p, i) => `<tr><td>${i + 1}</td><td>${esc(p.name)}</td><td>${m.scores[p.id] || 0}</td><td>${!rated ? "（ランクマッチ以外は変動なし）" : `${Math.round(p.rating)} → ${Math.round(p.rating + (m.deltas[p.id] || 0))}（${(m.deltas[p.id] || 0) >= 0 ? "+" : ""}${m.deltas[p.id] || 0}）`}</td></tr>`).join("")}
     </table>
   </div>`) + `
   <div class="card">
