@@ -1116,10 +1116,15 @@ function joinRoom(code, onFail) {
     client.conn = conn;
     conn.on("open", () => conn.send({ t: "join", id: profile.id, name: profile.name, rating: profile.rating }));
     conn.on("data", (m) => client.onMsg(m));
-    conn.on("close", () => { if (client.conn !== conn) return; alert("部屋との接続が切れました"); leaveRoom(); });
+    conn.on("close", () => {
+      if (client.conn !== conn) return;
+      if (client.ranked && client.game && client.game.over) { client.conn = null; return; } // ランクマッチ：終わったあとに部屋が閉じても、結果の画面はそのまま
+      alert("部屋との接続が切れました"); leaveRoom();
+    });
   });
   peer.on("error", (e) => {
-    if (onFail) { peer.destroy(); client.peer = null; return onFail(e); } // ランクマッチ：入れなかったら次の部屋か、自分が部屋を立てる
+    if (client.peer !== peer) return; // 抜けたあと（leaveRoom 後）に届いたエラーは無視する
+    if (onFail && !client.conn?.open) { client.peer = null; peer.destroy(); return onFail(e); } // ランクマッチ：入れなかったら次の部屋か、自分が部屋を立てる
     alert(e.type === "peer-unavailable" ? "その部屋は見つかりませんでした" : "通信エラー: " + e.type); leaveRoom();
   });
 }
@@ -1127,7 +1132,9 @@ function leaveRoom() {
   stopAll();
   if (typeof rankedCleanup === "function") rankedCleanup();
   if (client.host) client.host.close();
-  if (client.peer) client.peer.destroy();
+  const oldPeer = client.peer;
+  client.peer = null; // 先に外してから閉じる（閉じたときに出るエラーで、ランクマッチの「次の部屋を探す」が動かないように）
+  if (oldPeer) oldPeer.destroy();
   Object.assign(client, { host: null, conn: null, peer: null, isHost: false, game: null, paused: false, daily: null, ranked: false, rankedRetry: null });
   drawPause();
   renderHome();
@@ -1898,7 +1905,7 @@ function rankedTry(i, races) {
   joinRoom(rankedSlotId(i), (e) => {
     client.rankedRetry = null;
     if (e && e.type === "peer-unavailable") rankedHost(i, races);
-    else rankedTry(i + 1, 0);
+    else { leaveRoom(); alert("通信エラーで相手を探せませんでした: " + (e && e.type)); }
   });
 }
 function rankedHost(i, races) {
