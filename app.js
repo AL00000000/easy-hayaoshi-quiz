@@ -207,6 +207,32 @@ function answerPairs(q) {
       if (rr) out.push([f.slice(0, -k.length), rd.slice(0, -rr.length), SAFE_SUFFIXES.has(k)]);
     }
   }
+  if (q.genre === "株式") out.push(...companyShortPairs(q.answer, q.reading));
+  return out;
+}
+// 株式の問題は、社名の後ろの「製菓」「ホールディングス」などを省いても正解にする（森永製菓←森永、アサヒグループホールディングス←アサヒ。本人の要望・2026-11-30）
+// 2段まで省ける（信越化学工業→信越化学→信越）。省いた形が3社以上の答えの頭と同じ（三菱・三井・住友・日本・東京など）ときは、どの会社か決まらないので正解にしない
+// 省いた形がほかの問題の答えそのもののときも正解にしない（judgeText の safe=false の扱い）
+const COMPANY_SUFFIXES = [
+  ["ホールディングス", "ほーるでぃんぐす"], ["フィナンシャルグループ", "ふぃなんしゃるぐるーぷ"], ["グループ", "ぐるーぷ"], ["製作所", "せいさくしょ"], ["重工業", "じゅうこうぎょう"],
+  ["工業", "こうぎょう"], ["産業", "さんぎょう"], ["製菓", "せいか"], ["製薬", "せいやく"], ["薬品", "やくひん"], ["乳業", "にゅうぎょう"], ["食品", "しょくひん"],
+  ["電機", "でんき"], ["電気", "でんき"], ["電工", "でんこう"], ["電子", "でんし"], ["化学", "かがく"], ["化成", "かせい"], ["自動車", "じどうしゃ"],
+  ["商事", "しょうじ"], ["物産", "ぶっさん"], ["建設", "けんせつ"], ["不動産", "ふどうさん"], ["電鉄", "でんてつ"], ["鉄道", "てつどう"], ["電力", "でんりょく"],
+  ["ガス", "がす"], ["郵船", "ゆうせん"], ["汽船", "きせん"], ["航空", "こうくう"], ["興業", "こうぎょう"], ["紡績", "ぼうせき"], ["製鉄", "せいてつ"], ["精機", "せいき"],
+  ["銀行", "ぎんこう"], ["証券", "しょうけん"], ["エレクトロニクス", "えれくとろにくす"], ["ファーマ", "ふぁーま"],
+].map((xs) => xs.map(loose)).sort((a, b) => b[0].length - a[0].length);
+let STOCK_ANSWERS_LOOSE = null;
+function companyShortPairs(answer, reading) {
+  STOCK_ANSWERS_LOOSE ||= window.QUESTIONS.filter((x) => x.genre === "株式").map((x) => loose(x.answer));
+  const out = [];
+  let f = loose(answer), rd = loose(reading);
+  for (let step = 0; step < 2; step++) {
+    const hit = COMPANY_SUFFIXES.find(([k, r]) => f.endsWith(k) && rd.endsWith(r) && f.length - k.length >= 2 && rd.length - r.length >= 2);
+    if (!hit) break;
+    f = f.slice(0, -hit[0].length); rd = rd.slice(0, -hit[1].length);
+    if (STOCK_ANSWERS_LOOSE.filter((a) => a.startsWith(f)).length >= 3) break;
+    out.push([f, rd, false]);
+  }
   return out;
 }
 function inputVariants(s) {
