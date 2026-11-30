@@ -20,6 +20,7 @@ label { display: block; margin: 8px 0; }
 #qtext .rest { color: #bbb; }
 #buzz { display: block; width: 100%; height: 90px; font-size: 28px; background: #c0392b; border-color: #c0392b; margin-top: 10px; }
 #buzz:disabled { background: #999; border-color: #999; }
+#pass-btn { display: block; width: 100%; margin-top: 8px; font-size: 18px; }
 .status { font-size: 18px; margin: 10px 0; min-height: 28px; }
 .typed { font-size: 30px; letter-spacing: .1em; min-height: 44px; border-bottom: 2px solid #263a5c; margin: 8px 0; }
 .choices { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 10px; }

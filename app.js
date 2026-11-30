@@ -378,6 +378,7 @@ class Host {
     else if (m.t === "boo") this.onBoo(pid, m.qid, !!m.on);
     else if (m.t === "booReason") this.onBooReason(pid, m);
     else if (m.t === "pause") this.setPaused(!!m.on, pid);
+    else if (m.t === "pass") this.onPass(pid);
     else if (m.t === "retry") { const c = this.cur; if (this.inGame && c && !c.closed && c.rights.includes(pid) && !c.results[pid]) this.broadcast({ t: "retry", pid }); }
   }
   leave(pid) {
@@ -444,11 +445,21 @@ class Host {
     if (!c || c.closed || !c.rights.includes(pid) || c.results[pid]) return;
     const b = c.buzzes.find((x) => x.pid === pid), len = qUnits(c.q).length;
     c.results[pid] = { ok, text, pos: b && len ? Math.min(1, Number(b.charIdx) / len) : null };
+    if (text === "（パス）" && !this.online && !this.daily) c.passed = true;
     this.broadcast({ t: "answered", pid, ok, text });
     const allAnswered = c.rights.every((p) => c.results[p]);
     if (this.settings.mode === 1) return this.reveal();
     const full = c.rights.length >= c.slots || c.rights.length >= this.players.length;
     if (allAnswered && (full || c.timeUp)) this.reveal();
+  }
+  // ひとり練習のパス：すぐ正解を出して次へ（部屋・今日の10問では使わない）
+  onPass(pid) {
+    const c = this.cur;
+    if (this.online || this.daily || !this.inGame || this.paused || !c || c.closed) return;
+    stopSpeak();
+    c.passed = true;
+    if (c.rights.includes(pid) && !c.results[pid]) this.onAnswer(pid, false, "（パス）");
+    else this.reveal();
   }
   onTimeUp() {
     const c = this.cur;
@@ -463,7 +474,7 @@ class Host {
     for (const [pid, r] of Object.entries(c.results)) if (r.ok) this.scores[pid] = (this.scores[pid] || 0) + 1;
     this.log.push({ qid: c.q.id, results: c.results });
     this.broadcast({ t: "reveal", q: c.q, results: c.results, scores: this.scores });
-    this.later(() => this.next(), 2500);
+    this.later(() => this.next(), c.passed ? 1500 : 2500); // パスしたときはテンポよく次へ
   }
   finish() {
     this.inGame = false;
@@ -1163,8 +1174,10 @@ function renderGame() {
     <div class="status" id="status"></div>
     <div id="answer-area"></div>
     <button id="buzz" disabled>押す！${TOUCH ? "" : "（スペース）"}</button>
+    ${canPass() ? `<button id="pass-btn" class="sub">パス${TOUCH ? "" : "（S）"}</button>` : ""}
   </div>`;
   $("#buzz").onclick = buzz;
+  if ($("#pass-btn")) $("#pass-btn").onclick = pass;
   client.paused = false; client.timers = makeRegistry();
   drawPause();
   drawScoreboard();
@@ -1259,6 +1272,21 @@ function statChart(bs, shown, all) {
 function updateBuzz() {
   const b = $("#buzz"), c = client.game?.cur;
   if (b) b.disabled = !(c && c.myState === "listen" && c.t0 != null);
+  const p = $("#pass-btn");
+  if (p) p.disabled = !(c && ["wait", "listen", "buzzed", "answering"].includes(c.myState));
+}
+// パスはひとり練習だけ（部屋と今日の10問では出さない）
+const canPass = () => !!(client.isHost && client.host && !client.host.online && !client.daily);
+function pass() {
+  const c = client.game?.cur;
+  if (!canPass() || !c || client.paused || client.game.over || !["wait", "listen", "buzzed", "answering"].includes(c.myState)) return;
+  stopSpeak();
+  if (c.myState === "answering") { submitAnswer(false, "（パス）"); return; } // 解答中のパスは不正解として送る（ホストがすぐ正解を出す）
+  c.myState = "over";
+  pauseStream();
+  c.delayTimer?.cancel();
+  updateBuzz();
+  client.send({ t: "pass" });
 }
 function buzz() {
   const c = client.game?.cur;
@@ -1643,6 +1671,7 @@ document.addEventListener("keydown", (e) => {
   if (e.key === "Escape" || (e.key.toLowerCase() === "p" && !inInput)) { if (!client.game.over) { e.preventDefault(); togglePause(); } return; }
   if (client.paused) return;
   if (e.code === "Space" && !inInput) { e.preventDefault(); buzz(); return; }
+  if (e.code === "KeyS" && !inInput && !e.altKey && !e.ctrlKey && !e.metaKey && canPass()) { e.preventDefault(); pass(); return; }
   if (c.myState === "answering" && c.choices && /^[1-4]$/.test(e.key)) { e.preventDefault(); pickChoice(Number(e.key) - 1); }
 });
 
