@@ -81,4 +81,9 @@ window.HARD_QUESTIONS.push(
   {"id": "hard_24_gakkou_hard-042", "genre": "科学", "text": "鉄や銅のような金属のうち、たたくとうすく広がる性質を何というでしょう？", "answer": "展性", "reading": "てんせい", "accept": [], "added": "2026-11-30", "hard": true},
   {"id": "hard_24_gakkou_hard-043", "genre": "科学", "text": "化学変化のときに熱を出し、まわりの温度が上がる反応を何というでしょう？", "answer": "発熱反応", "reading": "はつねつはんのう", "accept": [], "added": "2026-11-30", "hard": true},
   {"id": "hard_24_gakkou_hard-044", "genre": "科学", "text": "化学変化のときにまわりから熱をうばい、まわりの温度が下がる反応を何というでしょう？", "answer": "吸熱反応", "reading": "きゅうねつはんのう", "accept": [], "added": "2026-11-30", "hard": true},
+  {"id": "hard_24_gakkou_hard-045", "genre": "社会", "text": "1858年から1859年にかけて、大老の井伊直弼が、日米修好通商条約に反対する大名や公家、吉田松陰らを処罰した事件を何というでしょう？", "answer": "安政の大獄", "reading": "あんせいのたいごく", "accept": [], "added": "2026-11-30", "hard": true},
+  {"id": "hard_24_gakkou_hard-046", "genre": "社会", "text": "1925年に普通選挙法と同じ年に制定された、共産主義などの運動を取りしまるための法律を何というでしょう？", "answer": "治安維持法", "reading": "ちあんいじほう", "accept": [], "added": "2026-11-30", "hard": true},
+  {"id": "hard_24_gakkou_hard-047", "genre": "社会", "text": "第二次世界大戦後、日本の経済を支配してきた三井・三菱・住友などの大企業集団を解体した改革を何というでしょう？", "answer": "財閥解体", "reading": "ざいばつかいたい", "accept": [], "added": "2026-11-30", "hard": true},
+  {"id": "hard_24_gakkou_hard-048", "genre": "社会", "text": "1837年に、大坂町奉行所の元与力で陽明学者だった人物が、ききんに苦しむ人々を救うために起こした反乱の、中心人物は誰でしょう？", "answer": "大塩平八郎", "reading": "おおしおへいはちろう", "accept": [], "added": "2026-11-30", "hard": true},
+  {"id": "hard_24_gakkou_hard-049", "genre": "社会", "text": "1919年に第一次世界大戦の講和会議で結ばれた、ドイツに領土の削減や巨額の賠償を課した条約を何というでしょう？", "answer": "ベルサイユ条約", "reading": "べるさいゆじょうやく", "accept": ["ヴェルサイユ条約"], "added": "2026-11-30", "hard": true},
 );
