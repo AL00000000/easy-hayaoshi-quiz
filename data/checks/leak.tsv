@@ -2298,7 +2298,7 @@ id	指紋	機械	目視	日付	メモ
 09_stock-308	14a2b761f7	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 09_stock-309	35f7bdbf4f	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 09_stock-310	7bb9aa56f0	ok	ok	2026-11-30	AI仕分けで、わざと簡単・定義の説明として残す
-09_stock-311	5f4bbb2863	ok	未	2026-12-01	
+09_stock-311	5f4bbb2863	ok	ok	2026-12-01	Claude目視（社名の核も確認）
 09_stock-312	9925dc649e	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 09_stock-313	f9a2f96d13	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 09_stock-314	5373995048	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
@@ -2344,7 +2344,7 @@ id	指紋	機械	目視	日付	メモ
 09_stock-354	0a6a32e719	ok	ok	2026-11-30	AI仕分けで答えもれを直した
 09_stock-355	956de08a87	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 09_stock-356	978aaa75e2	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
-09_stock-357	03942cba86	ok	未	2026-12-01	
+09_stock-357	03942cba86	ok	ok	2026-12-01	Claude目視（社名の核も確認）
 09_stock-358	e40ec2ec95	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 09_stock-359	25baa2acc6	ok	ok	2026-11-30	AI仕分けで答えもれを直した
 09_stock-360	b2077a5a2a	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
@@ -2368,7 +2368,7 @@ id	指紋	機械	目視	日付	メモ
 09_stock-378	faf840c1f4	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 09_stock-379	7609ef1756	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 09_stock-380	59d8d7ab02	ok	ok	2026-11-30	AI仕分けで答えもれを直した
-09_stock-381	7208dcbd5f	ok	未	2026-12-01	
+09_stock-381	7208dcbd5f	ok	ok	2026-12-01	Claude目視（社名の核も確認）
 09_stock-382	9b6b86a6a4	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 09_stock-383	694ef6fdff	ok	ok	2026-11-30	AI仕分けで答えもれを直した
 09_stock-384	cf51c82d27	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
@@ -2380,7 +2380,7 @@ id	指紋	機械	目視	日付	メモ
 09_stock-390	3fc251e061	ok	ok	2026-11-30	AI仕分けで答えもれを直した
 09_stock-391	fc85992b29	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 09_stock-392	b4ceee1d8c	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
-09_stock-393	98b5ad6f38	ok	未	2026-12-01	
+09_stock-393	98b5ad6f38	ok	ok	2026-12-01	Claude目視（社名の核も確認）
 09_stock-394	5adf170edf	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 09_stock-395	e7b3e03c27	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 09_stock-396	4eb11e2e95	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
@@ -2395,12 +2395,12 @@ id	指紋	機械	目視	日付	メモ
 09_stock-405	f5e1e55995	ok	ok	2026-11-30	AI仕分けで答えもれを直した
 09_stock-406	83f28563e0	ok	ok	2026-11-30	AI仕分けで答えもれを直した
 09_stock-407	a49658e1f1	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
-09_stock-408	80480d0e9d	ok	未	2026-12-01	
+09_stock-408	80480d0e9d	ok	ok	2026-12-01	Claude目視（社名の核も確認）
 09_stock-409	69a8aad10d	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 09_stock-410	d72dfee17d	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 09_stock-411	e817f17bb3	ok	ok	2026-11-30	AI仕分けで答えもれを直した
 09_stock-412	de3ccda8bc	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
-09_stock-413	78d66c9cc4	ok	未	2026-12-01	
+09_stock-413	78d66c9cc4	ok	ok	2026-12-01	Claude目視（社名の核も確認）
 09_stock-414	8fb769855c	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 09_stock-415	bfa349419b	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 09_stock-416	9b0b6e4027	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
@@ -2415,13 +2415,13 @@ id	指紋	機械	目視	日付	メモ
 09_stock-425	a12afa61dd	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 09_stock-426	079a597553	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 09_stock-427	93ad70e514	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
-09_stock-428	f2fc3d95bd	ok	未	2026-12-01	
+09_stock-428	f2fc3d95bd	ok	ok	2026-12-01	Claude目視（社名の核も確認）
 09_stock-429	230593ded2	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 09_stock-430	deb48ab331	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 09_stock-431	dfbb351cd3	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 09_stock-432	835b74be46	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 09_stock-433	9cbe30b733	ok	ok	2026-11-30	AI仕分けで答えもれを直した
-09_stock-434	c168bb3563	ok	未	2026-12-01	
+09_stock-434	c168bb3563	ok	ok	2026-12-01	Claude目視（社名の核も確認）
 09_stock-435	301ab90c00	ok	ok	2026-11-30	AI仕分けで答えもれを直した
 09_stock-436	efb86dad9a	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 09_stock-437	68a634d587	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
@@ -2436,7 +2436,7 @@ id	指紋	機械	目視	日付	メモ
 09_stock-446	1de6d371a6	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 09_stock-447	10a50b9f0f	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 09_stock-448	3dd73ab3b9	ok	ok	2026-11-30	AI仕分けで答えもれを直した
-09_stock-449	fabbf168ce	ok	未	2026-12-01	
+09_stock-449	fabbf168ce	ok	ok	2026-12-01	Claude目視（社名の核も確認）
 09_stock-450	1cb1b31efb	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 09_stock-451	bb6df904cc	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 09_stock-452	b9690da4ec	ok	ok	2026-11-30	AI仕分けで答えもれを直した
@@ -2446,7 +2446,7 @@ id	指紋	機械	目視	日付	メモ
 09_stock-456	af5b5f500c	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 09_stock-457	a24d9efe77	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 09_stock-458	93ceb9e56f	ok	ok	2026-11-30	AI仕分けで答えもれを直した
-09_stock-459	266b639f74	ok	未	2026-12-01	
+09_stock-459	266b639f74	ok	ok	2026-12-01	Claude目視（社名の核も確認）
 09_stock-460	313d235f2d	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 09_stock-461	1bc829386b	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 09_stock-462	7af58f604f	ok	ok	2026-11-30	AI仕分けで答えもれを直した
@@ -2607,6 +2607,27 @@ id	指紋	機械	目視	日付	メモ
 09_stock-617	0de37a6840	ok	ok	2026-11-30	AI仕分けで答えもれを直した
 09_stock-618	f34a2fc2f4	ok	ok	2026-11-30	AI仕分けで答えもれを直した
 09_stock-619	cbb573abc3	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
+09_stock-620	6dc1ab2396	ok	ok	2026-12-01	Claude目視（社名の核も確認）
+09_stock-621	a56b1dd15f	ok	ok	2026-12-01	Claude目視（社名の核も確認）
+09_stock-622	963a682681	ok	ok	2026-12-01	Claude目視（社名の核も確認）
+09_stock-623	fc8aedcdfc	ok	ok	2026-12-01	Claude目視（社名の核も確認）
+09_stock-624	39b78145aa	ok	ok	2026-12-01	Claude目視（社名の核も確認）
+09_stock-625	7d4bd810bc	ok	ok	2026-12-01	Claude目視（社名の核も確認）
+09_stock-626	00d9a12e2d	ok	ok	2026-12-01	Claude目視（社名の核も確認）
+09_stock-627	6312095621	ok	ok	2026-12-01	Claude目視（社名の核も確認）
+09_stock-628	c6b0166408	ok	ok	2026-12-01	Claude目視（社名の核も確認）
+09_stock-629	308e85b3e3	ok	ok	2026-12-01	Claude目視（社名の核も確認）
+09_stock-630	03f44a8da6	ok	ok	2026-12-01	Claude目視（社名の核も確認）
+09_stock-631	c3241597d0	ok	ok	2026-12-01	Claude目視（社名の核も確認）
+09_stock-632	c6b102af0d	ok	ok	2026-12-01	Claude目視（社名の核も確認）
+09_stock-633	12bdf3f0dc	ok	ok	2026-12-01	Claude目視（社名の核も確認）
+09_stock-634	1a58495d8f	ok	ok	2026-12-01	Claude目視（社名の核も確認）
+09_stock-635	6e51a3c434	ok	ok	2026-12-01	Claude目視（社名の核も確認）
+09_stock-636	bb11afdca8	ok	ok	2026-12-01	Claude目視（社名の核も確認）
+09_stock-637	759d451741	ok	ok	2026-12-01	Claude目視（社名の核も確認）
+09_stock-638	a2d7ade608	ok	ok	2026-12-01	Claude目視（社名の核も確認）
+09_stock-639	8ad67d908f	ok	ok	2026-12-01	Claude目視（社名の核も確認）
+09_stock-640	b91c2857af	ok	ok	2026-12-01	Claude目視（社名の核も確認）
 10_ryukogo-001	beb4d486b6	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 10_ryukogo-002	6d4a2c305f	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 10_ryukogo-003	e3dd1a0b84	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
@@ -4658,6 +4679,17 @@ id	指紋	機械	目視	日付	メモ
 30_kiriguchi-143	e79bbb8565	ok	ok	2026-12-01	
 30_kiriguchi-144	99ac3fa983	ok	ok	2026-12-01	
 30_kiriguchi-145	d38579f96a	ok	ok	2026-12-01	
+31_beta-001	57460f4fe9	ok	ok	2026-12-01	Claude目視（社名の核も確認）
+31_beta-002	9bd5dcbe1a	ok	ok	2026-12-01	Claude目視（社名の核も確認）
+31_beta-003	2f6e80031a	ok	ok	2026-12-01	Claude目視（社名の核も確認）
+31_beta-004	d43e30945a	ok	ok	2026-12-01	Claude目視（社名の核も確認）
+31_beta-005	45e62fd255	ok	ok	2026-12-01	Claude目視（社名の核も確認）
+31_beta-006	94114a923c	ok	ok	2026-12-01	Claude目視（社名の核も確認）
+31_beta-007	775df06dc0	ok	ok	2026-12-01	Claude目視（社名の核も確認）
+31_beta-008	9bf678b7b0	ok	ok	2026-12-01	Claude目視（社名の核も確認）
+31_beta-009	6807e09a18	ok	ok	2026-12-01	Claude目視（社名の核も確認）
+31_beta-010	b9e0fcf3d7	ok	ok	2026-12-01	Claude目視（社名の核も確認）
+31_beta-011	985d415122	ok	ok	2026-12-01	Claude目視（社名の核も確認）
 an-dokin	f62d91729f	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 an-jam	8579686abe	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 an-masuo	dd2df1f73b	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
@@ -5459,6 +5491,8 @@ hard_30_kiriguchi_hard-044	329560ad4d	ok	ok	2026-12-01
 hard_30_kiriguchi_hard-045	0e254dfc99	ok	ok	2026-12-01	
 hard_30_kiriguchi_hard-046	eb43981d45	ok	ok	2026-12-01	
 hard_30_kiriguchi_hard-047	3f9629e716	ok	ok	2026-12-01	
+hard_31_beta_hard-001	007eaa91f7	ok	ok	2026-12-01	Claude目視（社名の核も確認）
+hard_31_beta_hard-002	c702917124	ok	ok	2026-12-01	Claude目視（社名の核も確認）
 hh-gon	e10675fbca	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 hh-hisoka	5b848f2bcd	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 hh-killua	a6bf0528ac	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
@@ -5548,6 +5582,53 @@ pk-nyarth	279213f474	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 pk-pikachu	4e7d4500c4	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 px-buzz	6dbbd754fb	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 px-woody	dc692c9384	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
+rank_d-001	6c3adc893b	ok	ok	2026-12-01	Claude目視（社名の核も確認）
+rank_d-002	84615dbdde	ok	ok	2026-12-01	Claude目視（社名の核も確認）
+rank_d-003	4045f951f9	ok	ok	2026-12-01	Claude目視（社名の核も確認）
+rank_d-004	f19b6f0ee9	ok	ok	2026-12-01	Claude目視（社名の核も確認）
+rank_d-005	c3f55e00d8	ok	ok	2026-12-01	Claude目視（社名の核も確認）
+rank_d-006	5354c0ba38	ok	ok	2026-12-01	Claude目視（社名の核も確認）
+rank_d-007	133088ee6a	ok	ok	2026-12-01	Claude目視（社名の核も確認）
+rank_d-008	f13172722f	ok	ok	2026-12-01	Claude目視（社名の核も確認）
+rank_d-009	2c66f46d1b	ok	ok	2026-12-01	Claude目視（社名の核も確認）
+rank_d-010	3359e193e6	ok	ok	2026-12-01	Claude目視（社名の核も確認）
+rank_d-011	6cbb020e2c	ok	ok	2026-12-01	Claude目視（社名の核も確認）
+rank_d-012	72657b7283	ok	ok	2026-12-01	Claude目視（社名の核も確認）
+rank_d-013	f225a0d9c8	ok	ok	2026-12-01	Claude目視（社名の核も確認）
+rank_d-014	9f4cd19e0c	ok	ok	2026-12-01	Claude目視（社名の核も確認）
+rank_d-015	e68859da14	ok	ok	2026-12-01	Claude目視（社名の核も確認）
+rank_d-016	31af14e808	ok	ok	2026-12-01	Claude目視（社名の核も確認）
+rank_d-017	28809f0896	ok	ok	2026-12-01	Claude目視（社名の核も確認）
+rank_d-018	e92eecd058	ok	ok	2026-12-01	Claude目視（社名の核も確認）
+rank_d-019	c2453d7463	ok	ok	2026-12-01	Claude目視（社名の核も確認）
+rank_d-020	54a728e900	ok	ok	2026-12-01	Claude目視（社名の核も確認）
+rank_d-021	92c01473ef	ok	ok	2026-12-01	Claude目視（社名の核も確認）
+rank_d-022	06f67bf687	ok	ok	2026-12-01	Claude目視（社名の核も確認）
+rank_d-023	20cc073ffa	ok	ok	2026-12-01	Claude目視（社名の核も確認）
+rank_d-024	745794180b	ok	ok	2026-12-01	Claude目視（社名の核も確認）
+rank_d-025	4241307b51	ok	ok	2026-12-01	Claude目視（社名の核も確認）
+rank_d-026	04f492d736	ok	ok	2026-12-01	Claude目視（社名の核も確認）
+rank_d-027	480d3d91ee	ok	ok	2026-12-01	Claude目視（社名の核も確認）
+rank_d-028	5885c7e674	ok	ok	2026-12-01	Claude目視（社名の核も確認）
+rank_d-029	c6590ce698	ok	ok	2026-12-01	Claude目視（社名の核も確認）
+rank_d-030	1bf74d572f	ok	ok	2026-12-01	Claude目視（社名の核も確認）
+rank_d-031	a0fcd2c0a8	ok	ok	2026-12-01	Claude目視（社名の核も確認）
+rank_d-032	a4f7666321	ok	ok	2026-12-01	Claude目視（社名の核も確認）
+rank_d-033	e391af2f17	ok	ok	2026-12-01	Claude目視（社名の核も確認）
+rank_d-034	53313c9433	ok	ok	2026-12-01	Claude目視（社名の核も確認）
+rank_d-035	ad8f79176f	ok	ok	2026-12-01	Claude目視（社名の核も確認）
+rank_d-036	7fe6f232d1	ok	ok	2026-12-01	Claude目視（社名の核も確認）
+rank_d-037	daf33bb306	ok	ok	2026-12-01	Claude目視（社名の核も確認）
+rank_d-038	4c7c683ae3	ok	ok	2026-12-01	Claude目視（社名の核も確認）
+rank_d-039	a6e6a5de64	ok	ok	2026-12-01	Claude目視（社名の核も確認）
+rank_d-040	ccb3d54235	ok	ok	2026-12-01	Claude目視（社名の核も確認）
+rank_d-041	296f802479	ok	ok	2026-12-01	Claude目視（社名の核も確認）
+rank_d-042	c3f759b073	ok	ok	2026-12-01	Claude目視（社名の核も確認）
+rank_d-043	a314c592f1	ok	ok	2026-12-01	Claude目視（社名の核も確認）
+rank_d-044	bf69ffd2bc	ok	ok	2026-12-01	Claude目視（社名の核も確認）
+rank_d-045	0ee45a3a34	ok	ok	2026-12-01	Claude目視（社名の核も確認）
+rank_d-046	abdf457169	ok	ok	2026-12-01	Claude目視（社名の核も確認）
+rank_d-047	4a1b0de4e8	ok	ok	2026-12-01	Claude目視（社名の核も確認）
 sd-rukawa	7ba65c3af7	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 sd-sakuragi	a9df7fd31d	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 sf-anya	9b0e2641fa	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
