@@ -69,8 +69,12 @@ def changed_dates(path):
 
 def main():
     rows, problems = [], []
-    for path in sorted(glob.glob(os.path.join(ROOT, "data", "*.txt"))):
-        base = os.path.splitext(os.path.basename(path))[0]
+    # data/hard/*.txt は上級問題（一定ランク以上の部屋だけで出す予定。2026-11-30 本人指定）。
+    # ランクでの出し分けはまだ作っていないので、検査だけして questions_hard.js に分けて書き出す（どのページも読み込まない＝今は出ない）
+    paths = [(p, False) for p in sorted(glob.glob(os.path.join(ROOT, "data", "*.txt")))]
+    paths += [(p, True) for p in sorted(glob.glob(os.path.join(ROOT, "data", "hard", "*.txt")))]
+    for path, hard in paths:
+        base = ("hard_" if hard else "") + os.path.splitext(os.path.basename(path))[0]
         dates = changed_dates(path)
         n = 0
         for ln, line in enumerate(open(path, encoding="utf-8"), 1):
@@ -129,6 +133,8 @@ def main():
                 q["added"] = dates[ln]  # この行を最後に変えた日（新問モード用）
             if "文中可" in flags:
                 q["inText"] = True
+            if hard:
+                q["hard"] = True
             q["_where"] = f"{base}:{ln}"
             rows.append(q)
 
@@ -165,13 +171,21 @@ def main():
             if norm(r) in ok_forms:
                 problems.append(f"{w} 「もう一回」に正解と同じ答えがある: {r}")
 
-    js = "// 追加問題（tools/build_questions.py が data/*.txt から生成。直接編集しない）\nwindow.QUESTIONS.push(\n"
-    for q in rows:
-        q = {k: v for k, v in q.items() if not k.startswith("_")}
-        js += "  " + json.dumps(q, ensure_ascii=False) + ",\n"
-    js += ");\n"
-    open(os.path.join(ROOT, "questions3.js"), "w", encoding="utf-8", newline="\n").write(js)
-    print(f"追加 {len(rows)} 問（既存 {len(old)} 問、合計 {len(rows) + len(old)} 問）")
+    def write_js(fname, qs, head):
+        js = head
+        for q in qs:
+            q = {k: v for k, v in q.items() if not k.startswith("_")}
+            js += "  " + json.dumps(q, ensure_ascii=False) + ",\n"
+        js += ");\n"
+        open(os.path.join(ROOT, fname), "w", encoding="utf-8", newline="\n").write(js)
+
+    normal = [q for q in rows if not q.get("hard")]
+    hard_rows = [q for q in rows if q.get("hard")]
+    write_js("questions3.js", normal, "// 追加問題（tools/build_questions.py が data/*.txt から生成。直接編集しない）\nwindow.QUESTIONS.push(\n")
+    write_js("questions_hard.js", hard_rows, "// 上級問題（tools/build_questions.py が data/hard/*.txt から生成。直接編集しない）\n"
+             "// 一定ランク以上の部屋だけで出す予定。ランクでの出し分けはまだ作っていないので、今はどのページも読み込まない（＝出ない）\n"
+             "window.HARD_QUESTIONS = window.HARD_QUESTIONS || [];\nwindow.HARD_QUESTIONS.push(\n")
+    print(f"追加 {len(normal)} 問（既存 {len(old)} 問、合計 {len(normal) + len(old)} 問）、上級（今は出ない） {len(hard_rows)} 問")
     for p in problems:
         print("要確認:", p)
     print(f"要確認 {len(problems)} 件")
