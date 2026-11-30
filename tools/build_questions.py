@@ -22,7 +22,7 @@ def to_hira(s):
 
 
 def norm(s):
-    s = unicodedata.normalize("NFKC", s)
+    s = unicodedata.normalize("NFKC", s).lower()  # 大文字小文字もそろえる（M3←m3.com のようなもれを見つけるため・2026-11-30）
     s = to_hira(s)
     return re.sub(r"[\s・、。.,，．!！?？「」『』（）()＝=〜~\"'’]", "", s)
 
