@@ -171,7 +171,7 @@ def main():
                 a = norm(a)
                 if len(a) >= 2 and a in t and not choice_style:
                     problems.append(f"{w} 答え「{a}」が問題文に入っている: {q['answer']}")
-            if not vt.endswith("？"):
+            if not vt.endswith("？") and q.get("sub") != "わざ図鑑":  # わざ図鑑は「次のわざは何でしょう？」で始まり、説明で終わる（本人の指定の形）
                 problems.append(f"{w} 問題文が「？」で終わっていない: {vt[:20]}")
         ok_forms = {norm(a) for a in (q["answer"], q["reading"], *q["accept"])}
         for r in q.get("retry", []):

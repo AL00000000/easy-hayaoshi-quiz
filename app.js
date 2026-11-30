@@ -687,7 +687,7 @@ const qUnits = (q) => (isStatShow(q) ? statSteps(q) : [...q.text]);
 const LATE_ADDS = [["08_pokemon", 113, "2026-11-29"], ["08_pokemon", 179, "2026-12-01"]];
 const addedLater = (q, key) => { const m = /^(.+)-(\d+)$/.exec(q.id); return !!m && LATE_ADDS.some(([f, n, from]) => key < from && m[1] === f && Number(m[2]) >= n); };
 // わざ・道具の問題（data/08_pokemon_moves.txt）は対戦寄りなので、本人が一覧を確認するまでは「出題の範囲：わざ・道具だけ」のときだけ出す（2026-11-28）
-const isMoveItemQ = (q) => q.sub === "わざ" || q.sub === "道具";
+const isMoveItemQ = (q) => q.sub === "わざ" || q.sub === "道具" || q.sub === "わざ図鑑";
 // ----- わざ・道具モード（隠しコマンド。ポケモン版だけ。本人の要望・2026-11-28）-----
 // Alt+W（スマホはトップ画面で左上のタイトルを5回続けてタップ）でオン／オフ。
 // オンのとき、ひとり練習と部屋（立てた人の画面の状態で決まる）ではわざ・道具の問題だけを出す。今日の10問には効かない。
@@ -777,12 +777,17 @@ function pickQuestions(count, rank, genre = "all", stats = "off") {
   if (!count) count = pool.length; // 問題数「範囲の全部」
   const so = typeof stats === "string" ? { pstats: stats } : stats || {};
   const sw = so.pstats === "mix" && so.pfocus !== "moves" ? statsWeight(pool) : 1;
+  // わざ・道具モードでは、ジャンル（わざ・わざ図鑑・道具）ごとの出題率をそろえる（全わざの問題ばかり出ないように。本人の要望・2026-12-01）
+  const subN = {};
+  if (so.pfocus === "moves") for (const q of pool) subN[q.sub] = (subN[q.sub] || 0) + 1;
+  const subW = (q) => (so.pfocus === "moves" ? pool.length / (Object.keys(subN).length * subN[q.sub]) : 1);
   const items = pool.map((q) => {
     const acc = accuracyFor(q.id, rank);
     const p = acc == null ? 0.6 : acc; // データがない問題は「やや易しい」とみなす
     let w = Math.exp(-((p - target) ** 2) / (2 * 0.2 ** 2)) + 0.05;
     if (isBadCandidate(stats[q.id])) w *= 0.3;
     if (isStatQ(q)) w *= sw;
+    w *= subW(q);
     if (genre === "stock") w *= q.weight || 1; // 出やすさ（株式版だけ。日経平均の構成銘柄などの大型株を重くしてある。本人の要望）
     return { q, w };
   });
