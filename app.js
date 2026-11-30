@@ -332,6 +332,8 @@ function isRetry(q, text) {
   if (inputs.some((i) => manual.includes(i))) return true;
   const forms = [q.answer, q.reading, ...(q.accept || [])].map(loose).filter((f) => f.length >= 2);
   if (inputs.some((i) => !KNOWN_ANSWERS.has(i) && forms.some((f) => i.length > f.length && i.includes(f)))) return true;
+  // 答えの最後の1〜2文字だけ足りないとき（音声入力で語尾の音が入らないまま「答える」を押した場合。本人の要望・2026-12-01）
+  if (inputs.some((i) => i.length >= 2 && forms.some((f) => f.length - i.length >= 1 && f.length - i.length <= 2 && f.startsWith(i)))) return true;
   // 「A、B、CのうちXはどれ？」の選択肢を答えたときは、ただの不正解（もう一回にはしない）
   const qt = [q.text, ...(q.variants || []).map((v) => v.text)].filter((t) => !(t.includes("のうち") && t.endsWith("どれ？"))).map(loose).join("／");
   return inputs.some((i) => i.length >= 2 && qt.includes(i));
