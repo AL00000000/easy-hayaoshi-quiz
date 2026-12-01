@@ -645,7 +645,7 @@ id	指紋	機械	目視	日付	メモ
 04_life-017	1e5b1a332d	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 04_life-018	db9f73cac2	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 04_life-019	496a8e1e85	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
-04_life-020	6c69cebe3a	ok	未	2026-12-01	
+04_life-020	6c69cebe3a	ok	ok	2026-12-01	2026-12-01 曲順を入れ替えて目視
 04_life-021	dd70344419	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 04_life-022	dcf4c65178	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 04_life-023	47d7416f1b	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
@@ -685,7 +685,7 @@ id	指紋	機械	目視	日付	メモ
 04_life-057	ef104e9608	ok	ok	2026-11-30	AI仕分けで、わざと簡単・定義の説明として残す
 04_life-058	8c6df23261	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 04_life-059	70df99dff3	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
-04_life-060	7090ec5ae1	ok	未	2026-12-01	
+04_life-060	7090ec5ae1	ok	ok	2026-12-01	2026-12-01 曲順を入れ替えて目視
 04_life-061	a9b2d843bf	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 04_life-062	9e7a7d9443	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 04_life-063	1b8b0b0259	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
@@ -697,7 +697,7 @@ id	指紋	機械	目視	日付	メモ
 04_life-069	61b8e4be2c	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 04_life-070	8e0591689c	ok	ok	2026-11-30	AI仕分けで、わざと簡単・定義の説明として残す
 04_life-071	3fa3015f16	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
-04_life-072	a57250533c	ok	未	2026-12-01	
+04_life-072	a57250533c	ok	ok	2026-12-01	2026-12-01 曲順を入れ替えて目視
 04_life-073	d03f3dedd6	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 04_life-074	eda35e0710	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 04_life-075	1d69af725a	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
@@ -721,7 +721,7 @@ id	指紋	機械	目視	日付	メモ
 04_life-093	3e5d79e838	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 04_life-094	c35cd2208c	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 04_life-095	aab043ca9e	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
-04_life-096	061c29e4cd	ok	未	2026-12-01	
+04_life-096	061c29e4cd	ok	ok	2026-12-01	2026-12-01 曲順を入れ替えて目視
 04_life-097	501d17cbb0	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 04_life-098	6c11c2198c	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 04_life-099	9b4a8e1271	ok	ok	2026-11-30	AI仕分けで、わざと簡単・定義の説明として残す
@@ -779,7 +779,7 @@ id	指紋	機械	目視	日付	メモ
 04_life-151	9b86f0c049	ok	ok	2026-12-01	曲名だけを並べ、アーティスト名は出していない
 04_life-152	dcc254bec2	ok	ok	2026-12-01	曲名だけを並べ、アーティスト名は出していない
 04_life-153	0c2df10606	ok	ok	2026-12-01	曲名だけを並べ、アーティスト名は出していない
-04_life-154	513cf345a7	ok	ok	2026-12-01	曲名だけを並べ、アーティスト名は出していない
+04_life-154	79dacbc5a9	ok	ok	2026-12-01	2026-12-01 曲順を入れ替えて目視
 04_life-155	ee8668b723	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 04_life-156	6a765da844	ok	ok	2026-12-01	曲名だけを並べ、アーティスト名は出していない
 04_life-157	ab45d1ec9a	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
