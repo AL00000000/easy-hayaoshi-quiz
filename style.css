@@ -126,3 +126,12 @@ body.moves-mode header h1 a::after { content: "⚔ わざ・道具モード"; ma
 /* ランクマッチのボタン */
 .ranked-btn { background: #8e2de2; }
 .ranked-btn:hover { filter: brightness(1.1); }
+
+/* ジャンルしぼりこみ（隠しコマンド Alt+G） */
+#gpick-overlay { position: fixed; inset: 0; background: rgba(0,0,0,.55); display: flex; align-items: center; justify-content: center; z-index: 100; padding: 16px; }
+.gpick-box { max-height: 90vh; overflow: auto; }
+.gpick-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 6px 12px; margin: 12px 0; }
+.gpick-list label { display: flex; align-items: center; gap: 6px; cursor: pointer; }
+.gpick-banner { border: 2px solid #00897b; background: linear-gradient(90deg, #fff, #e8f6f4); }
+.gpick-banner b { color: #00695c; }
+body.gpick-mode header h1 a::after { content: "🎯 ジャンルしぼりこみ中"; margin-left: 10px; font-size: 12px; font-weight: bold; background: #b2dfdb; color: #004d40; padding: 2px 8px; border-radius: 10px; vertical-align: middle; letter-spacing: 0; }

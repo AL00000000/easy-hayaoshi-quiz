@@ -510,6 +510,7 @@ class Host {
     const avg = this.players.reduce((a, p) => a + p.rating, 0) / this.players.length;
     this.roomRank = rankOf(avg);
     if (EDITION === "pokemon") s.pfocus = movesMode() ? "moves" : "normal"; // 部屋を立てたあとに切り替えても効くように
+    if (!this.ranked) s.gpick = genrePick(); // ジャンルしぼりこみも同じ（ランクマッチには効かせない）
     this.qlist = this.daily ? dailyQuestions(this.daily.key, this.daily.mode) : !this.online && newModeDays() ? pickNewQuestions(s.count, s.genre, s) : pickQuestions(s.count, avg < RANK_D_BELOW ? "D" : this.roomRank, s.genre, s); // 表示の部屋のランクはCのまま、出題だけランクD
     this.scores = Object.fromEntries(this.players.map((p) => [p.id, 0]));
     this.reviewCount = {}; this.isReview = this.qlist.map(() => false);
@@ -637,6 +638,7 @@ function defaultSettings() {
   delete s.review; // 復習モードは既定オフ（2026-11-30 本人指定）。既定オンだった頃に保存された review は使わず、reviewOn で持ち直す
   if (s.pstats === true) s.pstats = "mix"; else if (s.pstats === false) s.pstats = "off";
   s.pfocus = movesMode() ? "moves" : "normal"; // 出題の範囲は隠しコマンドの「わざ・道具モード」で決める（設定画面には出さない）
+  s.gpick = genrePick(); // ジャンルしぼりこみ（隠しコマンド Alt+G）。設定画面には出さない
   if (EDITION !== "all") s.genre = EDITION; // ポケモン版・株式版は常にそのジャンルだけ
   return s;
 }
@@ -713,10 +715,47 @@ function toggleMovesMode() {
   showModeToast(movesMode() ? `⚔ わざ・道具モード <b>ON</b><small>わざ・道具の問題（${genrePool("pokemon", { pfocus: "moves" }).length}問）だけが出ます</small>` : `わざ・道具モード <b>OFF</b><small>ふつうの出題に戻りました</small>`);
   if ($("#home-moves") || $("#daily-" + EDITION)) renderHome(); // トップ画面にいるときだけ描き直す（部屋の設定画面などはそのまま）
 }
-// stats は種族値の設定（文字）か、設定そのもの（{ pstats, pfocus }）
+// ----- ジャンルしぼりこみ（隠しコマンド。全体版だけ。本人の要望・2026-12-01「漫画からだけ出すとか」）-----
+// Alt+G（スマホはトップ画面で左上のタイトルを5回続けてタップ）で、ジャンルを選ぶ画面を開く。複数選べる。
+// 選んでいる間、ひとり練習と部屋（立てた人の画面の状態で決まる）では選んだジャンルの問題だけを出す。今日の10問とランクマッチには効かない
+const genrePick = () => { if (EDITION !== "all") return []; const g = LS.get("ehq.genrepick", []); return Array.isArray(g) ? g : []; };
+function genreCounts() {
+  const c = {};
+  for (const q of window.QUESTIONS) if (GENRE_FILTERS.all[1](q) && !q.rankD) c[q.genre] = (c[q.genre] || 0) + 1;
+  return Object.entries(c).sort((a, b) => b[1] - a[1]);
+}
+function applyGenrePickLook() { document.body.classList.toggle("gpick-mode", genrePick().length > 0); }
+function closeGenrePick() { const ov = $("#gpick-overlay"); if (ov) ov.remove(); }
+function showGenrePick() {
+  if (EDITION !== "all") return;
+  closeGenrePick();
+  const cur = new Set(genrePick());
+  const ov = document.createElement("div");
+  ov.id = "gpick-overlay";
+  ov.innerHTML = `<div class="qr-box gpick-box" role="dialog" aria-label="ジャンルをしぼる">
+    <button class="sub qr-close" title="閉じる（Esc）">✕</button>
+    <h2>🎯 ジャンルをしぼる</h2>
+    <p class="muted">選んだジャンルの問題だけを、ひとり練習と部屋で出します（今日の10問・ランクマッチはふつうのまま）。</p>
+    <div class="gpick-list">${genreCounts().map(([g, n]) => `<label><input type="checkbox" value="${g}" ${cur.has(g) ? "checked" : ""}> ${g} <span class="muted">${n}</span></label>`).join("")}</div>
+    <div class="row"><button id="gpick-ok">この範囲で出す</button><button class="sub" id="gpick-clear">しぼりこみをやめる</button></div>
+  </div>`;
+  document.body.appendChild(ov);
+  const done = (list) => {
+    LS.set("ehq.genrepick", list);
+    closeGenrePick(); applyGenrePickLook();
+    showModeToast(list.length ? `🎯 ジャンルしぼりこみ <b>ON</b><small>${list.join("・")}（${genrePool("all", { gpick: list }).length}問）だけが出ます</small>` : `ジャンルしぼりこみ <b>OFF</b><small>ふつうの出題に戻りました</small>`);
+    if (!client.game || client.game.over) { if ($("#daily-" + EDITION)) renderHome(); }
+  };
+  ov.onclick = (e) => { if (e.target === ov) closeGenrePick(); };
+  ov.querySelector(".qr-close").onclick = closeGenrePick;
+  ov.querySelector("#gpick-ok").onclick = () => done([...ov.querySelectorAll("input:checked")].map((i) => i.value));
+  ov.querySelector("#gpick-clear").onclick = () => done([]);
+}
+// stats は種族値の設定（文字）か、設定そのもの（{ pstats, pfocus, gpick }）
 function genrePool(genre = "all", opt = "off") {
   const o = typeof opt === "string" ? { pstats: opt } : opt || {}, stats = o.pstats;
   let base0 = window.QUESTIONS.filter((GENRE_FILTERS[genre] || GENRE_FILTERS.all)[1]).filter((q) => !q.rankD);
+  if (genre === "all" && Array.isArray(o.gpick) && o.gpick.length) { const f = base0.filter((q) => o.gpick.includes(q.genre)); if (f.length) base0 = f; } // 選んだジャンルに1問もなければすべてから出す
   if (genre === "stock" && o.scope && o.scope !== "all") { const f = base0.filter((q) => inStockScope(q, o.scope)); if (f.length) base0 = f; } // 範囲に1問もなければ（分類が変わったときなど）すべてから出す
   if (genre === "pokemon" && o.pfocus === "moves") return base0.filter(isMoveItemQ);
   const base = base0.filter((q) => !isMoveItemQ(q));
@@ -752,12 +791,14 @@ function pickNewQuestions(count, genre, stats) {
 // 日本語入力がオンでも効くように、キーの位置（code）と文字（key：n・N・全角のｎ）のどちらでも判定する
 document.addEventListener("keydown", (e) => { if (e.altKey && !e.ctrlKey && !e.shiftKey && (e.code === "KeyN" || /^[nNｎＮ]$/.test(e.key))) { e.preventDefault(); cycleNewMode(); } }, true);
 document.addEventListener("keydown", (e) => { if (e.altKey && !e.ctrlKey && !e.shiftKey && e.code === "KeyW") { e.preventDefault(); toggleMovesMode(); } });
+document.addEventListener("keydown", (e) => { if (e.altKey && !e.ctrlKey && !e.shiftKey && (e.code === "KeyG" || /^[gGｇＧ]$/.test(e.key))) { e.preventDefault(); showGenrePick(); } }, true);
+document.addEventListener("keydown", (e) => { if (e.key === "Escape" && $("#gpick-overlay")) closeGenrePick(); });
 let movesModeTaps = [];
 document.addEventListener("click", (e) => {
   if (!e.target.closest || !e.target.closest("#logo") || !$("#daily-" + EDITION)) return; // トップ画面でだけ数える
   const now = Date.now();
   movesModeTaps = movesModeTaps.filter((t) => now - t < 2500).concat(now);
-  if (movesModeTaps.length >= 5) { movesModeTaps = []; toggleMovesMode(); }
+  if (movesModeTaps.length >= 5) { movesModeTaps = []; if (EDITION === "all") showGenrePick(); else toggleMovesMode(); }
 });
 // スマホ：速く続けてタップすると「ダブルタップで拡大」に吸われて click が来ないことがあるので、指を置いた瞬間（pointerdown）で数える
 let newModeTaps = [];
@@ -769,7 +810,8 @@ document.addEventListener("pointerdown", (e) => {
 });
 
 function pickQuestions(count, rank, genre = "all", stats = "off") {
-  if (rank === "D" && count) {
+  const gp = typeof stats === "object" && stats && Array.isArray(stats.gpick) && stats.gpick.length;
+  if (rank === "D" && count && !gp) { // ジャンルをしぼっているときはランクD専用の問題を混ぜない
     // ランクD：4割をランクD専用の問題から、残りをふつうの問題（ランクCの狙い）から出し、混ぜる
     const dpool = shuffle(window.QUESTIONS.filter((GENRE_FILTERS[genre] || GENRE_FILTERS.all)[1]).filter((q) => q.rankD));
     const nd = Math.min(dpool.length, Math.round(count * RANK_D_SHARE));
@@ -1105,7 +1147,7 @@ function renderHome() {
     return `<div class="row daily-row"><button id="daily-${mode}">${done ? "もう一度（練習）" : "挑戦する"}</button>${done ? `<span>今日：<b>${today.score}</b> / ${DAILY_COUNT}</span>` : ""}${st ? `<span>🔥${st}日連続</span>` : ""}</div>`;
   };
   const nm = newModeDays();
-  app.innerHTML = `${isInstalled() ? "" : `<div class="card install-card"><span class="install-text">📲 <b>ホーム画面に追加</b>すると、アプリのようにワンタップで開けます</span><button id="install-btn">ホーム画面に追加する</button></div>`}${movesMode() ? `<div class="card moves-banner" id="home-moves"><b>⚔ わざ・道具モード</b>　ひとり練習と部屋では、わざ・道具の問題（${genrePool("pokemon", { pfocus: "moves" }).length}問）だけが出ます。<span class="muted">今日の10問はふつうのまま。戻すときは Alt+W（スマホは左上のタイトルを5回タップ）</span></div>` : ""}${nm ? `<div class="card" style="border:2px dashed #e67e22"><b>🧪 新問モード</b>（直近${nm}日に足した・直した問題 ${newPool(EDITION).length}問。ひとり練習だけ。Alt+N で切り替え）</div>` : ""}
+  app.innerHTML = `${isInstalled() ? "" : `<div class="card install-card"><span class="install-text">📲 <b>ホーム画面に追加</b>すると、アプリのようにワンタップで開けます</span><button id="install-btn">ホーム画面に追加する</button></div>`}${movesMode() ? `<div class="card moves-banner" id="home-moves"><b>⚔ わざ・道具モード</b>　ひとり練習と部屋では、わざ・道具の問題（${genrePool("pokemon", { pfocus: "moves" }).length}問）だけが出ます。<span class="muted">今日の10問はふつうのまま。戻すときは Alt+W（スマホは左上のタイトルを5回タップ）</span></div>` : ""}${genrePick().length ? `<div class="card gpick-banner" id="home-gpick"><b>🎯 ジャンルしぼりこみ</b>　ひとり練習と部屋では「${genrePick().join("・")}」の問題（${genrePool("all", { gpick: genrePick() }).length}問）だけが出ます。<span class="muted">今日の10問とランクマッチはふつうのまま。変えるときは Alt+G（スマホは左上のタイトルを5回タップ）</span></div>` : ""}${nm ? `<div class="card" style="border:2px dashed #e67e22"><b>🧪 新問モード</b>（直近${nm}日に足した・直した問題 ${newPool(EDITION).length}問。ひとり練習だけ。Alt+N で切り替え）</div>` : ""}
   <div class="card daily-card">
     <h2>今日の10問 <span class="muted">${todayKey().slice(5).replace("-", "/")}</span></h2>
     <p class="muted">全員共通の10問。ほかの人の記録（ゴースト）と早押しで勝負できます。</p>
@@ -1992,6 +2034,7 @@ document.addEventListener("keydown", (e) => {
 
 drawMe();
 applyMovesModeLook();
+applyGenrePickLook();
 renderHome();
 
 // ===================== ランクマッチ（簡易版・2026-11-30 本人指定） =====================
@@ -2004,7 +2047,7 @@ const RK = { startTimer: null, waitTimer: null, tick: null, startAt: 0, deadline
 const RANKED_SLOTS = 30, RANKED_WAIT_SEC = 90, RANKED_FILL_SEC = 10;
 const rankedSlotId = (i) => `ehq-rk-${EDITION}-${i}`;
 function rankedSettings() {
-  return { ...defaultSettings(), mode: 1, input: "choice", count: 10, charMs: 120, tts: false, pstats: "off", pfocus: "normal", genre: EDITION, scope: "all", reviewOn: false };
+  return { ...defaultSettings(), mode: 1, input: "choice", count: 10, charMs: 120, tts: false, pstats: "off", pfocus: "normal", genre: EDITION, scope: "all", reviewOn: false, gpick: [] };
 }
 function rankedCleanup() {
   clearTimeout(RK.startTimer); clearTimeout(RK.waitTimer); clearInterval(RK.tick);
