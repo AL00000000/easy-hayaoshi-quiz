@@ -6602,7 +6602,7 @@ window.QUESTIONS.push(
   {"id": "25_chiri_set-179", "genre": "地理", "text": "ズバリ、イランの首都はどこでしょう？", "answer": "テヘラン", "reading": "てへらん", "accept": [], "added": "2026-12-01"},
   {"id": "25_chiri_set-180", "genre": "地理", "text": "ズバリ、インドの首都はどこでしょう？", "answer": "ニューデリー", "reading": "にゅーでりー", "accept": ["ニュー・デリー"], "added": "2026-12-01"},
   {"id": "25_chiri_set-181", "genre": "地理", "text": "ズバリ、インドネシアの首都はどこでしょう？", "answer": "ジャカルタ", "reading": "じゃかるた", "accept": [], "added": "2026-12-01"},
-  {"id": "25_chiri_set-182", "genre": "地理", "text": "ズバリ、ウクライナの首都はどこでしょう？", "answer": "キーウ", "reading": "きーう", "accept": [], "added": "2026-12-01"},
+  {"id": "25_chiri_set-182", "genre": "地理", "text": "ズバリ、ウクライナの首都はどこでしょう？", "answer": "キーウ", "reading": "きーう", "accept": ["キエフ"], "added": "2026-12-01"},
   {"id": "25_chiri_set-183", "genre": "地理", "text": "ズバリ、英国の首都はどこでしょう？", "answer": "ロンドン", "reading": "ろんどん", "accept": [], "added": "2026-12-01"},
   {"id": "25_chiri_set-184", "genre": "地理", "text": "ズバリ、エジプトの首都はどこでしょう？", "answer": "カイロ", "reading": "かいろ", "accept": [], "added": "2026-12-01"},
   {"id": "25_chiri_set-185", "genre": "地理", "text": "ズバリ、オーストラリアの首都はどこでしょう？", "answer": "キャンベラ", "reading": "きゃんべら", "accept": [], "added": "2026-12-01"},
