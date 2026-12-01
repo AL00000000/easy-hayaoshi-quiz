@@ -427,9 +427,13 @@ const SPEECH_READINGS = [
   ["精神と時の部屋", "せいしんとときのへや", SR_DB],
   ["カリン塔", "カリンとう", SR_DB],
   ["魔人", "まじん", SR_DB],
+  // 『ONE PIECE』の悪魔の実（本人の指摘・2026-12-01「実をジツと読んでしまう」）。「ゴムゴムの実」のように同じカタカナを2回くり返した名前の後ろの「の実」と、「悪魔の実」だけを「のみ」と読ませる（「実の兄」などは変えない）
+  ["悪魔の実", "あくまのみ"],
+  ["木の実", "きのみ"],
+  [/([ァ-ヶー]{2,3})\1の実/g, "$1$1のみ"],
 ];
-// [書き方, 読ませ方, 置き換える問題の条件（正規表現。なければ全部）]
-function fixReadings(t) { const src = t; for (const [w, r, ctx] of SPEECH_READINGS) if (!ctx || ctx.test(src)) t = t.split(w).join(r); return t; }
+// [書き方（文字か正規表現）, 読ませ方, 置き換える問題の条件（正規表現。なければ全部）]
+function fixReadings(t) { const src = t; for (const [w, r, ctx] of SPEECH_READINGS) if (!ctx || ctx.test(src)) t = w instanceof RegExp ? t.replace(w, r) : t.split(w).join(r); return t; }
 function speak(q, enabled) {
   if (SPEECH_MUTED || !enabled || !("speechSynthesis" in window)) return;
   speechSynthesis.cancel();
