@@ -5209,47 +5209,6 @@ id	指紋	機械	目視	日付	メモ
 10_ryukogo-067	2960875b2c	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 10_ryukogo-068	a19aa51e4b	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 10_ryukogo-069	28d6e59913	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
-11_gengogaku-001	a07db4914e	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
-11_gengogaku-002	05eb52bacd	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
-11_gengogaku-003	2c4ee7ae34	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
-11_gengogaku-004	3b8e43dd79	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
-11_gengogaku-005	c6b59e3f60	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
-11_gengogaku-006	f05c56dd38	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
-11_gengogaku-007	d4b0cbaabb	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
-11_gengogaku-008	c19d24f62c	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
-11_gengogaku-009	39e6546ee8	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
-11_gengogaku-010	07f42b8876	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
-11_gengogaku-011	665b7a7424	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
-11_gengogaku-012	093667504f	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
-11_gengogaku-013	e356387f55	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
-11_gengogaku-014	ed4c192b67	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
-11_gengogaku-015	9e7d4e298b	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
-11_gengogaku-016	baf7c14204	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
-11_gengogaku-017	838bc4e67a	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
-11_gengogaku-018	945aaa6db3	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
-11_gengogaku-019	3316e8cbb5	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
-11_gengogaku-020	0c31a8ac5a	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
-11_gengogaku-021	f85cd0e7d5	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
-11_gengogaku-022	ccdd14e74d	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
-11_gengogaku-023	fd65425d13	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
-11_gengogaku-024	f9982c0936	ok	ok	2026-11-30	AI仕分けで答えもれを直した
-11_gengogaku-025	a0cb65f6ef	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
-11_gengogaku-026	90f2870af7	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
-11_gengogaku-027	b51e48a7b9	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
-11_gengogaku-028	2fadc0df09	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
-11_gengogaku-029	0f348aed4c	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
-11_gengogaku-030	f5f3c3269c	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
-11_gengogaku-031	b2d5ba6933	ok	ok	2026-11-30	AI仕分けで答えもれを直した
-11_gengogaku-032	61d94bfe40	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
-11_gengogaku-033	776c43977d	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
-11_gengogaku-034	f5020018a4	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
-11_gengogaku-035	0e5cb05d1a	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
-11_gengogaku-036	b9cc0c12ca	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
-11_gengogaku-037	c1aa9b1869	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
-11_gengogaku-038	79f6294df1	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
-11_gengogaku-039	a7eb624baf	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
-11_gengogaku-040	0dca3dd825	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
-11_gengogaku-041	f89ed13f7b	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 12_serifu-001	fe3a6dae8c	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 12_serifu-002	f5c49878d0	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 12_serifu-003	dc93ad60d6	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
@@ -7691,6 +7650,47 @@ gk-uma	21c13125dd	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 gk-yokozuna	ba40730e0e	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 gk-yoritomo	7eb6761a4f	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 gk-yoshinobu	84a2bb466e	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
+hard_11_gengogaku_hard-001	a07db4914e	ok	ok	2026-12-01	2026-12-01 一般版から上級へ移動（文面は一般版で目視済みのまま）
+hard_11_gengogaku_hard-002	05eb52bacd	ok	ok	2026-12-01	2026-12-01 一般版から上級へ移動（文面は一般版で目視済みのまま）
+hard_11_gengogaku_hard-003	2c4ee7ae34	ok	ok	2026-12-01	2026-12-01 一般版から上級へ移動（文面は一般版で目視済みのまま）
+hard_11_gengogaku_hard-004	3b8e43dd79	ok	ok	2026-12-01	2026-12-01 一般版から上級へ移動（文面は一般版で目視済みのまま）
+hard_11_gengogaku_hard-005	c6b59e3f60	ok	ok	2026-12-01	2026-12-01 一般版から上級へ移動（文面は一般版で目視済みのまま）
+hard_11_gengogaku_hard-006	f05c56dd38	ok	ok	2026-12-01	2026-12-01 一般版から上級へ移動（文面は一般版で目視済みのまま）
+hard_11_gengogaku_hard-007	d4b0cbaabb	ok	ok	2026-12-01	2026-12-01 一般版から上級へ移動（文面は一般版で目視済みのまま）
+hard_11_gengogaku_hard-008	c19d24f62c	ok	ok	2026-12-01	2026-12-01 一般版から上級へ移動（文面は一般版で目視済みのまま）
+hard_11_gengogaku_hard-009	39e6546ee8	ok	ok	2026-12-01	2026-12-01 一般版から上級へ移動（文面は一般版で目視済みのまま）
+hard_11_gengogaku_hard-010	07f42b8876	ok	ok	2026-12-01	2026-12-01 一般版から上級へ移動（文面は一般版で目視済みのまま）
+hard_11_gengogaku_hard-011	665b7a7424	ok	ok	2026-12-01	2026-12-01 一般版から上級へ移動（文面は一般版で目視済みのまま）
+hard_11_gengogaku_hard-012	093667504f	ok	ok	2026-12-01	2026-12-01 一般版から上級へ移動（文面は一般版で目視済みのまま）
+hard_11_gengogaku_hard-013	e356387f55	ok	ok	2026-12-01	2026-12-01 一般版から上級へ移動（文面は一般版で目視済みのまま）
+hard_11_gengogaku_hard-014	ed4c192b67	ok	ok	2026-12-01	2026-12-01 一般版から上級へ移動（文面は一般版で目視済みのまま）
+hard_11_gengogaku_hard-015	9e7d4e298b	ok	ok	2026-12-01	2026-12-01 一般版から上級へ移動（文面は一般版で目視済みのまま）
+hard_11_gengogaku_hard-016	baf7c14204	ok	ok	2026-12-01	2026-12-01 一般版から上級へ移動（文面は一般版で目視済みのまま）
+hard_11_gengogaku_hard-017	838bc4e67a	ok	ok	2026-12-01	2026-12-01 一般版から上級へ移動（文面は一般版で目視済みのまま）
+hard_11_gengogaku_hard-018	945aaa6db3	ok	ok	2026-12-01	2026-12-01 一般版から上級へ移動（文面は一般版で目視済みのまま）
+hard_11_gengogaku_hard-019	3316e8cbb5	ok	ok	2026-12-01	2026-12-01 一般版から上級へ移動（文面は一般版で目視済みのまま）
+hard_11_gengogaku_hard-020	0c31a8ac5a	ok	ok	2026-12-01	2026-12-01 一般版から上級へ移動（文面は一般版で目視済みのまま）
+hard_11_gengogaku_hard-021	f85cd0e7d5	ok	ok	2026-12-01	2026-12-01 一般版から上級へ移動（文面は一般版で目視済みのまま）
+hard_11_gengogaku_hard-022	ccdd14e74d	ok	ok	2026-12-01	2026-12-01 一般版から上級へ移動（文面は一般版で目視済みのまま）
+hard_11_gengogaku_hard-023	fd65425d13	ok	ok	2026-12-01	2026-12-01 一般版から上級へ移動（文面は一般版で目視済みのまま）
+hard_11_gengogaku_hard-024	f9982c0936	ok	ok	2026-12-01	2026-12-01 一般版から上級へ移動（文面は一般版で目視済みのまま）
+hard_11_gengogaku_hard-025	a0cb65f6ef	ok	ok	2026-12-01	2026-12-01 一般版から上級へ移動（文面は一般版で目視済みのまま）
+hard_11_gengogaku_hard-026	90f2870af7	ok	ok	2026-12-01	2026-12-01 一般版から上級へ移動（文面は一般版で目視済みのまま）
+hard_11_gengogaku_hard-027	b51e48a7b9	ok	ok	2026-12-01	2026-12-01 一般版から上級へ移動（文面は一般版で目視済みのまま）
+hard_11_gengogaku_hard-028	2fadc0df09	ok	ok	2026-12-01	2026-12-01 一般版から上級へ移動（文面は一般版で目視済みのまま）
+hard_11_gengogaku_hard-029	0f348aed4c	ok	ok	2026-12-01	2026-12-01 一般版から上級へ移動（文面は一般版で目視済みのまま）
+hard_11_gengogaku_hard-030	f5f3c3269c	ok	ok	2026-12-01	2026-12-01 一般版から上級へ移動（文面は一般版で目視済みのまま）
+hard_11_gengogaku_hard-031	b2d5ba6933	ok	ok	2026-12-01	2026-12-01 一般版から上級へ移動（文面は一般版で目視済みのまま）
+hard_11_gengogaku_hard-032	61d94bfe40	ok	ok	2026-12-01	2026-12-01 一般版から上級へ移動（文面は一般版で目視済みのまま）
+hard_11_gengogaku_hard-033	776c43977d	ok	ok	2026-12-01	2026-12-01 一般版から上級へ移動（文面は一般版で目視済みのまま）
+hard_11_gengogaku_hard-034	f5020018a4	ok	ok	2026-12-01	2026-12-01 一般版から上級へ移動（文面は一般版で目視済みのまま）
+hard_11_gengogaku_hard-035	0e5cb05d1a	ok	ok	2026-12-01	2026-12-01 一般版から上級へ移動（文面は一般版で目視済みのまま）
+hard_11_gengogaku_hard-036	b9cc0c12ca	ok	ok	2026-12-01	2026-12-01 一般版から上級へ移動（文面は一般版で目視済みのまま）
+hard_11_gengogaku_hard-037	c1aa9b1869	ok	ok	2026-12-01	2026-12-01 一般版から上級へ移動（文面は一般版で目視済みのまま）
+hard_11_gengogaku_hard-038	79f6294df1	ok	ok	2026-12-01	2026-12-01 一般版から上級へ移動（文面は一般版で目視済みのまま）
+hard_11_gengogaku_hard-039	a7eb624baf	ok	ok	2026-12-01	2026-12-01 一般版から上級へ移動（文面は一般版で目視済みのまま）
+hard_11_gengogaku_hard-040	0dca3dd825	ok	ok	2026-12-01	2026-12-01 一般版から上級へ移動（文面は一般版で目視済みのまま）
+hard_11_gengogaku_hard-041	f89ed13f7b	ok	ok	2026-12-01	2026-12-01 一般版から上級へ移動（文面は一般版で目視済みのまま）
 hard_13_owarai_hard-001	e5ce6f98f2	ok	ok	2026-12-01	
 hard_13_owarai_hard-002	0648c1b1f9	ok	ok	2026-12-01	
 hard_13_owarai_hard-003	57efaf1654	ok	ok	2026-12-01	
