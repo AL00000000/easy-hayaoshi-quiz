@@ -718,10 +718,14 @@ function toggleMovesMode() {
 // ----- ジャンルしぼりこみ（隠しコマンド。全体版だけ。本人の要望・2026-12-01「漫画からだけ出すとか」）-----
 // Alt+G（スマホはトップ画面で左上のタイトルを5回続けてタップ）で、ジャンルを選ぶ画面を開く。複数選べる。
 // 選んでいる間、ひとり練習と部屋（立てた人の画面の状態で決まる）では選んだジャンルの問題だけを出す。今日の10問とランクマッチには効かない
+// 選ぶ画面でひとまとめにするジャンル（本人の指定・2026-12-01「マンガアニメはまとめて」）
+const GENRE_GROUPS = { "漫画・アニメ": ["漫画", "アニメ"] };
+const expandGenres = (list) => new Set(list.flatMap((g) => GENRE_GROUPS[g] || [g]));
 const genrePick = () => { if (EDITION !== "all") return []; const g = LS.get("ehq.genrepick", []); return Array.isArray(g) ? g : []; };
 function genreCounts() {
   const c = {};
-  for (const q of window.QUESTIONS) if (GENRE_FILTERS.all[1](q) && !q.rankD) c[q.genre] = (c[q.genre] || 0) + 1;
+  const groupOf = {}; for (const [k, v] of Object.entries(GENRE_GROUPS)) for (const g of v) groupOf[g] = k;
+  for (const q of window.QUESTIONS) if (GENRE_FILTERS.all[1](q) && !q.rankD) { const g = groupOf[q.genre] || q.genre; c[g] = (c[g] || 0) + 1; }
   return Object.entries(c).sort((a, b) => b[1] - a[1]);
 }
 function applyGenrePickLook() { document.body.classList.toggle("gpick-mode", genrePick().length > 0); }
@@ -755,7 +759,7 @@ function showGenrePick() {
 function genrePool(genre = "all", opt = "off") {
   const o = typeof opt === "string" ? { pstats: opt } : opt || {}, stats = o.pstats;
   let base0 = window.QUESTIONS.filter((GENRE_FILTERS[genre] || GENRE_FILTERS.all)[1]).filter((q) => !q.rankD);
-  if (genre === "all" && Array.isArray(o.gpick) && o.gpick.length) { const f = base0.filter((q) => o.gpick.includes(q.genre)); if (f.length) base0 = f; } // 選んだジャンルに1問もなければすべてから出す
+  if (genre === "all" && Array.isArray(o.gpick) && o.gpick.length) { const want = expandGenres(o.gpick), f = base0.filter((q) => want.has(q.genre)); if (f.length) base0 = f; } // 選んだジャンルに1問もなければすべてから出す
   if (genre === "stock" && o.scope && o.scope !== "all") { const f = base0.filter((q) => inStockScope(q, o.scope)); if (f.length) base0 = f; } // 範囲に1問もなければ（分類が変わったときなど）すべてから出す
   if (genre === "pokemon" && o.pfocus === "moves") return base0.filter(isMoveItemQ);
   const base = base0.filter((q) => !isMoveItemQ(q));
