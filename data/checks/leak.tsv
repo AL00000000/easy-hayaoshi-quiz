@@ -8671,6 +8671,17 @@ id	指紋	機械	目視	日付	メモ
 33_hokyo2-918	9210ead3dc	ok	ok	2026-12-01	2026-12-01 目視（AI・IT企業のトップ）
 33_hokyo2-919	d2ad39747f	ok	ok	2026-12-01	2026-12-01 目視（AI・IT企業のトップ）
 33_hokyo2-920	8d87aa3f34	ok	ok	2026-12-01	2026-12-01 目視（AI・IT企業のトップ）
+33_hokyo2-921	0168a6cecb	ok	ok	2026-12-01	2026-12-01 目視（国政政党）
+33_hokyo2-922	f26d98fb3e	ok	ok	2026-12-01	2026-12-01 目視（国政政党）
+33_hokyo2-923	9495422914	ok	ok	2026-12-01	2026-12-01 目視（国政政党）
+33_hokyo2-924	1217f6645a	ok	ok	2026-12-01	2026-12-01 目視（国政政党）
+33_hokyo2-925	0a086bbd19	ok	ok	2026-12-01	2026-12-01 目視（国政政党）
+33_hokyo2-926	b79b78a748	ok	ok	2026-12-01	2026-12-01 目視（国政政党）
+33_hokyo2-927	09644cc40e	ok	ok	2026-12-01	2026-12-01 目視（国政政党）
+33_hokyo2-928	e202fa3f6b	ok	ok	2026-12-01	2026-12-01 目視（国政政党）
+33_hokyo2-929	87cad1ff9b	ok	ok	2026-12-01	2026-12-01 目視（国政政党）
+33_hokyo2-930	eece081feb	ok	ok	2026-12-01	2026-12-01 目視（国政政党）
+33_hokyo2-931	f249cfc29c	ok	ok	2026-12-01	2026-12-01 目視（国政政党）
 an-dokin	f62d91729f	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 an-jam	8579686abe	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 an-masuo	dd2df1f73b	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
@@ -9456,6 +9467,8 @@ hard_33_hokyo2_hard-044	e3758c64a0	ok	ok	2026-12-01	2026-12-01 目視（AI・IT�
 hard_33_hokyo2_hard-045	5343ab3dd2	ok	ok	2026-12-01	2026-12-01 目視（AI・IT企業のトップ）
 hard_33_hokyo2_hard-046	6c44375f25	ok	ok	2026-12-01	2026-12-01 目視（AI・IT企業のトップ）
 hard_33_hokyo2_hard-047	2de2a46a62	ok	ok	2026-12-01	2026-12-01 目視
+hard_33_hokyo2_hard-048	2f46469569	ok	ok	2026-12-01	2026-12-01 目視（国政政党）
+hard_33_hokyo2_hard-049	14d412cefd	ok	ok	2026-12-01	2026-12-01 目視（国政政党）
 hh-gon	e10675fbca	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 hh-hisoka	5b848f2bcd	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 hh-killua	a6bf0528ac	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
