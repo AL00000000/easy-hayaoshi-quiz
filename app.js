@@ -391,6 +391,7 @@ const SPEECH_MUTED = (() => {
 // 読み間違いを見つけたらここに足す（問題1つだけの読み方は、その問題の「読み上げ用文」の欄で直す）
 const SPEECH_READINGS = [
   ["名探偵", "めいたんてい"],
+  ["猫猫", "マオマオ"],
 ];
 function fixReadings(t) { for (const [w, r] of SPEECH_READINGS) t = t.split(w).join(r); return t; }
 function speak(q, enabled) {
