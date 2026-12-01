@@ -5853,6 +5853,7 @@ id	指紋	機械	目視	日付	メモ
 23_tv-036	7761c07f7c	ok	ok	2026-12-01	上級から格下げ。読み直して答えが文中にないことを確認
 23_tv-037	1e4500021f	ok	ok	2026-12-01	上級から格下げ。読み直して答えが文中にないことを確認
 23_tv-038	1db8424da6	ok	ok	2026-12-01	上級から格下げ。読み直して答えが文中にないことを確認
+23_tv-039	25a49d9c28	ok	ok	2026-12-01	2026-12-01 目視：答え・読み・別解は問題文になし
 24_gakkou-001	d0ae720800	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 24_gakkou-002	6eafa35069	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 24_gakkou-003	6408af9a5a	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
@@ -7592,6 +7593,7 @@ id	指紋	機械	目視	日付	メモ
 32_songs-077	eda34003a6	ok	ok	2026-12-01	曲名だけを並べ、アーティスト名は出していない
 32_songs-078	ce636f67a1	ok	ok	2026-12-01	曲名だけを並べ、アーティスト名は出していない
 32_songs-079	5e50d3f532	ok	ok	2026-12-01	
+32_songs-080	f5b966f576	ok	ok	2026-12-01	2026-12-01 目視：答え・読み・別解は問題文になし
 an-dokin	f62d91729f	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 an-jam	8579686abe	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 an-masuo	dd2df1f73b	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
@@ -8123,6 +8125,7 @@ hard_32_songs_hard-004	ca4ef7d417	ok	ok	2026-12-01	曲名だけを並べ、ア�
 hard_32_songs_hard-005	37b260dbb0	ok	ok	2026-12-01	曲名だけを並べ、アーティスト名は出していない
 hard_32_songs_hard-006	b8acbf5cac	ok	ok	2026-12-01	曲名だけを並べ、アーティスト名は出していない
 hard_32_songs_hard-007	18f33c1aad	ok	ok	2026-12-01	曲名だけを並べ、アーティスト名は出していない
+hard_32_songs_hard-008	f8f2d07506	ok	ok	2026-12-01	2026-12-01 目視：答え・読み・別解は問題文になし
 hh-gon	e10675fbca	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 hh-hisoka	5b848f2bcd	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 hh-killua	a6bf0528ac	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
