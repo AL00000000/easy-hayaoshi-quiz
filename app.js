@@ -305,6 +305,14 @@ function judgeText(q, text) {
   // 完全一致（分類語を外した形どうしも含む）
   const exact = (i) => pairs.some(([f, r, safe]) => (i === f || i === r) && (safe || !KNOWN_ANSWERS.has(i)));
   if (inputs.some(exact)) return true;
+  // 答えより詳しいフルネーム（リヴァイ←リヴァイ・アッカーマン、ルフィ←モンキー・D・ルフィ）も正解にする（本人の指摘・2026-12-01「より正しいのに×はよくない」）。
+  // 入力を「・」「＝」や空白で区切り、どれか1つが答え・読み・別解のどれかと一致すれば○。答え自体が区切りを含む場合と、1文字の答えは対象外
+  const parts = String(text).split(/[・･＝=\s　]+/).filter(Boolean);
+  // 答えを並べて当てにいく入力（東京 大阪、ジン・ウォッカ）は×のまま：ほかの部分がほかの問題の答えなら使わない
+  if (parts.length >= 2 && parts.length <= 4 && !/[・･＝=]/.test(q.answer)) {
+    const hit = parts.findIndex((pt) => own.has(loose(pt)) && loose(pt).length >= 2);
+    if (hit >= 0 && parts.every((pt, k) => k === hit || !KNOWN_ANSWERS.has(loose(pt)))) return true;
+  }
   // 数字の答えは単位を省いてもよい（2025年←2025、1800万円←1800万・1800）。単位は数字の後ろの1〜2文字だけ
   const unitOk = (i) => /\d$/.test(i) || /\d[万億兆]$/.test(i) ? pairs.some(([f]) => f.length > i.length && f.startsWith(i) && /^[^\d]{1,2}$/.test(f.slice(i.length))) : false;
   if (inputs.some(unitOk)) return true;
