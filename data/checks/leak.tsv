@@ -7236,6 +7236,37 @@ id	指紋	機械	目視	日付	メモ
 27_ent_chara-148	1a08d56b6f	ok	ok	2026-12-01	上級から格下げ。上級のときに目視済みの文（4問は易しい情報を足して読み直し）
 27_ent_chara-149	9171cf2933	ok	ok	2026-12-01	上級から格下げ。上級のときに目視済みの文（4問は易しい情報を足して読み直し）
 27_ent_chara-150	cb341e64ff	ok	ok	2026-12-01	上級から格下げ。上級のときに目視済みの文（4問は易しい情報を足して読み直し）
+27_ent_chara-151	b76b58ea81	ok	ok	2026-12-01	2026-12-01 目視（ONE PIECE・NARUTO）
+27_ent_chara-152	34309e054c	ok	ok	2026-12-01	2026-12-01 目視（ONE PIECE・NARUTO）
+27_ent_chara-153	4b92ad0685	ok	ok	2026-12-01	2026-12-01 目視（ONE PIECE・NARUTO）
+27_ent_chara-154	ba06bd8219	ok	ok	2026-12-01	2026-12-01 目視（ONE PIECE・NARUTO）
+27_ent_chara-155	c280750cd9	ok	ok	2026-12-01	2026-12-01 目視（ONE PIECE・NARUTO）
+27_ent_chara-156	05d1c38a80	ok	ok	2026-12-01	2026-12-01 目視（ONE PIECE・NARUTO）
+27_ent_chara-157	f88a542f66	ok	ok	2026-12-01	2026-12-01 目視（ONE PIECE・NARUTO）
+27_ent_chara-158	9f4689088b	ok	ok	2026-12-01	2026-12-01 目視（ONE PIECE・NARUTO）
+27_ent_chara-159	7073fb8717	ok	ok	2026-12-01	2026-12-01 目視（ONE PIECE・NARUTO）
+27_ent_chara-160	ad9529a0fc	ok	ok	2026-12-01	2026-12-01 目視（ONE PIECE・NARUTO）
+27_ent_chara-161	421f4fe953	ok	ok	2026-12-01	2026-12-01 目視（ONE PIECE・NARUTO）
+27_ent_chara-162	57546deff5	ok	ok	2026-12-01	2026-12-01 目視（ONE PIECE・NARUTO）
+27_ent_chara-163	7abc44ea30	ok	ok	2026-12-01	2026-12-01 目視（ONE PIECE・NARUTO）
+27_ent_chara-164	c6371dac8c	ok	ok	2026-12-01	2026-12-01 目視（ONE PIECE・NARUTO）
+27_ent_chara-165	7959e268cd	ok	ok	2026-12-01	2026-12-01 目視（ONE PIECE・NARUTO）
+27_ent_chara-166	17e0d8bb2a	ok	ok	2026-12-01	2026-12-01 目視（ONE PIECE・NARUTO）
+27_ent_chara-167	73d2166709	ok	ok	2026-12-01	2026-12-01 目視（ONE PIECE・NARUTO）
+27_ent_chara-168	d0993fb403	ok	ok	2026-12-01	2026-12-01 目視（ONE PIECE・NARUTO）
+27_ent_chara-169	30502dda70	ok	ok	2026-12-01	2026-12-01 目視（ONE PIECE・NARUTO）
+27_ent_chara-170	fdb54c159b	ok	ok	2026-12-01	2026-12-01 目視（ONE PIECE・NARUTO）
+27_ent_chara-171	40762d2a7f	ok	ok	2026-12-01	2026-12-01 目視（ONE PIECE・NARUTO）
+27_ent_chara-172	eec1fee9ae	ok	ok	2026-12-01	2026-12-01 目視（ONE PIECE・NARUTO）
+27_ent_chara-173	9174197fb8	ok	ok	2026-12-01	2026-12-01 目視（ONE PIECE・NARUTO）
+27_ent_chara-174	aeef5101c7	ok	ok	2026-12-01	2026-12-01 目視（ONE PIECE・NARUTO）
+27_ent_chara-175	5a4854e084	ok	ok	2026-12-01	2026-12-01 目視（ONE PIECE・NARUTO）
+27_ent_chara-176	737598607b	ok	ok	2026-12-01	2026-12-01 目視（ONE PIECE・NARUTO）
+27_ent_chara-177	79137a1e90	ok	ok	2026-12-01	2026-12-01 目視（ONE PIECE・NARUTO）
+27_ent_chara-178	1cfbfbcd60	ok	ok	2026-12-01	2026-12-01 目視（ONE PIECE・NARUTO）
+27_ent_chara-179	b5db47ff6c	ok	ok	2026-12-01	2026-12-01 目視（ONE PIECE・NARUTO）
+27_ent_chara-180	f55edc228b	ok	ok	2026-12-01	2026-12-01 目視（ONE PIECE・NARUTO）
+27_ent_chara-181	f1a6d72d99	ok	ok	2026-12-01	2026-12-01 目視（ONE PIECE・NARUTO）
 28_tanjouseki-001	f2b267b6c7	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 28_tanjouseki-002	7a0ff9c050	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 28_tanjouseki-003	e8b275a05a	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
@@ -8274,6 +8305,14 @@ hard_27_ent_chara_hard-089	38923d7833	ok	ok	2026-11-30	AI目視（Sonnet・全�
 hard_27_ent_chara_hard-090	cfe7f193e9	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 hard_27_ent_chara_hard-091	dfc4c0df33	ok	ok	2026-11-30	AI仕分けで答えもれを直した
 hard_27_ent_chara_hard-092	7984042386	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
+hard_27_ent_chara_hard-093	0289b2b63a	ok	ok	2026-12-01	2026-12-01 目視（ONE PIECE・NARUTO）
+hard_27_ent_chara_hard-094	732f136f7f	ok	ok	2026-12-01	2026-12-01 目視（ONE PIECE・NARUTO）
+hard_27_ent_chara_hard-095	d6691006e3	ok	ok	2026-12-01	2026-12-01 目視（ONE PIECE・NARUTO）
+hard_27_ent_chara_hard-096	6a14b60e7c	ok	ok	2026-12-01	2026-12-01 目視（ONE PIECE・NARUTO）
+hard_27_ent_chara_hard-097	80af8aa2c9	ok	ok	2026-12-01	2026-12-01 目視（ONE PIECE・NARUTO）
+hard_27_ent_chara_hard-098	8faefb357f	ok	ok	2026-12-01	2026-12-01 目視（ONE PIECE・NARUTO）
+hard_27_ent_chara_hard-099	2f5b853432	ok	ok	2026-12-01	2026-12-01 目視（ONE PIECE・NARUTO）
+hard_27_ent_chara_hard-100	c4f6158744	ok	ok	2026-12-01	2026-12-01 目視（ONE PIECE・NARUTO）
 hard_28_tanjouseki_hard-002	ac4a5a9077	ok	ok	2026-11-30	AI仕分けで答えもれを直した
 hard_28_tanjouseki_hard-003	eafa760596	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 hard_28_tanjouseki_hard-004	be4aeb4e68	ok	ok	2026-11-30	AI仕分けで答えもれを直した
