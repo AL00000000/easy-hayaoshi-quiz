@@ -19,7 +19,8 @@
     const r = choiceSeq(q); // 答えに数字がある問題は読みでなく答えの文字で選ぶ（app.js の digitSeq）
     for (let pos = 0; pos < r.length; pos++) for (let k = 0; k < 3; k++) {
       const ch = makeChoices(q, pos);
-      if (ch.length !== 4 || new Set(ch).size !== 4 || !ch.includes(r[pos])) { out.choiceFail.push(q.id + "@" + pos); break; }
+      const n = /^[0-9]$/.test(r[pos]) ? 10 : 4; // 数字は0〜9の10個から選ぶ
+      if (ch.length !== n || new Set(ch).size !== n || !ch.includes(r[pos])) { out.choiceFail.push(q.id + "@" + pos); break; }
     }
   }
   console.log(out);
