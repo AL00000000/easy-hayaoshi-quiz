@@ -372,7 +372,38 @@ function similarKana(c) {
 function altReadings(q) {
   return [...acceptSet(q)].filter((x) => /^[ぁ-んー]+$/.test(x) && x !== q.reading);
 }
+// 答えに数字があるときは、ひらがなの代わりに答えの文字（数字・漢字・カナ・英字）を1つずつ選ばせる
+// （本人の要望・2026-12-02「答えが数字のとき、数字を選択肢に入れてほしい。ひらがなで8代とか打たされることがあった」）。
+// 数字以外の文字が4文字までのときだけ（8代・1582年・AKB48・ルイ14世など）。それより長い答え・記号入りの答えは今までどおり読みで選ぶ
+const NUM_KANJI_POOL = [..."年月日時分秒代世号番人個本枚度歳円万億回目色音類系型週間株"];
+const toKata = (s) => s.replace(/[ぁ-ゖ]/g, (c) => String.fromCharCode(c.charCodeAt(0) + 0x60));
+function digitSeq(q) {
+  if (q._dseq !== undefined) return q._dseq;
+  const a = String(q.answer).normalize("NFKC");
+  const ok = /[0-9]/.test(a) && /^[0-9A-Za-zぁ-ゖァ-ヺー一-鿿々]+$/.test(a) && a.replace(/[0-9]/g, "").length <= 4;
+  return (q._dseq = ok ? [...a] : null);
+}
+const choiceSeq = (q) => digitSeq(q) || [...q.reading];
+function similarToken(c) {
+  if (/[0-9]/.test(c)) return [..."0123456789"].filter((x) => x !== c);
+  if (/[A-Z]/.test(c)) return [..."ABCDEFGHIJKLMNOPQRSTUVWXYZ"].filter((x) => x !== c);
+  if (/[a-z]/.test(c)) return [..."abcdefghijklmnopqrstuvwxyz"].filter((x) => x !== c);
+  if (/[ァ-ヺ]/.test(c)) return similarKana(toHira(c)).map(toKata).filter((x) => /^[ァ-ヺー]$/.test(x));
+  if (/[ぁ-ゖー]/.test(c)) return similarKana(c);
+  return NUM_KANJI_POOL.filter((x) => x !== c);
+}
+function makeDigitChoices(q, seq, pos) {
+  const correct = seq[pos];
+  const prefix = seq.slice(0, pos).join("");
+  const forbid = new Set([correct]);
+  for (const alt of [q.answer, ...(q.accept || [])]) { const a = [...String(alt).normalize("NFKC")]; if (a.slice(0, pos).join("") === prefix && a[pos]) forbid.add(a[pos]); }
+  const picks = [];
+  for (const c of shuffle(similarToken(correct))) { if (picks.length >= 3) break; if (!forbid.has(c) && !picks.includes(c)) picks.push(c); }
+  return shuffle([correct, ...picks]);
+}
 function makeChoices(q, pos) {
+  const ds = digitSeq(q);
+  if (ds) return makeDigitChoices(q, ds, pos);
   const r = [...q.reading];
   const correct = r[pos];
   const prefix = r.slice(0, pos).join("");
@@ -1265,7 +1296,7 @@ function renderHome() {
       <input type="text" id="code" placeholder="部屋番号（5桁）" maxlength="5" size="10" inputmode="numeric">
       <button class="sub" id="join">部屋に入る</button>
     </div>
-    <p class="muted">早押しはクリックかスペースキー。答えはひらがな4択（1〜4キーでも選べます）か、音声入力。</p>
+    <p class="muted">早押しはクリックかスペースキー。答えはひらがな4択（1〜4キーでも選べます。答えに数字があるときは数字を選びます）か、音声入力。</p>
   </div>
   <div class="card"><div class="row"><button class="sub" id="stats">自分の成績・問題ごとの記録を見る</button><button class="sub" id="submit-q">問題を投稿する</button><button class="sub" id="cloud">ランキング・別の端末で続きを遊ぶ</button></div></div>
   <p class="muted" style="text-align:center"><a href="${BASE}privacy.html">プライバシーポリシー</a></p>`;
@@ -1794,7 +1825,7 @@ function drawChoices() {
   const ch = makeChoices(q, pos);
   c.choices = ch;
   $("#answer-area").innerHTML = `
-    <div class="typed">${esc(c.typed.join(""))}<span class="muted">${"＿".repeat([...q.reading].length - pos)}</span></div>
+    <div class="typed">${esc(c.typed.join(""))}<span class="muted">${"＿".repeat(choiceSeq(q).length - pos)}</span></div>
     <div class="timer"><div id="tbar" style="width:100%"></div></div>
     <div class="choices">${ch.map((x, i) => `<button data-i="${i}">${esc(x)}<span class="key">${i + 1}</span></button>`).join("")}</div>`;
   for (const b of document.querySelectorAll(".choices button")) b.onclick = () => pickChoice(Number(b.dataset.i));
@@ -1803,7 +1834,7 @@ function drawChoices() {
 function pickChoice(i) {
   const c = client.game.cur;
   if (c.myState !== "answering" || !c.choices || client.paused) return;
-  const r = [...c.q.reading];
+  const r = choiceSeq(c.q);
   const pick = c.choices[i];
   c.typed.push(pick);
   if (pick !== r[c.typed.length - 1]) return submitAnswer(false, c.typed.join(""));
