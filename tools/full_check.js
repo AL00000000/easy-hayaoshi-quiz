@@ -16,7 +16,7 @@
     ids.add(q.id);
     for (const s of [q.answer, q.reading, ...(q.accept || [])]) if (!judgeText(q, s)) out.selfFail.push(q.id + " " + s);
     for (const v of q.variants || [{ text: q.text }]) if (!v.text.endsWith("？") && !v.text.startsWith("次の")) out.noQ.push(q.id); // 「次の〇〇は何でしょう？」と問いを先に言う形は「？」で終わらなくてよい
-    const r = [...q.reading];
+    const r = choiceSeq(q); // 答えに数字がある問題は読みでなく答えの文字で選ぶ（app.js の digitSeq）
     for (let pos = 0; pos < r.length; pos++) for (let k = 0; k < 3; k++) {
       const ch = makeChoices(q, pos);
       if (ch.length !== 4 || new Set(ch).size !== 4 || !ch.includes(r[pos])) { out.choiceFail.push(q.id + "@" + pos); break; }
