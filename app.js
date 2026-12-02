@@ -417,6 +417,39 @@ function makeChoices(q, pos) {
   return shuffle([correct, ...picks]);
 }
 
+// ===================== 絵の問題・曲の問題（2026-12-02 本人指定）=====================
+// 絵：問題文を出し始めると同時に絵を全部出す（「最初から全体を出す方針」）。曲：問題文「次の曲は何でしょう？」を出し終えたら曲を流し、押したら止める。
+// どちらも既定では出さない（ジャンルしぼりこみの画面でオン）。今日の10問・ランクマッチには出さない。画像・音源は著作権の切れたもの・自由ライセンスのものだけ（出典は credits.html）
+const mediaBase = () => (EDITION === "all" ? "" : "../"); // EDITION はこのあとで決まるので関数にする
+const IMAGE_LOOK_MS = 8000; // 絵の問題で、問題文を出し終えてから待つ時間を足す
+const mediaMs = (q) => (q.image ? IMAGE_LOOK_MS : q.audio ? Math.round((q.audioLen || 20) * 1000) + 1000 : 0);
+let MEDIA_AUDIO = null, MEDIA_PRE = null;
+function preloadMedia(q) {
+  stopMedia();
+  if (q.image) { const im = new Image(); im.src = mediaBase() + q.image; }
+  if (q.audio) { MEDIA_PRE = new Audio(mediaBase() + q.audio); MEDIA_PRE.preload = "auto"; MEDIA_PRE.muted = SPEECH_MUTED; }
+}
+function playMedia(q) {
+  if (!q.audio) return;
+  const a = MEDIA_PRE && MEDIA_PRE.src.endsWith(q.audio) ? MEDIA_PRE : new Audio(mediaBase() + q.audio);
+  MEDIA_PRE = null;
+  a.muted = SPEECH_MUTED; // ?mute=1 の端末では曲も鳴らさない（AI のテスト用）
+  const start = q.audioStart || 0, end = start + (q.audioLen || 20);
+  const go = () => { try { a.currentTime = start; } catch {} a.play().catch(() => {}); };
+  if (a.readyState >= 1) go(); else a.addEventListener("loadedmetadata", go, { once: true });
+  a.ontimeupdate = () => { if (a.currentTime >= end) a.pause(); };
+  MEDIA_AUDIO = a;
+}
+function stopMedia() { if (MEDIA_AUDIO) { MEDIA_AUDIO.pause(); MEDIA_AUDIO = null; } }
+function drawMediaImage(c, all) {
+  const box = $("#qimg");
+  if (!box) return;
+  const want = c.q.image && (all || c.t0 != null) ? mediaBase() + c.q.image : "";
+  if (box.dataset.src === want) return;
+  box.dataset.src = want;
+  box.innerHTML = want ? `<img src="${esc(want)}" alt="出題の絵">` : "";
+}
+
 // ===================== 読み上げ =====================
 // 読み上げを止める切り替え（本人の要望・2026-11-30「テストのときにこのパソコンで問題文を流さないで」）。
 // URL に ?mute=1 を付けて開くとこの端末では読み上げない（端末に記憶する。?mute=0 で戻す）。AI がブラウザで確認するときは必ず ?mute=1 で開く
@@ -722,6 +755,7 @@ class Host {
     this.roomRank = rankOf(avg);
     if (EDITION === "pokemon") s.pfocus = movesMode() ? "moves" : "normal"; // 部屋を立てたあとに切り替えても効くように
     if (!this.ranked) s.gpick = genrePick(); // ジャンルしぼりこみも同じ（ランクマッチには効かせない）
+    s.media = this.ranked ? {} : mediaPick(); // 絵の問題・曲の問題（ジャンルしぼりこみの画面で切り替え。ランクマッチには出さない）
     this.qlist = this.daily ? dailyQuestions(this.daily.key, this.daily.mode) : !this.online && newModeDays() ? pickNewQuestions(s.count, s.genre, s) : pickQuestions(s.count, avg < RANK_D_BELOW ? "D" : this.roomRank, s.genre, s); // 表示の部屋のランクはCのまま、出題だけランクD
     this.scores = Object.fromEntries(this.players.map((p) => [p.id, 0]));
     this.reviewCount = {}; this.isReview = this.qlist.map(() => false);
@@ -744,7 +778,7 @@ class Host {
     this.cur = { q, buzzes: [], rights: [], results: {}, closed: false, slots, timeUp: false, review };
     const delay = 1200;
     this.broadcast({ t: "q", i: this.qi, total: this.qlist.length, q, delay, slots, review });
-    const dur = delay + (isStatShow(q) ? 7 * statStepMs(this.settings.charMs) : [...q.text].length * this.settings.charMs) + 5000;
+    const dur = delay + (isStatShow(q) ? 7 * statStepMs(this.settings.charMs) : [...q.text].length * this.settings.charMs) + 5000 + mediaMs(q);
     this.cur.endTimer = this.later(() => this.onTimeUp(), dur);
   }
   onBuzz(pid, elapsed, charIdx) {
@@ -857,6 +891,7 @@ function defaultSettings() {
   if (s.pstats === true) s.pstats = "mix"; else if (s.pstats === false) s.pstats = "off";
   s.pfocus = movesMode() ? "moves" : "normal"; // 出題の範囲は隠しコマンドの「わざ・道具モード」で決める（設定画面には出さない）
   s.gpick = genrePick(); // ジャンルしぼりこみ（隠しコマンド Alt+G）。設定画面には出さない
+  s.media = mediaPick(); // 絵の問題・曲の問題（同じ画面で切り替え。既定はどちらもオフ）
   if (EDITION !== "all") s.genre = EDITION; // ポケモン版・株式版は常にそのジャンルだけ
   return s;
 }
@@ -939,11 +974,13 @@ function toggleMovesMode() {
 // 選ぶ画面でひとまとめにするジャンル（本人の指定・2026-12-01「マンガアニメはまとめて」）
 const GENRE_GROUPS = { "漫画・アニメ": ["漫画", "アニメ"] };
 const expandGenres = (list) => new Set(list.flatMap((g) => GENRE_GROUPS[g] || [g]));
+// 絵の問題・曲の問題のオン・オフ（本人の要望・2026-12-02「オンオフができるようにっていうのを隠しコマンドの中に」「ジャンル絞るモードの中にね」）。既定はオフ
+const mediaPick = () => { if (EDITION !== "all") return {}; const m = LS.get("ehq.media", {}); return m && typeof m === "object" ? { art: !!m.art, music: !!m.music } : {}; };
 const genrePick = () => { if (EDITION !== "all") return []; const g = LS.get("ehq.genrepick", []); return Array.isArray(g) ? g : []; };
 function genreCounts() {
   const c = {};
   const groupOf = {}; for (const [k, v] of Object.entries(GENRE_GROUPS)) for (const g of v) groupOf[g] = k;
-  for (const q of window.QUESTIONS) if (GENRE_FILTERS.all[1](q) && !q.rankD) { const g = groupOf[q.genre] || q.genre; c[g] = (c[g] || 0) + 1; }
+  for (const q of window.QUESTIONS) if (GENRE_FILTERS.all[1](q) && !q.rankD && !q.image && !q.audio) { const g = groupOf[q.genre] || q.genre; c[g] = (c[g] || 0) + 1; }
   return Object.entries(c).sort((a, b) => b[1] - a[1]);
 }
 function applyGenrePickLook() { document.body.classList.toggle("gpick-mode", genrePick().length > 0); }
@@ -958,14 +995,20 @@ function showGenrePick() {
     <button class="sub qr-close" title="閉じる（Esc）">✕</button>
     <h2>🎯 ジャンルをしぼる</h2>
     <p class="muted">選んだジャンルの問題だけを、ひとり練習と部屋で出します（今日の10問・ランクマッチはふつうのまま）。</p>
+    <div class="gpick-media"><b>画像・音の問題</b><span class="muted">オンにすると、ひとり練習と部屋でふつうの問題に混ぜて出します</span>
+      <label><input type="checkbox" id="gpick-art" ${mediaPick().art ? "checked" : ""}> 🖼 絵の問題（次の絵の作者は？） <span class="muted">${window.QUESTIONS.filter((q) => q.image).length}</span></label>
+      <label><input type="checkbox" id="gpick-music" ${mediaPick().music ? "checked" : ""}> 🎵 曲の問題（イントロ） <span class="muted">${window.QUESTIONS.filter((q) => q.audio).length}</span></label></div>
     <div class="gpick-list">${genreCounts().map(([g, n]) => `<label><input type="checkbox" value="${g}" ${cur.has(g) ? "checked" : ""}> ${g} <span class="muted">${n}</span></label>`).join("")}</div>
     <div class="row"><button id="gpick-ok">この範囲で出す</button><button class="sub" id="gpick-clear">しぼりこみをやめる</button></div>
   </div>`;
   document.body.appendChild(ov);
   const done = (list) => {
     LS.set("ehq.genrepick", list);
+    LS.set("ehq.media", { art: ov.querySelector("#gpick-art").checked, music: ov.querySelector("#gpick-music").checked });
     closeGenrePick(); applyGenrePickLook();
-    showModeToast(list.length ? `🎯 ジャンルしぼりこみ <b>ON</b><small>${list.join("・")}（${genrePool("all", { gpick: list }).length}問）だけが出ます</small>` : `ジャンルしぼりこみ <b>OFF</b><small>ふつうの出題に戻りました</small>`);
+    const md = mediaPick(), mtxt = [md.art && "絵の問題", md.music && "曲の問題"].filter(Boolean).join("・");
+    const mnote = mtxt ? `<small>🖼🎵 ${mtxt}も混ぜて出します</small>` : "";
+    showModeToast((list.length ? `🎯 ジャンルしぼりこみ <b>ON</b><small>${list.join("・")}（${genrePool("all", { gpick: list, media: md }).length}問）だけが出ます</small>` : `ジャンルしぼりこみ <b>OFF</b><small>ふつうの出題に戻りました</small>`) + mnote);
     if (!client.game || client.game.over) { if ($("#daily-" + EDITION)) renderHome(); }
   };
   ov.onclick = (e) => { if (e.target === ov) closeGenrePick(); };
@@ -976,7 +1019,8 @@ function showGenrePick() {
 // stats は種族値の設定（文字）か、設定そのもの（{ pstats, pfocus, gpick }）
 function genrePool(genre = "all", opt = "off") {
   const o = typeof opt === "string" ? { pstats: opt } : opt || {}, stats = o.pstats;
-  let base0 = window.QUESTIONS.filter((GENRE_FILTERS[genre] || GENRE_FILTERS.all)[1]).filter((q) => !q.rankD);
+  const med = o.media || {};
+  let base0 = window.QUESTIONS.filter((GENRE_FILTERS[genre] || GENRE_FILTERS.all)[1]).filter((q) => !q.rankD && (!q.image || med.art) && (!q.audio || med.music));
   if (genre === "all" && Array.isArray(o.gpick) && o.gpick.length) { const want = expandGenres(o.gpick), f = base0.filter((q) => want.has(q.genre)); if (f.length) base0 = f; } // 選んだジャンルに1問もなければすべてから出す
   if (genre === "stock" && o.scope && o.scope !== "all") { const f = base0.filter((q) => inStockScope(q, o.scope)); if (f.length) base0 = f; } // 範囲に1問もなければ（分類が変わったときなど）すべてから出す
   if (genre === "pokemon" && o.pfocus === "moves") return base0.filter(isMoveItemQ);
@@ -1404,7 +1448,7 @@ function renderHome() {
     <p class="muted">早押しはクリックかスペースキー。答えはひらがな4択（1〜4キーでも選べます。答えに数字があるときは数字を選びます）か、音声入力。</p>
   </div>
   <div class="card"><div class="row"><button class="sub" id="stats">自分の成績・問題ごとの記録を見る</button><button class="sub" id="submit-q">問題を投稿する</button><button class="sub" id="cloud">ランキング・別の端末で続きを遊ぶ</button></div></div>
-  <p class="muted" style="text-align:center"><a href="${BASE}privacy.html">プライバシーポリシー</a></p>`;
+  <p class="muted" style="text-align:center"><a href="${BASE}privacy.html">プライバシーポリシー</a>${EDITION === "all" ? `・<a href="${BASE}credits.html">画像・音源の出典</a>` : ""}</p>`;
   $("#save-name").onclick = () => { profile.name = $("#name").value.trim() || profile.name; saveProfile(); };
   $("#solo").onclick = () => { client.daily = null; createRoom(false); };
   $("#ranked").onclick = () => (typeof startRanked === "function" ? startRanked() : alert("読み込み中です。少し待ってからもう一度押してください"));
@@ -1758,6 +1802,7 @@ function renderGame() {
     ${client.daily ? `<div id="ghostbar" class="players ghostbar"></div>` : ""}
   </div>
   <div class="card" id="game-card">
+    <div id="qimg"></div>
     <div id="qtext"></div>
     <div class="status" id="status"></div>
     <div id="answer-area"></div>
@@ -1782,6 +1827,7 @@ function onQuestion(m) {
   const g = client.game;
   stopAll();
   g.cur = { q: m.q, chars: qUnits(m.q), shown: 0, t0: null, pausedMs: 0, myState: "wait", token: rid(), slots: m.slots };
+  preloadMedia(m.q);
   Sound.start();
   g.qs.push(m.q);
   $("#qno").innerHTML = esc(`第${m.i + 1}問 / ${m.total}${m.q.sub ? `（${m.q.sub}）` : ""}`) + (m.review ? ` <span class="review-tag">🔁 復習の問題</span>` : "");
@@ -1815,9 +1861,11 @@ function streamTick(tok) {
     speak({ text: say, tts: say + (c.shown === c.chars.length ? "。このポケモンは何でしょう？" : "") }, client.game.settings.tts);
   }
   if (c.shown < c.chars.length) c.streamTimer = new PTimer(client.timers, () => streamTick(tok), stat ? statStepMs(client.game.settings.charMs) : client.game.settings.charMs);
+  else if (c.q.audio) c.streamTimer = new PTimer(client.timers, () => { if (c.token === tok && !c.paused) playMedia(c.q); }, 400); // 曲の問題：問題文を出し終えたら曲を流す
 }
 function pauseStream() {
   const c = client.game?.cur;
+  stopMedia();
   if (!c) return;
   c.paused = true;
   c.streamTimer?.cancel();
@@ -1826,6 +1874,7 @@ function pauseStream() {
 function drawText(all) {
   const c = client.game.cur, el = $("#qtext");
   if (!el) return;
+  drawMediaImage(c, all);
   if (isStatShow(c.q)) { el.innerHTML = statChart(c.q.bs, c.shown, all); return; }
   const n = all ? c.chars.length : c.shown;
   el.innerHTML = esc(c.chars.slice(0, n).join(""));
@@ -2098,10 +2147,12 @@ function onPause(m) {
   if (m.on) {
     client.timers.pause();
     if ("speechSynthesis" in window) speechSynthesis.pause();
+    MEDIA_AUDIO?.pause();
     if (c) { c.pauseStart = performance.now(); try { c.rec && c.rec.abort(); } catch {} }
   } else {
     client.timers.resume();
     if ("speechSynthesis" in window) speechSynthesis.resume();
+    if (MEDIA_AUDIO && c && c.myState === "listen") MEDIA_AUDIO.play().catch(() => {});
     if (c && c.pauseStart != null) { if (c.t0 != null) c.pausedMs += performance.now() - c.pauseStart; c.pauseStart = null; }
     const inp = $("#voice-input");
     if (c && c.myState === "answering" && inp && SR) startRecognition(inp, true);
@@ -2159,6 +2210,7 @@ function stopAnswerUI() {
   c.choices = null;
 }
 function stopAll() {
+  stopMedia();
   const c = client.game?.cur;
   if (c) { c.delayTimer?.cancel(); c.streamTimer?.cancel(); c.paused = true; stopAnswerUI(); c.token = null; }
   stopSpeak();
@@ -2176,7 +2228,7 @@ function onReveal(m) {
   drawText(true);
   if (!m.review) { recordReveal(m.q, m.results, g.players); recordMine(m.q, m.results[profile.id]); } // 復習の出題は正答率に数えない
   const rows = Object.entries(m.results).map(([pid, r]) => `<div>${esc(nameOf(pid))}：<span class="${r.ok ? "result-ok" : "result-ng"}">${r.ok ? "○" : "×"}</span> <span class="muted">${esc(r.text)}</span></div>`).join("");
-  $("#answer-area").innerHTML = `<div style="font-size:22px">正解：<b>${esc(m.q.answer)}</b> <span class="muted">（${esc(m.q.reading)}）</span></div>${rows || `<div class="muted">誰も押しませんでした</div>`}`;
+  $("#answer-area").innerHTML = `<div style="font-size:22px">正解：<b>${esc(m.q.answer)}</b> <span class="muted">（${esc(m.q.reading)}）</span></div>${m.q.note ? `<div class="muted">${esc(m.q.note)}</div>` : ""}${rows || `<div class="muted">誰も押しませんでした</div>`}`;
   setStatus("");
   g.resultsLog = g.resultsLog || {};
   g.resultsLog[m.q.id] = m.results;

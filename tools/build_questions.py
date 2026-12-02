@@ -88,8 +88,15 @@ def main():
     # ランクでの出し分けはまだ作っていないので、検査だけして questions_hard.js に分けて書き出す（どのページも読み込まない＝今は出ない）
     paths = [(p, False) for p in sorted(glob.glob(os.path.join(ROOT, "data", "*.txt")))]
     paths += [(p, True) for p in sorted(glob.glob(os.path.join(ROOT, "data", "hard", "*.txt")))]
+    # data/media/*.txt は絵の問題・曲の問題（2026-12-02 本人指定）。ふつうの9欄のあとに
+    # 10欄目：画像か音源のパス（media/art/x.jpg ／ media/music/x.mp3@開始秒+長さ秒）、11欄目：正解のあとに出すメモ（作品名など）
+    # サイトでは既定で出さない（ジャンルしぼりこみの画面でオン）
+    paths += [(p, "media") for p in sorted(glob.glob(os.path.join(ROOT, "data", "media", "*.txt")))]
     for path, hard in paths:
-        base = ("hard_" if hard else "") + os.path.splitext(os.path.basename(path))[0]
+        media = hard == "media"
+        if media:
+            hard = False
+        base = ("hard_" if hard else "media_" if media else "") + os.path.splitext(os.path.basename(path))[0]
         dates = changed_dates(path)
         n = 0
         for ln, line in enumerate(open(path, encoding="utf-8"), 1):
@@ -100,7 +107,7 @@ def main():
             if len(parts) < 3:
                 problems.append(f"{base}:{ln} 列が足りない: {line}")
                 continue
-            parts += [""] * (9 - len(parts))
+            parts += [""] * (11 - len(parts))
             # 9番目の欄は印（いまは「文中可」だけ：答えが問題文の中にあるのが仕掛けの問題。例：太郎の父親の5人の子ども）
             genre, text, answer, reading, accept, tts, retry, weight, flags = [p.strip() for p in parts[:9]]
             if genre == "削除":
@@ -156,6 +163,19 @@ def main():
                 q["rankD"] = True  # ランクD（レーティング1000未満）専用の超簡単な問題。ほかのランク・今日の10問には出さない（2026-12-01 本人指定）
             if hard:
                 q["hard"] = True
+            if media:
+                spec, note = parts[9].strip(), parts[10].strip()
+                m = re.fullmatch(r"(media/[\w./-]+?)(?:@([\d.]+)\+([\d.]+))?", spec)
+                if not m or not os.path.exists(os.path.join(ROOT, m.group(1))):
+                    problems.append(f"{base}:{ln} 画像・音源のファイルがない: {spec}")
+                elif m.group(1).endswith((".mp3", ".ogg", ".m4a")):
+                    q["audio"] = m.group(1)
+                    q["audioStart"] = float(m.group(2) or 0)
+                    q["audioLen"] = float(m.group(3) or 20)
+                else:
+                    q["image"] = m.group(1)
+                if note:
+                    q["note"] = note
             q["_where"] = f"{base}:{ln}"
             rows.append(q)
 

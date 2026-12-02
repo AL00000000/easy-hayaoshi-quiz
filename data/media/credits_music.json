@@ -1,0 +1,612 @@
+[
+ {
+  "file": "media/music/eine.mp3",
+  "title": "アイネ・クライネ・ナハトムジーク",
+  "composer": "ヴォルフガング・アマデウス・モーツァルト",
+  "performer": "Musopen（演奏者名の記載なし）",
+  "license": "Public domain",
+  "license_url": "https://commons.wikimedia.org/wiki/File:Mozart_K525_Serenade_in_G_Major_1_-_Allegro.ogg",
+  "source": "https://commons.wikimedia.org/wiki/File:Mozart_K525_Serenade_in_G_Major_1_-_Allegro.ogg",
+  "synth": false
+ },
+ {
+  "file": "media/music/tengoku.mp3",
+  "title": "天国と地獄",
+  "composer": "ジャック・オッフェンバック",
+  "performer": "Musopen（演奏者名の記載なし）",
+  "license": "Public domain",
+  "license_url": "https://web.archive.org/web/20230926203737/https://creativecommons.org/licenses/publicdomain/",
+  "source": "https://commons.wikimedia.org/wiki/File:Offenbach_-_Orpheus_in_the_Underworld_-_Overture,_Can_Can_section.ogg",
+  "synth": false
+ },
+ {
+  "file": "media/music/ieji.mp3",
+  "title": "家路（新世界より 第2楽章）",
+  "composer": "アントニン・ドヴォルザーク",
+  "performer": "Musopen（演奏者名の記載なし）",
+  "license": "Public domain",
+  "license_url": "https://commons.wikimedia.org/wiki/File:Antonin_Dvorak_-_symphony_no._9_in_e_minor_%27from_the_new_world%27,_op._95_-_ii._largo.ogg",
+  "source": "https://commons.wikimedia.org/wiki/File:Antonin_Dvorak_-_symphony_no._9_in_e_minor_%27from_the_new_world%27,_op._95_-_ii._largo.ogg",
+  "synth": false
+ },
+ {
+  "file": "media/music/shinsekai4.mp3",
+  "title": "新世界より 第4楽章",
+  "composer": "アントニン・ドヴォルザーク",
+  "performer": "Musopen（演奏者名の記載なし）",
+  "license": "Public domain",
+  "license_url": "https://commons.wikimedia.org/wiki/File:Antonin_Dvorak_-_symphony_no._9_in_e_minor_%27from_the_new_world%27,_op._95_-_iv._allegro_con_fuoco.ogg",
+  "source": "https://commons.wikimedia.org/wiki/File:Antonin_Dvorak_-_symphony_no._9_in_e_minor_%27from_the_new_world%27,_op._95_-_iv._allegro_con_fuoco.ogg",
+  "synth": false
+ },
+ {
+  "file": "media/music/ifudoudou.mp3",
+  "title": "威風堂々 第1番",
+  "composer": "エドワード・エルガー",
+  "performer": "アメリカ海兵隊軍楽隊",
+  "license": "Public domain",
+  "license_url": "https://commons.wikimedia.org/wiki/File:ELGAR_Pomp_and_Circumstance_in_D,_Opus_39,_No._1_-_United_States_Marine_Band.mp3",
+  "source": "https://commons.wikimedia.org/wiki/File:ELGAR_Pomp_and_Circumstance_in_D,_Opus_39,_No._1_-_United_States_Marine_Band.mp3",
+  "synth": false
+ },
+ {
+  "file": "media/music/tell.mp3",
+  "title": "ウィリアム・テル序曲",
+  "composer": "ジョアキーノ・ロッシーニ",
+  "performer": "アメリカ海兵隊軍楽隊（吹奏楽編曲: Wenzel Sedlak）",
+  "license": "Public domain",
+  "license_url": "https://commons.wikimedia.org/wiki/File:Gioachino_Rossini,_William_Tell_Overture_(military_band_version,_2000).ogg",
+  "source": "https://commons.wikimedia.org/wiki/File:Gioachino_Rossini,_William_Tell_Overture_(military_band_version,_2000).ogg",
+  "synth": false
+ },
+ {
+  "file": "media/music/unmei.mp3",
+  "title": "運命",
+  "composer": "ルートヴィヒ・ヴァン・ベートーヴェン",
+  "performer": "フルダ交響楽団（指揮: Simon Schindler）",
+  "license": "Public domain",
+  "license_url": "https://commons.wikimedia.org/wiki/File:Ludwig_van_Beethoven_-_Symphonie_5_c-moll_-_1._Allegro_con_brio.ogg",
+  "source": "https://commons.wikimedia.org/wiki/File:Ludwig_van_Beethoven_-_Symphonie_5_c-moll_-_1._Allegro_con_brio.ogg",
+  "synth": false
+ },
+ {
+  "file": "media/music/kanki.mp3",
+  "title": "歓喜の歌",
+  "composer": "ルートヴィヒ・ヴァン・ベートーヴェン",
+  "performer": "Mutopia Project の MIDI を変換した合成音（Raul654）",
+  "license": "Public domain",
+  "license_url": "https://commons.wikimedia.org/wiki/File:Ode_to_Joy.ogg",
+  "source": "https://commons.wikimedia.org/wiki/File:Ode_to_Joy.ogg",
+  "synth": false
+ },
+ {
+  "file": "media/music/elise.mp3",
+  "title": "エリーゼのために",
+  "composer": "ルートヴィヒ・ヴァン・ベートーヴェン",
+  "performer": "Jason M. C. Han（ピアノ）",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:For_Elise_(F%C3%BCr_Elise)_Beethoven_JMC_Han.ogg",
+  "synth": false
+ },
+ {
+  "file": "media/music/turkish.mp3",
+  "title": "トルコ行進曲（モーツァルト）",
+  "composer": "ヴォルフガング・アマデウス・モーツァルト",
+  "performer": "Mutopia Project の MIDI を変換した合成音",
+  "license": "Public domain",
+  "license_url": "https://commons.wikimedia.org/wiki/File:Rondo_Alla_Turka.ogg",
+  "source": "https://commons.wikimedia.org/wiki/File:Rondo_Alla_Turka.ogg",
+  "synth": false
+ },
+ {
+  "file": "media/music/danube.mp3",
+  "title": "美しく青きドナウ",
+  "composer": "ヨハン・シュトラウス2世",
+  "performer": "European Archive",
+  "license": "CC0",
+  "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "source": "https://commons.wikimedia.org/wiki/File:Strauss,_An_der_sch%C3%B6nen_blauen_Donau.ogg",
+  "synth": false
+ },
+ {
+  "file": "media/music/radetzky.mp3",
+  "title": "ラデツキー行進曲",
+  "composer": "ヨハン・シュトラウス1世",
+  "performer": "アメリカ海兵隊軍楽隊（指揮: John R. Bourgeois）",
+  "license": "Public domain",
+  "license_url": "https://commons.wikimedia.org/wiki/File:USMC_Band_-_Radetzky_March.mp3",
+  "source": "https://commons.wikimedia.org/wiki/File:USMC_Band_-_Radetzky_March.mp3",
+  "synth": false
+ },
+ {
+  "file": "media/music/gsen.mp3",
+  "title": "G線上のアリア",
+  "composer": "ヨハン・ゼバスティアン・バッハ",
+  "performer": "アメリカ空軍バンド エアフォース・ストリングス",
+  "license": "Public domain",
+  "license_url": "https://commons.wikimedia.org/wiki/File:Air_-_Air_Force_Strings_-_United_States_Air_Force_Band.mp3",
+  "source": "https://commons.wikimedia.org/wiki/File:Air_-_Air_Force_Strings_-_United_States_Air_Force_Band.mp3",
+  "synth": false
+ },
+ {
+  "file": "media/music/jesu.mp3",
+  "title": "主よ、人の望みの喜びよ",
+  "composer": "ヨハン・ゼバスティアン・バッハ",
+  "performer": "Orchestra Gli Armonici",
+  "license": "CC0",
+  "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "source": "https://commons.wikimedia.org/wiki/File:Bach,_BWV_147,_10._Jesus_bleibet_meine_Freude.ogg",
+  "synth": false
+ },
+ {
+  "file": "media/music/toccata.mp3",
+  "title": "トッカータとフーガ ニ短調",
+  "composer": "ヨハン・ゼバスティアン・バッハ（とされる）",
+  "performer": "Ashtar Moïra（オルガン）",
+  "license": "Public domain",
+  "license_url": "https://commons.wikimedia.org/wiki/File:Toccata_et_Fugue_BWV565.ogg",
+  "source": "https://commons.wikimedia.org/wiki/File:Toccata_et_Fugue_BWV565.ogg",
+  "synth": false
+ },
+ {
+  "file": "media/music/canon.mp3",
+  "title": "パッヘルベルのカノン",
+  "composer": "ヨハン・パッヘルベル",
+  "performer": "Mathsci（Mutopia の楽譜データから作成した音源）",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Johann_Pachelbel_Canon_P_37_1694.mp3",
+  "synth": false
+ },
+ {
+  "file": "media/music/haru.mp3",
+  "title": "四季より「春」",
+  "composer": "アントニオ・ヴィヴァルディ",
+  "performer": "John Harrison（ヴァイオリン）",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.en",
+  "source": "https://commons.wikimedia.org/wiki/File:Vivaldi_-_Four_Seasons_1_Spring_mvt_1_Allegro_-_John_Harrison_violin.oga",
+  "synth": false
+ },
+ {
+  "file": "media/music/swanlake.mp3",
+  "title": "白鳥の湖「情景」",
+  "composer": "ピョートル・チャイコフスキー",
+  "performer": "歴史的録音（HMV／CHARM所蔵）",
+  "license": "Public domain",
+  "license_url": "https://commons.wikimedia.org/wiki/File:Tchaikovsky_Swan_Lake_Op.20_No.10._Sc%C3%A8ne.ogg",
+  "source": "https://commons.wikimedia.org/wiki/File:Tchaikovsky_Swan_Lake_Op.20_No.10._Sc%C3%A8ne.ogg",
+  "synth": false
+ },
+ {
+  "file": "media/music/hanawaltz.mp3",
+  "title": "花のワルツ",
+  "composer": "ピョートル・チャイコフスキー",
+  "performer": "アメリカ空軍バンド コンサートバンド（吹奏楽編曲: Lawrence Odom）",
+  "license": "Public domain",
+  "license_url": "https://commons.wikimedia.org/wiki/File:Waltz_of_the_Flowers_-_Concert_Band_-_United_States_Air_Force_Band.mp3",
+  "source": "https://commons.wikimedia.org/wiki/File:Waltz_of_the_Flowers_-_Concert_Band_-_United_States_Air_Force_Band.mp3",
+  "synth": false
+ },
+ {
+  "file": "media/music/konpeito.mp3",
+  "title": "金平糖の精の踊り",
+  "composer": "ピョートル・チャイコフスキー",
+  "performer": "Free Classical Music on YouTube（演奏者名の記載なし）",
+  "license": "CC BY 3.0",
+  "license_url": "https://creativecommons.org/licenses/by/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Tchaikovsky_-_Dance_of_the_Sugar_Plum_Fairy_-_The_Nutcracker.ogg",
+  "synth": false
+ },
+ {
+  "file": "media/music/hungarian5.mp3",
+  "title": "ハンガリー舞曲第5番",
+  "composer": "ヨハネス・ブラームス",
+  "performer": "Lệ Xuân, Leyla Hadžihalilović（ピアノ連弾）",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Ungarischer_Tanz_Nr._5_in_fis-Moll,_Klavier_zu_4_H%C3%A4nden.oga",
+  "synth": false
+ },
+ {
+  "file": "media/music/wedding.mp3",
+  "title": "結婚行進曲（メンデルスゾーン）",
+  "composer": "フェリックス・メンデルスゾーン",
+  "performer": "European Archive",
+  "license": "Public domain",
+  "license_url": "https://commons.wikimedia.org/wiki/File:A_Midsummer_Night%27s_Dream_Op._61_Wedding_March_(Mendelssohn)_European_Archive.ogg",
+  "source": "https://commons.wikimedia.org/wiki/File:A_Midsummer_Night%27s_Dream_Op._61_Wedding_March_(Mendelssohn)_European_Archive.ogg",
+  "synth": false
+ },
+ {
+  "file": "media/music/bumblebee.mp3",
+  "title": "熊蜂の飛行",
+  "composer": "ニコライ・リムスキー＝コルサコフ",
+  "performer": "アメリカ空軍バンド ストローリング・ストリングス",
+  "license": "Public domain",
+  "license_url": "https://commons.wikimedia.org/wiki/File:Flight_of_the_Bumblebee_-_Strolling_Strings_-_United_States_Air_Force_Band.mp3",
+  "source": "https://commons.wikimedia.org/wiki/File:Flight_of_the_Bumblebee_-_Strolling_Strings_-_United_States_Air_Force_Band.mp3",
+  "synth": false
+ },
+ {
+  "file": "media/music/asa.mp3",
+  "title": "朝（ペール・ギュント）",
+  "composer": "エドヴァルド・グリーグ",
+  "performer": "Musopen Symphony Orchestra",
+  "license": "Public domain",
+  "license_url": "https://commons.wikimedia.org/wiki/File:Grieg_-_Peer_Gynt_Suite_No._1,_Op._46_-_I._Morning_Mood_(Musopen_Symphony).flac",
+  "source": "https://commons.wikimedia.org/wiki/File:Grieg_-_Peer_Gynt_Suite_No._1,_Op._46_-_I._Morning_Mood_(Musopen_Symphony).flac",
+  "synth": false
+ },
+ {
+  "file": "media/music/maou.mp3",
+  "title": "山の魔王の宮殿にて",
+  "composer": "エドヴァルド・グリーグ",
+  "performer": "チェコ国立交響楽団（Musopen Symphony Orchestra 名義）",
+  "license": "Public domain",
+  "license_url": "https://commons.wikimedia.org/wiki/File:Musopen_-_In_the_Hall_Of_The_Mountain_King.ogg",
+  "source": "https://commons.wikimedia.org/wiki/File:Musopen_-_In_the_Hall_Of_The_Mountain_King.ogg",
+  "synth": false
+ },
+ {
+  "file": "media/music/jupiter.mp3",
+  "title": "木星（惑星）",
+  "composer": "グスターヴ・ホルスト",
+  "performer": "アメリカ空軍 ヘリテージ・オブ・アメリカ・バンド（吹奏楽編曲）",
+  "license": "Public domain",
+  "license_url": "https://commons.wikimedia.org/wiki/File:Holst_The_Planets_Jupiter.ogg",
+  "source": "https://commons.wikimedia.org/wiki/File:Holst_The_Planets_Jupiter.ogg",
+  "synth": false
+ },
+ {
+  "file": "media/music/soutou.mp3",
+  "title": "双頭の鷲の旗の下に",
+  "composer": "ヨーゼフ・フランツ・ワーグナー",
+  "performer": "アメリカ海軍バンド",
+  "license": "Public domain",
+  "license_url": "https://commons.wikimedia.org/wiki/File:%22Under_the_Double_Eagle%22,_performed_by_the_United_States_Navy_Band.wav",
+  "source": "https://commons.wikimedia.org/wiki/File:%22Under_the_Double_Eagle%22,_performed_by_the_United_States_Navy_Band.wav",
+  "synth": false
+ },
+ {
+  "file": "media/music/westminster.mp3",
+  "title": "ウェストミンスターの鐘",
+  "composer": "ウィリアム・クロッチ（とされる）",
+  "performer": "Wikipit（キーニンガー社製時計の打鐘を録音）",
+  "license": "Public domain",
+  "license_url": "https://commons.wikimedia.org/wiki/File:Westminster-and-one-o-clock.ogg",
+  "source": "https://commons.wikimedia.org/wiki/File:Westminster-and-one-o-clock.ogg",
+  "synth": false
+ },
+ {
+  "file": "media/music/omocha.mp3",
+  "title": "おもちゃの兵隊の行進",
+  "composer": "レオン・イェッセル",
+  "performer": "アメリカ空軍 ミッドアメリカ・バンド",
+  "license": "Public domain",
+  "license_url": "https://commons.wikimedia.org/wiki/File:Parade_of_the_Wooden_Soldiers_-_Concert_Band_-_United_States_Air_Force_Band_of_Mid-America.mp3",
+  "source": "https://commons.wikimedia.org/wiki/File:Parade_of_the_Wooden_Soldiers_-_Concert_Band_-_United_States_Air_Force_Band_of_Mid-America.mp3",
+  "synth": false
+ },
+ {
+  "file": "media/music/seijouki.mp3",
+  "title": "星条旗よ永遠なれ",
+  "composer": "ジョン・フィリップ・スーザ",
+  "performer": "アメリカ海兵隊軍楽隊",
+  "license": "Public domain",
+  "license_url": "https://commons.wikimedia.org/wiki/File:USMC_stars_stripes_forever.ogg",
+  "source": "https://commons.wikimedia.org/wiki/File:USMC_stars_stripes_forever.ogg",
+  "synth": false
+ },
+ {
+  "file": "media/music/carmen.mp3",
+  "title": "カルメン前奏曲",
+  "composer": "ジョルジュ・ビゼー",
+  "performer": "Musopen（演奏者名の記載なし）",
+  "license": "CC0",
+  "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "source": "https://commons.wikimedia.org/wiki/File:Carmen_-_Prelude_to_Act_1.ogg",
+  "synth": false
+ },
+ {
+  "file": "media/music/aida.mp3",
+  "title": "凱旋行進曲（アイーダ）",
+  "composer": "ジュゼッペ・ヴェルディ",
+  "performer": "アメリカ海兵隊軍楽隊（指揮: Timothy Foley）の録音から抜粋",
+  "license": "Public domain",
+  "license_url": "https://commons.wikimedia.org/wiki/File:Aida-Trompeten.ogg",
+  "source": "https://commons.wikimedia.org/wiki/File:Aida-Trompeten.ogg",
+  "synth": false
+ },
+ {
+  "file": "media/music/valkyrie.mp3",
+  "title": "ワルキューレの騎行",
+  "composer": "リヒャルト・ワーグナー",
+  "performer": "Philip Milman（制作・指揮）",
+  "license": "CC BY 3.0",
+  "license_url": "https://creativecommons.org/licenses/by/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Ride_of_the_Valkyries.ogg",
+  "synth": false
+ },
+ {
+  "file": "media/music/zarathustra.mp3",
+  "title": "ツァラトゥストラはかく語りき",
+  "composer": "リヒャルト・シュトラウス",
+  "performer": "Kevin MacLeod（incompetech.com）",
+  "license": "CC BY 3.0",
+  "license_url": "https://creativecommons.org/licenses/by/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Also_Sprach_Zarathustra_-_Einleitung.ogg",
+  "synth": false
+ },
+ {
+  "file": "media/music/bolero.mp3",
+  "title": "ボレロ",
+  "composer": "モーリス・ラヴェル",
+  "performer": "モーリス・ラヴェル指揮（1930年録音）",
+  "license": "Public domain",
+  "license_url": "https://commons.wikimedia.org/wiki/File:Bolero-Maurice_Ravel-1930.ogg",
+  "source": "https://commons.wikimedia.org/wiki/File:Bolero-Maurice_Ravel-1930.ogg",
+  "synth": false
+ },
+ {
+  "file": "media/music/hakucho.mp3",
+  "title": "白鳥（動物の謝肉祭）",
+  "composer": "カミーユ・サン＝サーンス",
+  "performer": "Alisa Weilerstein（チェロ）、Jason Yoder（ピアノ）",
+  "license": "Public domain",
+  "license_url": "https://commons.wikimedia.org/wiki/File:20091104_Alisa_Weilerstein_and_Jason_Yoder_-_Saint_Sa%C3%ABns%27_The_Swan.ogg",
+  "source": "https://commons.wikimedia.org/wiki/File:20091104_Alisa_Weilerstein_and_Jason_Yoder_-_Saint_Sa%C3%ABns%27_The_Swan.ogg",
+  "synth": false
+ },
+ {
+  "file": "media/music/oklahoma.mp3",
+  "title": "藁の中の七面鳥（オクラホマミキサー）",
+  "composer": "アメリカ民謡",
+  "performer": "Grantyny",
+  "license": "CC BY 3.0",
+  "license_url": "https://creativecommons.org/licenses/by/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Turkey_In_The_Straw.ogg",
+  "synth": false
+ },
+ {
+  "file": "media/music/korobeiniki.mp3",
+  "title": "コロブチカ",
+  "composer": "ロシア民謡",
+  "performer": "Maxime Lorant",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Korobe%C3%AFniki_music_sample.ogg",
+  "synth": false
+ },
+ {
+  "file": "media/music/hallelujah.mp3",
+  "title": "ハレルヤ・コーラス",
+  "composer": "ゲオルク・フリードリヒ・ヘンデル",
+  "performer": "Oratorio Chorus（1916年録音）",
+  "license": "Public domain",
+  "license_url": "https://commons.wikimedia.org/wiki/File:Handel_Messiah_Hallelujah_by_Oratorio_Chorus.ogg",
+  "source": "https://commons.wikimedia.org/wiki/File:Handel_Messiah_Hallelujah_by_Oratorio_Chorus.ogg",
+  "synth": false
+ },
+ {
+  "file": "media/music/trumpetvol.mp3",
+  "title": "トランペット・ヴォランタリー",
+  "composer": "ジェレマイア・クラーク",
+  "performer": "Orgelputzer（オルガン）",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Clarke_Trumpet_Voluntary.ogg",
+  "synth": false
+ },
+ {
+  "file": "media/music/koinu.mp3",
+  "title": "子犬のワルツ",
+  "composer": "フレデリック・ショパン",
+  "performer": "Olga Gurevich（ピアノ）",
+  "license": "Public domain",
+  "license_url": "https://commons.wikimedia.org/wiki/File:Chopin_-_Waltz_No._6_in_D-flat_major,_Op._64,_No._1_%27Minute%27_(Olga_Gurevich).flac",
+  "source": "https://commons.wikimedia.org/wiki/File:Chopin_-_Waltz_No._6_in_D-flat_major,_Op._64,_No._1_%27Minute%27_(Olga_Gurevich).flac",
+  "synth": false
+ },
+ {
+  "file": "media/music/fantaisie.mp3",
+  "title": "幻想即興曲",
+  "composer": "フレデリック・ショパン",
+  "performer": "Muriel Nguyen Xuan（ピアノ）、録音 Stéphane Magnenat",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Muriel-Nguyen-Xuan-Chopin-fantaisie-impromptu-opus66.ogg",
+  "synth": false
+ },
+ {
+  "file": "media/music/wakare.mp3",
+  "title": "別れの曲",
+  "composer": "フレデリック・ショパン",
+  "performer": "Edward Neeman（ピアノ）",
+  "license": "Public domain",
+  "license_url": "https://commons.wikimedia.org/wiki/File:Chopin_-_12_%C3%89tudes,_Op._10_-_No._3_in_E_major_%27Tristesse%27_(Edward_Neeman).flac",
+  "source": "https://commons.wikimedia.org/wiki/File:Chopin_-_12_%C3%89tudes,_Op._10_-_No._3_in_E_major_%27Tristesse%27_(Edward_Neeman).flac",
+  "synth": false
+ },
+ {
+  "file": "media/music/ainoyume.mp3",
+  "title": "愛の夢 第3番",
+  "composer": "フランツ・リスト",
+  "performer": "Al Goldstein collection（Pandora Music repository）",
+  "license": "CC BY-SA 2.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Franz_Liszt_-_Liebestraum,_Ab_Major.ogg",
+  "synth": false
+ },
+ {
+  "file": "media/music/gymno.mp3",
+  "title": "ジムノペディ第1番",
+  "composer": "エリック・サティ",
+  "performer": "Robin Alciatore（ピアノ）",
+  "license": "Public domain",
+  "license_url": "https://commons.wikimedia.org/wiki/File:Erik_Satie_-_gymnopedies_-_la_1_ere._lent_et_douloureux.ogg",
+  "source": "https://commons.wikimedia.org/wiki/File:Erik_Satie_-_gymnopedies_-_la_1_ere._lent_et_douloureux.ogg",
+  "synth": false
+ },
+ {
+  "file": "media/music/tsukinohikari.mp3",
+  "title": "月の光",
+  "composer": "クロード・ドビュッシー",
+  "performer": "Laurens Goedhart（ピアノ）",
+  "license": "Public domain",
+  "license_url": "https://commons.wikimedia.org/wiki/File:Clair_de_lune_(Claude_Debussy)_Suite_bergamasque.ogg",
+  "source": "https://commons.wikimedia.org/wiki/File:Clair_de_lune_(Claude_Debussy)_Suite_bergamasque.ogg",
+  "synth": false
+ },
+ {
+  "file": "media/music/traumerei.mp3",
+  "title": "トロイメライ",
+  "composer": "ロベルト・シューマン",
+  "performer": "Musopen（演奏者名の記載なし）",
+  "license": "Public domain",
+  "license_url": "https://commons.wikimedia.org/wiki/File:Robert_Schumann_-_scenes_from_childhood,_op._15_-_vii._dreaming.ogg",
+  "source": "https://commons.wikimedia.org/wiki/File:Robert_Schumann_-_scenes_from_childhood,_op._15_-_vii._dreaming.ogg",
+  "synth": false
+ },
+ {
+  "file": "media/music/entertainer.mp3",
+  "title": "ジ・エンターテイナー",
+  "composer": "スコット・ジョプリン",
+  "performer": "ピアノロール（自動ピアノ）による演奏",
+  "license": "Public domain",
+  "license_url": "https://commons.wikimedia.org/wiki/File:Scott_Joplin_-_04_-_The_Entertainer_1902_piano_roll.mp3",
+  "source": "https://commons.wikimedia.org/wiki/File:Scott_Joplin_-_04_-_The_Entertainer_1902_piano_roll.mp3",
+  "synth": false
+ },
+ {
+  "file": "media/music/lullaby.mp3",
+  "title": "ブラームスの子守歌",
+  "composer": "ヨハネス・ブラームス",
+  "performer": "stephan（オルゴール時計を録音）",
+  "license": "Public domain",
+  "license_url": "https://commons.wikimedia.org/wiki/File:Lullaby_wound_up_clock_guten_abend_gute_nacht.ogg",
+  "source": "https://commons.wikimedia.org/wiki/File:Lullaby_wound_up_clock_guten_abend_gute_nacht.ogg",
+  "synth": false
+ },
+ {
+  "file": "media/music/tchaipc1.mp3",
+  "title": "ピアノ協奏曲第1番（チャイコフスキー）",
+  "composer": "ピョートル・チャイコフスキー",
+  "performer": "Musopen（演奏者名の記載なし）",
+  "license": "CC0",
+  "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "source": "https://commons.wikimedia.org/wiki/File:Tchaikovsky,_Concerto_No.1_in_B-flat_minor_Op.23,_I._Allegro.ogg",
+  "synth": false
+ },
+ {
+  "file": "media/music/figaro.mp3",
+  "title": "フィガロの結婚 序曲",
+  "composer": "ヴォルフガング・アマデウス・モーツァルト",
+  "performer": "Musopen Symphony Orchestra",
+  "license": "Public domain",
+  "license_url": "https://commons.wikimedia.org/wiki/File:Mozart_-_Le_nozze_di_Figaro,_K492_-_Overture_(Musopen_Symphony).flac",
+  "source": "https://commons.wikimedia.org/wiki/File:Mozart_-_Le_nozze_di_Figaro,_K492_-_Overture_(Musopen_Symphony).flac",
+  "synth": false
+ },
+ {
+  "file": "media/music/mozart40.mp3",
+  "title": "交響曲第40番（モーツァルト）",
+  "composer": "ヴォルフガング・アマデウス・モーツァルト",
+  "performer": "Musopen Symphony Orchestra",
+  "license": "Public domain",
+  "license_url": "https://commons.wikimedia.org/wiki/File:Mozart_-_Symphony_No._40_in_G_minor,_K550_-_I._Molto_allegro_(Musopen_Symphony).flac",
+  "source": "https://commons.wikimedia.org/wiki/File:Mozart_-_Symphony_No._40_in_G_minor,_K550_-_I._Molto_allegro_(Musopen_Symphony).flac",
+  "synth": false
+ },
+ {
+  "file": "media/music/nocturne.mp3",
+  "title": "ノクターン第2番（ショパン）",
+  "composer": "フレデリック・ショパン",
+  "performer": "Peter Johnston（ピアノ）",
+  "license": "CC0",
+  "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "source": "https://commons.wikimedia.org/wiki/File:Chopin_Nocturne_No._2_in_E_Flat_Major,_Op._9.ogg",
+  "synth": false
+ },
+ {
+  "file": "media/music/czardas.mp3",
+  "title": "チャールダーシュ",
+  "composer": "ヴィットーリオ・モンティ",
+  "performer": "アメリカ空軍バンド（編曲: Charles Granofsky）",
+  "license": "Public domain",
+  "license_url": "https://commons.wikimedia.org/wiki/File:USAFB_Czardas.ogg",
+  "source": "https://commons.wikimedia.org/wiki/File:USAFB_Czardas.ogg",
+  "synth": false
+ },
+ {
+  "file": "media/music/hotaru.mp3",
+  "title": "蛍の光（オールド・ラング・サイン）",
+  "composer": "スコットランド民謡",
+  "performer": "アメリカ海兵隊軍楽隊",
+  "license": "Public domain",
+  "license_url": "https://commons.wikimedia.org/wiki/File:%22Auld_Lang_Syne%22_performed_by_the_United_States_Marine_Band.mp3",
+  "source": "https://commons.wikimedia.org/wiki/File:%22Auld_Lang_Syne%22_performed_by_the_United_States_Marine_Band.mp3",
+  "synth": false
+ },
+ {
+  "file": "media/music/minuet.mp3",
+  "title": "メヌエット ト長調",
+  "composer": "クリスティアン・ペツォールト（長くバッハ作とされた）",
+  "performer": "Morn（PLATO端末の合成音源で演奏）",
+  "license": "CC0",
+  "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "source": "https://commons.wikimedia.org/wiki/File:Minuet_in_G_major,_BWV_Anh._114_(played_by_PLATO_GSW).flac",
+  "synth": false
+ },
+ {
+  "file": "media/music/tritsch.mp3",
+  "title": "トリッチ・トラッチ・ポルカ",
+  "composer": "ヨハン・シュトラウス2世",
+  "performer": "Orchestre Métropolitain de Rennes",
+  "license": "CC BY 3.0",
+  "license_url": "https://creativecommons.org/licenses/by/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:7_-_Tritsch_Tratsch_Polka,_STRAUSS_(final)_(DKn2WcgTOo4).opus",
+  "synth": false
+ },
+ {
+  "file": "media/music/rach2.mp3",
+  "title": "ピアノ協奏曲第2番（ラフマニノフ）",
+  "composer": "セルゲイ・ラフマニノフ",
+  "performer": "Musopen（演奏者名の記載なし）",
+  "license": "Public domain",
+  "license_url": "https://commons.wikimedia.org/wiki/File:Sergei_Rachmaninoff_-_piano_concerto_no._2_in_c_minor,_op._18_-_i._moderato.ogg",
+  "source": "https://commons.wikimedia.org/wiki/File:Sergei_Rachmaninoff_-_piano_concerto_no._2_in_c_minor,_op._18_-_i._moderato.ogg",
+  "synth": false
+ },
+ {
+  "file": "media/music/campanella.mp3",
+  "title": "ラ・カンパネラ",
+  "composer": "フランツ・リスト",
+  "performer": "Romuald Greiss（ピアノ）",
+  "license": "Public domain",
+  "license_url": "https://commons.wikimedia.org/wiki/File:Liszt-La_Campanella-Greiss.ogg",
+  "source": "https://commons.wikimedia.org/wiki/File:Liszt-La_Campanella-Greiss.ogg",
+  "synth": false
+ },
+ {
+  "file": "media/music/gekkou.mp3",
+  "title": "月光（ベートーヴェン）",
+  "composer": "ルートヴィヒ・ヴァン・ベートーヴェン",
+  "performer": "Paul Pitman（ピアノ、Musopen）",
+  "license": "Public domain",
+  "license_url": "https://commons.wikimedia.org/wiki/File:Ludwig_van_Beethoven_-_sonata_no._14_in_c_sharp_minor_%27moonlight%27,_op._27_no._2_-_i._adagio_sostenuto.ogg",
+  "source": "https://commons.wikimedia.org/wiki/File:Ludwig_van_Beethoven_-_sonata_no._14_in_c_sharp_minor_%27moonlight%27,_op._27_no._2_-_i._adagio_sostenuto.ogg",
+  "synth": false
+ },
+ {
+  "file": "media/music/otome.mp3",
+  "title": "乙女の祈り",
+  "composer": "テクラ・バダジェフスカ",
+  "performer": "Michael Bednarek 作成の MIDI を本アプリ付属ツールで合成",
+  "license": "Public domain",
+  "license_url": "https://commons.wikimedia.org/wiki/File:A_Maiden%27s_Prayer.mid",
+  "source": "https://commons.wikimedia.org/wiki/File:A_Maiden%27s_Prayer.mid",
+  "synth": true
+ }
+]
