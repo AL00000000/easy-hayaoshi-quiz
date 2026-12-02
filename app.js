@@ -394,6 +394,8 @@ function similarToken(c) {
 }
 function makeDigitChoices(q, seq, pos) {
   const correct = seq[pos];
+  // 数字の位置では0〜9の10個を全部出す（本人の要望・2026-12-02「10択全部出るように」）。並びは電話・電卓と同じ1〜9、0
+  if (/[0-9]/.test(correct)) return [..."1234567890"];
   const prefix = seq.slice(0, pos).join("");
   const forbid = new Set([correct]);
   for (const alt of [q.answer, ...(q.accept || [])]) { const a = [...String(alt).normalize("NFKC")]; if (a.slice(0, pos).join("") === prefix && a[pos]) forbid.add(a[pos]); }
@@ -1939,7 +1941,7 @@ function drawChoices() {
   $("#answer-area").innerHTML = `
     <div class="typed">${esc(c.typed.join(""))}<span class="muted">${"＿".repeat(choiceSeq(q).length - pos)}</span></div>
     <div class="timer"><div id="tbar" style="width:100%"></div></div>
-    <div class="choices">${ch.map((x, i) => `<button data-i="${i}">${esc(x)}<span class="key">${i + 1}</span></button>`).join("")}</div>`;
+    <div class="choices${ch.length === 10 ? " digits" : ""}">${ch.map((x, i) => `<button data-i="${i}">${esc(x)}<span class="key">${ch.length === 10 ? x : i + 1}</span></button>`).join("")}</div>`;
   for (const b of document.querySelectorAll(".choices button")) b.onclick = () => pickChoice(Number(b.dataset.i));
   startTimer(CHOICE_MS, () => submitAnswer(false, c.typed.join("") + "…（時間切れ）"));
 }
@@ -2290,7 +2292,8 @@ document.addEventListener("keydown", (e) => {
   if (client.paused) return;
   if (e.code === "Space" && !inInput) { e.preventDefault(); buzz(); return; }
   if (e.code === "KeyS" && !inInput && !e.altKey && !e.ctrlKey && !e.metaKey && canPass()) { e.preventDefault(); pass(); return; }
-  if (c.myState === "answering" && c.choices && /^[1-4]$/.test(e.key)) { e.preventDefault(); pickChoice(Number(e.key) - 1); }
+  if (c.myState === "answering" && c.choices && c.choices.length === 10 && /^[0-9]$/.test(e.key)) { e.preventDefault(); pickChoice(c.choices.indexOf(e.key)); } // 数字の10択は押した数字をそのまま選ぶ
+  else if (c.myState === "answering" && c.choices && /^[1-4]$/.test(e.key)) { e.preventDefault(); pickChoice(Number(e.key) - 1); }
 });
 
 drawMe();
