@@ -141,4 +141,6 @@ body.gpick-mode header h1 a::after { content: "🎯 ジャンルしぼりこみ�
 
 /* 絵の問題（2026-12-02） */
 #qimg img { display: block; max-width: 100%; max-height: 55vh; margin: 0 auto 10px; border-radius: 6px; box-shadow: 0 1px 6px rgba(0,0,0,.25); }
+#qimg:not(:empty) ~ #qtext { min-height: 44px; } /* 絵の問題は文が短いので、空きを詰める */
+@media (max-width: 600px) { #qimg img { max-height: clamp(150px, calc(100dvh - 480px), 55vh); } } /* 縦長の絵でも「押す！」を画面の中に入れる */
 .gpick-media { display: flex; flex-direction: column; gap: 6px; margin: 8px 0 12px; padding: 10px; border: 1px dashed #999; border-radius: 8px; }
