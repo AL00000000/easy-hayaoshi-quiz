@@ -2203,6 +2203,7 @@ function onEnd(m) {
   if (rated) { profile.rating += myDelta; profile.games = (profile.games || 0) + 1; saveProfile(); }
   // 打ち切りになったのが、部屋を立てた自分の側の切断のせい（画面が止まっていた・回線が切れていた）なら、自分が負け扱い
   if (m.voided && client.isHost && client.host && selfWasAway(client.host.awayFrom)) return rankedDisconnectEnd("lost");
+  if (m.voided) recordEarlyEnd(m.scores, m.players, m.log.length, g.total);
   const ranking = m.players.slice().sort((a, b) => (m.scores[b.id] || 0) - (m.scores[a.id] || 0));
   const dailyHTML = client.daily ? dailyResultHTML(m) : "";
   app.innerHTML = dailyHTML + (client.daily ? "" : `
@@ -2485,6 +2486,7 @@ function netGiveUp() {
   const fault = selfWasAway(NET.lostAt) || !NET.peerOk;
   netStop();
   if (!client.ranked) { alert("部屋との接続が切れました"); leaveRoom(); return; }
+  if (!fault && client.game) recordEarlyEnd(client.game.scores, client.game.players, Object.keys(client.game.resultsLog || {}).length, client.game.total);
   rankedDisconnectEnd(fault ? "lost" : "void");
 }
 // ランクマッチを切断で終える。lost：自分の側が切れていた（負け扱い）／void：相手の側が切れていた（無効試合）
@@ -2517,3 +2519,16 @@ function checkPendingLoss() {
   app.insertAdjacentHTML("afterbegin", `<div class="card"><p class="result-ng">前回のランクマッチを途中で抜けたため、負け扱いになりました（レーティング ${Math.round(r.before)} → ${Math.round(r.after)}）。</p></div>`);
 }
 checkPendingLoss();
+// 相手の切断で、問題を最後まで終えずに打ち切りになったランクマッチの回数（2026-12-02 本人指定「問題を全部終わらせないで、勝っているとかは、回数を記録するようにはしといてほしい」）
+// レーティングは動かさず記録だけ。me.rk（クラウドの players/{uid} にも写る）に、回数・そのとき自分が単独首位だった回数・直近20件を残す
+function recordEarlyEnd(scores, players, done, total) {
+  scores = scores || {};
+  const mine = scores[profile.id] || 0;
+  const lead = players.every((p) => p.id === profile.id || (scores[p.id] || 0) < mine);
+  me.rk ||= { early: 0, earlyLead: 0, log: [] };
+  me.rk.early++;
+  if (lead) me.rk.earlyLead++;
+  me.rk.log.push({ at: new Date().toISOString(), done, total, mine, lead, opp: players.filter((p) => p.id !== profile.id).map((p) => p.id) });
+  if (me.rk.log.length > 20) me.rk.log.splice(0, me.rk.log.length - 20);
+  saveMe();
+}
