@@ -637,7 +637,7 @@ class Host {
   // ----- 接続が切れた人の扱い（2026-12-02 本人指定「スクリーンセーバーで落ちる→復帰できるように」「不戦勝にはしてほしくない」） -----
   // ふつうの部屋：今まで通り抜けた扱い（ゲームはそのまま続く）。戻ってきたら途中から入り直せる。
   // ランクマッチ：全員の画面を止めて RANKED_GRACE_SEC 秒待つ。戻ればその問題をはじめからやり直して再開。
-  //   戻らなければその人は「切断で負け扱い」。残りが2人以上なら続け、1人になったら試合は打ち切り（無効試合。残った人のレーティングは変わらない）
+  //   戻らなければその人は「切断で負け扱い」。残りが2人以上なら続け、1人になったらその時点で打ち切って残った人の不戦勝（2026-12-02 本人指定「60秒経ったら不戦勝」）
   lost(pid) { if (this.ranked && this.inGame && this.startPlayers.some((p) => p.id === pid)) this.markAway(pid); else this.leave(pid); }
   seen(pid) { if (this.lastSeen) this.lastSeen[pid] = Date.now(); if (this.away && this.away.has(pid)) this.back(pid); }
   markAway(pid) {
@@ -819,20 +819,19 @@ class Host {
     this.broadcast({ t: "reveal", q: c.q, results: c.results, scores: this.scores, review: !!c.review });
     this.later(() => this.next(), c.passed ? 1500 : 2500); // パスしたときはテンポよく次へ
   }
-  // voided：ランクマッチで切断した人が戻らず、残りが1人になった（打ち切り・無効試合）
-  finish(voided) {
+  // forfeit：ランクマッチで切断した人が戻らず、残りが1人になった（その時点で打ち切り・残った人の不戦勝）
+  finish(forfeit) {
     clearInterval(this.hb);
     const c = this.cur;
     if (c && !c.closed) { c.closed = true; c.endTimer.cancel(); clearTimeout(c.batch); }
     this.inGame = false;
     this.finished = true; // ランクマッチ：終わった部屋には新しい人を入れない（次の番号の部屋を探してもらう）
     this.paused = false; this.timers = makeRegistry();
-    // レーティングはランクマッチだけで動かす（2026-11-30 本人指定）。切断で負け扱いになった人（gone）は計算に入れない
+    // レーティングはランクマッチだけで動かす（2026-11-30 本人指定）。切断で戻らなかった人（gone）は点数に関係なく最下位（残った人の勝ち）
     const ranked = !!this.ranked, gone = [...(this.gone || [])];
-    const active = this.startPlayers.filter((p) => !gone.includes(p.id));
-    const deltas = ranked && !voided ? eloDeltas(active, this.scores) : {};
+    const deltas = ranked ? eloDeltas(this.startPlayers, forfeitScores(this.scores, gone)) : {};
     for (const p of this.players) p.rating += deltas[p.id] || 0;
-    this.broadcast({ t: "end", scores: this.scores, deltas, ranked, log: this.log, players: this.startPlayers, gone, voided: !!voided });
+    this.broadcast({ t: "end", scores: this.scores, deltas, ranked, log: this.log, players: this.startPlayers, gone, forfeit: !!forfeit });
   }
   onBoo(pid, qid, on) {
     if (!this.log || !this.log.some((l) => l.qid === qid)) return;
@@ -2127,8 +2126,8 @@ function drawPause(by) {
     if (w) { // ランクマッチ：接続が切れた人を待っている（再開ボタンは出さない）
       const left = () => Math.max(0, Math.ceil((w.until - Date.now()) / 1000));
       ov.innerHTML = w.local // 入った側から見て、部屋を立てた人と切れた（どちらの側が切れたかは、この時点では分からない）
-        ? `<div><div style="font-size:22px">部屋（${esc(w.names.join("・"))} さん）との接続が切れました</div><div>つなぎ直しています（あと <b id="wait-left">${left()}</b> 秒）</div><div class="muted" style="margin-top:8px">つながれば続きから遊べます。${client.ranked ? "戻れなかったときは、自分の側が切れていたなら負け扱い、相手の側なら打ち切り（無効試合）です。" : ""}</div></div>`
-        : `<div><div style="font-size:22px">${esc(w.names.join("・"))} さんの接続が切れました</div><div>戻るのを待っています（あと <b id="wait-left">${left()}</b> 秒）</div><div class="muted" style="margin-top:8px">戻ればこの問題からやり直します。戻らなければ、その人は負け扱いになります（2人の試合なら打ち切り・無効試合で、残った人のレーティングは変わりません）</div></div>`;
+        ? `<div><div style="font-size:22px">部屋（${esc(w.names.join("・"))} さん）との接続が切れました</div><div>つなぎ直しています（あと <b id="wait-left">${left()}</b> 秒）</div><div class="muted" style="margin-top:8px">つながれば続きから遊べます。${client.ranked ? "戻れなかったときは、自分の側が切れていたなら負け、相手の側なら不戦勝です。" : ""}</div></div>`
+        : `<div><div style="font-size:22px">${esc(w.names.join("・"))} さんの接続が切れました</div><div>戻るのを待っています（あと <b id="wait-left">${left()}</b> 秒）</div><div class="muted" style="margin-top:8px">戻ればこの問題からやり直します。戻らなければ、その人の負け（2人の試合なら、その時点であなたの不戦勝）になります</div></div>`;
       drawPause.tick = setInterval(() => { const el = $("#wait-left"); if (el) el.textContent = left(); else clearInterval(drawPause.tick); }, 500);
     } else {
       ov.innerHTML = `<div><div style="font-size:28px">一時停止中</div><div class="muted">${esc(by || "")} さんが止めました</div><button id="resume-btn" style="margin-top:12px">▶ 再開</button></div>`;
@@ -2196,22 +2195,22 @@ function onEnd(m) {
   netStop(); wakeLockOff();
   localStorage.removeItem(RK_PENDING); // 最後まで結果を受け取れた（途中で閉じた扱いにしない）
   const gone = m.gone || [];
-  const active = m.players.filter((p) => !gone.includes(p.id)); // 切断で負け扱いになった人は、残った人のレーティングの計算に入れない
-  const solo = active.length < 2;
-  const rated = !!m.ranked && !solo && !m.voided; // レーティングはランクマッチだけで動く（古いホストから deltas が届いても使わない）。打ち切り（無効試合）は変動なし
-  const myDelta = rated ? Math.max(-RANKED_MAX_DELTA, Math.min(RANKED_MAX_DELTA, eloDeltas(active, m.scores)[profile.id] || 0)) : 0; // 部屋を立てた人から届く値は使わず、点数から自分で計算する
+  const fsc = forfeitScores(m.scores, gone); // 切断で戻らなかった人は点数に関係なく最下位（残った人の不戦勝）
+  const solo = m.players.length < 2;
+  const rated = !!m.ranked && !solo; // レーティングはランクマッチだけで動く（古いホストから deltas が届いても使わない）
+  const myDelta = rated ? Math.max(-RANKED_MAX_DELTA, Math.min(RANKED_MAX_DELTA, eloDeltas(m.players, fsc)[profile.id] || 0)) : 0; // 部屋を立てた人から届く値は使わず、点数から自分で計算する
   if (rated) { profile.rating += myDelta; profile.games = (profile.games || 0) + 1; saveProfile(); }
   // 打ち切りになったのが、部屋を立てた自分の側の切断のせい（画面が止まっていた・回線が切れていた）なら、自分が負け扱い
-  if (m.voided && client.isHost && client.host && selfWasAway(client.host.awayFrom)) return rankedDisconnectEnd("lost");
-  if (m.voided) recordEarlyEnd(m.scores, m.players, m.log.length, g.total);
-  const ranking = m.players.slice().sort((a, b) => (m.scores[b.id] || 0) - (m.scores[a.id] || 0));
+  if (m.forfeit && client.isHost && client.host && selfWasAway(client.host.awayFrom)) return rankedDisconnectEnd("lost");
+  if (m.forfeit) recordEarlyEnd(m.scores, m.players, m.log.length, g.total);
+  const ranking = m.players.slice().sort((a, b) => (fsc[b.id] || 0) - (fsc[a.id] || 0));
   const dailyHTML = client.daily ? dailyResultHTML(m) : "";
   app.innerHTML = dailyHTML + (client.daily ? "" : `
   <div class="card">
     <h2>結果</h2>
     <table><tr><th>順位</th><th>名前</th><th>正解数</th><th>レーティング</th></tr>
-    ${m.voided ? `<p class="result-ng">相手の接続が切れたまま戻らなかったため、この試合は打ち切りになりました（無効試合）。あなたのレーティングは変わりません。</p>` : ""}
-    ${ranking.map((p, i) => `<tr><td>${i + 1}</td><td>${esc(p.name)}</td><td>${m.scores[p.id] || 0}</td><td>${gone.includes(p.id) ? "切断（負け扱い）" : m.voided ? "無効試合（変動なし）" : !rated ? "（ランクマッチ以外は変動なし）" : `${Math.round(p.rating)} → ${Math.round(p.rating + (m.deltas[p.id] || 0))}（${(m.deltas[p.id] || 0) >= 0 ? "+" : ""}${m.deltas[p.id] || 0}）`}</td></tr>`).join("")}
+    ${m.forfeit ? `<p class="result-ok">相手の接続が切れたまま${RANKED_GRACE_SEC}秒戻らなかったため、不戦勝になりました。</p>` : ""}
+    ${ranking.map((p, i) => `<tr><td>${i + 1}</td><td>${esc(p.name)}</td><td>${m.scores[p.id] || 0}</td><td>${gone.includes(p.id) ? "切断（負け）" : !rated ? "（ランクマッチ以外は変動なし）" : `${Math.round(p.rating)} → ${Math.round(p.rating + (m.deltas[p.id] || 0))}（${(m.deltas[p.id] || 0) >= 0 ? "+" : ""}${m.deltas[p.id] || 0}）`}</td></tr>`).join("")}
     </table>
   </div>`) + `
   <div class="card">
@@ -2392,8 +2391,8 @@ function renderRankedWait() {
 // 「相手が落ちた時も自分一人で続いちゃう」「不戦勝にはしてほしくない」
 // 1. 部屋に入っている間は画面の消灯を止める（Wake Lock。対応していない端末では何もしない）
 // 2. 部屋を立てた人が2秒ごとに合図を送り、7秒なにも届かなければ切れたとみなす。入った側は自動で入り直す（ゲームの途中から）
-// 3. ランクマッチで戻らなかった人は負け扱い。残った人には勝ちを付けない（2人なら打ち切り・無効試合。3人以上なら残りで続ける）
-//    切れたのが自分の側（画面が止まっていた・自分の回線が落ちていた・途中でページを閉じた）なら負け扱い、相手の側なら無効試合
+// 3. ランクマッチで60秒戻らなかった人は負け。2人ならその時点で残った人の不戦勝、3人以上なら残りで続ける（戻らなかった人は最下位）
+//    切れたのが自分の側（画面が止まっていた・自分の回線が落ちていた・途中でページを閉じた）なら負け、相手の側なら不戦勝
 const TAB_ID = sessionStorage.getItem("ehq.tab") || rid(); // タブごとの印（読み込み直しても同じ）
 sessionStorage.setItem("ehq.tab", TAB_ID);
 const RK_PENDING = "ehq.rkPending"; // ランクマッチの試合中の印。結果を受け取れずにページを閉じたら、次に開いたとき負け扱いにする
@@ -2418,6 +2417,20 @@ function selfWasAway(since) {
   return client.lastAwayAt >= (since || 0) - 10000 || !navigator.onLine || !!(client.host && client.host.peer && client.host.peer.disconnected);
 }
 function touchPending() { const p = LS.get(RK_PENDING, null); if (p) { p.alive = Date.now(); LS.set(RK_PENDING, p); } }
+// 切断で戻らなかった人を、点数に関係なく最下位にした点数表（不戦勝の計算用）
+function forfeitScores(scores, gone) {
+  const s = { ...(scores || {}) };
+  for (const id of gone || []) s[id] = -1;
+  return s;
+}
+// 部屋を立てた人が戻らなかった：その人を最下位にして、ほかの人とは今の点数で計算（不戦勝）
+function rankedForfeitWin(players, scores, gone) {
+  const ps = players.map((p) => (p.id === profile.id ? { ...p, rating: profile.rating } : p));
+  const d = Math.max(-RANKED_MAX_DELTA, Math.min(RANKED_MAX_DELTA, eloDeltas(ps, forfeitScores(scores, gone))[profile.id] || 0));
+  const before = profile.rating;
+  profile.rating += d; profile.games = (profile.games || 0) + 1; saveProfile();
+  return { before, after: profile.rating };
+}
 // 切断で負け扱い：自分以外の全員に負けたとして計算（最大 -32）
 function rankedPenalty(players) {
   const ps = players.map((p) => (p.id === profile.id ? { ...p, rating: profile.rating } : p));
@@ -2487,23 +2500,23 @@ function netGiveUp() {
   netStop();
   if (!client.ranked) { alert("部屋との接続が切れました"); leaveRoom(); return; }
   if (!fault && client.game) recordEarlyEnd(client.game.scores, client.game.players, Object.keys(client.game.resultsLog || {}).length, client.game.total);
-  rankedDisconnectEnd(fault ? "lost" : "void");
+  rankedDisconnectEnd(fault ? "lost" : "win");
 }
-// ランクマッチを切断で終える。lost：自分の側が切れていた（負け扱い）／void：相手の側が切れていた（無効試合）
+// ランクマッチを切断で終える。lost：自分の側が切れていた（負け扱い）／win：部屋を立てた人の側が切れて戻らなかった（不戦勝）
 function rankedDisconnectEnd(kind) {
   netStop(); wakeLockOff(); stopAll();
   if (client.game) client.game.over = true;
   client.paused = false; client.pauseWait = null; drawPause();
   const pend = LS.get(RK_PENDING, null);
   localStorage.removeItem(RK_PENDING);
-  const r = kind === "lost" && pend ? rankedPenalty(pend.players) : null;
+  const r = kind === "lost" && pend ? rankedPenalty(pend.players) : kind === "win" && client.game ? rankedForfeitWin(client.game.players, client.game.scores, [client.hostId]) : null;
   if (client.host) client.host.close();
   const old = client.peer;
   client.peer = null; client.conn = null;
   try { old && old.destroy(); } catch {}
   app.innerHTML = `<div class="card"><h2>⚔ ランクマッチ</h2>${kind === "lost"
     ? `<p class="result-ng">接続が切れたまま戻れなかったため、この試合は負け扱いになりました。</p>${r ? `<p>レーティング ${Math.round(r.before)} → ${Math.round(r.after)}</p>` : ""}<p class="muted">画面が消えたり、ほかのアプリに切り替えたりすると接続が切れることがあります。${RANKED_GRACE_SEC}秒以内に戻れば続きから遊べます。</p>`
-    : `<p class="result-ng">相手の接続が切れたまま戻らなかったため、この試合は打ち切りになりました（無効試合）。</p><p>あなたのレーティングは変わりません。</p>`}
+    : `<p class="result-ok">相手の接続が切れたまま${RANKED_GRACE_SEC}秒戻らなかったため、不戦勝になりました。</p>${r ? `<p>レーティング ${Math.round(r.before)} → ${Math.round(r.after)}</p>` : ""}`}
     <div class="row"><button id="again-ranked">もう一度ランクマッチ</button><button class="sub" id="leave">トップに戻る</button></div></div>`;
   $("#again-ranked").onclick = () => { leaveRoom(); startRanked(); };
   $("#leave").onclick = leaveRoom;
