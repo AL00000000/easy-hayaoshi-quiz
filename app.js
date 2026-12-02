@@ -556,6 +556,8 @@ const stopSpeak = () => { SPEAK_QUEUE = []; if ("speechSynthesis" in window) spe
 // ランクマッチ（簡易版・2026-11-30 本人指定）：相手探しも対戦も PeerJS。決まった部屋の名前（ehq-rk-版-番号）を1番から順に試し、
 // だれもいなければ自分が立てて待つ・いれば入る・満員かゲーム中なら次の番号へ。部屋を立てる人は選べない（先に来た人）
 const RANKED_MAX = 4, RANKED_MIN_MS = 100, RANKED_MAX_DELTA = 32;
+const RANKED_GRACE_SEC = 60; // ランクマッチで接続が切れた人を待つ秒数
+const NET_SILENT_MS = 7000; // この間なにも届かなければ、接続が切れたとみなす
 const COLLECT_MS = 150; // 最初の押下から、ほぼ同時の押下を集める猶予（押した時刻は各自の画面基準で比較）
 class Host {
   constructor(online) {
@@ -581,14 +583,17 @@ class Host {
     const code = fixedId ? "" : String(Math.floor(10000 + Math.random() * 90000));
     this.peer = new Peer(fixedId || "ehq-" + code);
     this.peer.on("open", () => { this.code = code; onReady(code); });
+    // 画面が消えるなどで仲介サーバーとの接続が切れたら、同じ名前でつなぎ直す（切れたままだと、戻ってきた人が入り直せない）
+    this.peer.on("disconnected", () => { if (!this.peer.destroyed) try { this.peer.reconnect(); } catch {} });
     this.peer.on("error", (e) => {
+      if (this.inGame || this.finished) return; // ゲーム中のつなぎ直しの失敗は、相手側の再接続の待ち時間で扱う
       if (e.type === "unavailable-id" && fixedId) { this.peer.destroy(); onError("taken"); } // ランクマッチ：同じ部屋の名前を先に取られた
       else if (e.type === "unavailable-id") { this.peer.destroy(); this.open(onReady, onError); }
       else onError("通信エラー: " + e.type);
     });
     this.peer.on("connection", (conn) => {
-      conn.on("data", (m) => this.handle(conn, m));
-      conn.on("close", () => { if (conn.pid) this.leave(conn.pid); });
+      conn.on("data", (m) => { if (conn.pid && this.conns.get(conn.pid) === conn) this.seen(conn.pid); this.handle(conn, m); });
+      conn.on("close", () => { if (conn.pid && this.conns.get(conn.pid) === conn) this.lost(conn.pid); }); // 入り直した人の古い接続が閉じても無視
     });
   }
   broadcast(m) { for (const c of this.conns.values()) { try { c.send(m); } catch {} } client.onMsg(m); }
@@ -597,6 +602,10 @@ class Host {
   handle(conn, m) {
     const pid = conn ? conn.pid : profile.id;
     if (m.t === "join") {
+      // 接続が切れた人が戻ってきた：ゲームの途中から入り直せる（ランクマッチで打ち切り・負け扱いが決まったあとは入れない）
+      const was = conn && this.startPlayers && this.startPlayers.some((p) => p.id === m.id);
+      if (was && this.ranked && (this.finished || (this.gone && this.gone.has(m.id)))) { conn.send({ t: "reject", gone: true, reason: "戻るまでに時間がかかったため、この試合は終わっていました。" }); return; }
+      if (was && this.inGame) { this.rejoin(conn, m.id); return; }
       if (this.inGame) { conn && conn.send({ t: "reject", reason: "ゲーム中のため入れません。終わるまでお待ちください。" }); return; }
       if (this.ranked && conn && (this.players.length >= RANKED_MAX || this.finished)) { conn.send({ t: "reject", reason: "この部屋は満員でした", full: true }); return; }
       // ランクマッチ：同じ記録（引き継ぎコードで同じにした別の端末）どうしは対戦させない。以前は同じ人の入り直しとして1人にまとめてしまい、いつまでも始まらなかった（2026-12-01）
@@ -612,7 +621,7 @@ class Host {
     else if (m.t === "answer") this.onAnswer(pid, !!m.ok, String(m.text || "").slice(0, 40));
     else if (m.t === "boo") this.onBoo(pid, m.qid, !!m.on);
     else if (m.t === "booReason") this.onBooReason(pid, m);
-    else if (m.t === "pause") this.setPaused(!!m.on, pid);
+    else if (m.t === "pause") { if (!this.ranked) this.setPaused(!!m.on, pid); } // ランクマッチは手動の一時停止なし（相手を待たせる嫌がらせになるため）
     else if (m.t === "pass") this.onPass(pid);
     else if (m.t === "retry") { const c = this.cur; if (this.inGame && c && !c.closed && c.rights.includes(pid) && !c.results[pid]) this.broadcast({ t: "retry", pid }); }
   }
@@ -622,6 +631,81 @@ class Host {
     const c = this.cur;
     if (this.inGame && c && !c.closed && c.rights.includes(pid) && !c.results[pid]) this.onAnswer(pid, false, "（退出）");
     if (!this.inGame) this.lobby(); else this.broadcast({ t: "players", players: this.players });
+  }
+  // ----- 接続が切れた人の扱い（2026-12-02 本人指定「スクリーンセーバーで落ちる→復帰できるように」「不戦勝にはしてほしくない」） -----
+  // ふつうの部屋：今まで通り抜けた扱い（ゲームはそのまま続く）。戻ってきたら途中から入り直せる。
+  // ランクマッチ：全員の画面を止めて RANKED_GRACE_SEC 秒待つ。戻ればその問題をはじめからやり直して再開。
+  //   戻らなければその人は「切断で負け扱い」。残りが2人以上なら続け、1人になったら試合は打ち切り（無効試合。残った人のレーティングは変わらない）
+  lost(pid) { if (this.ranked && this.inGame && this.startPlayers.some((p) => p.id === pid)) this.markAway(pid); else this.leave(pid); }
+  seen(pid) { if (this.lastSeen) this.lastSeen[pid] = Date.now(); if (this.away && this.away.has(pid)) this.back(pid); }
+  markAway(pid) {
+    if (!this.inGame || pid === profile.id || this.away.has(pid) || this.gone.has(pid)) return;
+    if (!this.away.size) this.awayFrom = Date.now();
+    this.away.set(pid, Date.now() + RANKED_GRACE_SEC * 1000);
+    this.awayPause();
+  }
+  awayPause() {
+    const names = [...this.away.keys()].map((id) => nameOfPlayer(this.startPlayers, id));
+    const left = Math.ceil((Math.max(...this.away.values()) - Date.now()) / 1000);
+    if (!this.paused) { this.paused = true; this.timers.pause(); }
+    this.broadcast({ t: "pause", on: true, wait: { names, left } });
+  }
+  back(pid) {
+    this.away.delete(pid);
+    if (this.away.size) this.awayPause(); else this.resumeAfterAway();
+  }
+  resumeAfterAway() {
+    this.paused = false; this.timers.resume();
+    const c = this.cur, redo = !!(c && !c.closed);
+    if (redo) { c.closed = true; c.endTimer.cancel(); clearTimeout(c.batch); this.qi--; } // 止まる前の押し・解答は無しにして、同じ問題をはじめから
+    this.broadcast({ t: "pause", on: false, redo });
+    if (redo) this.later(() => this.next(), 2000);
+  }
+  giveUp(pid) {
+    this.away.delete(pid); this.gone.add(pid);
+    const conn = this.conns.get(pid);
+    this.conns.delete(pid); if (conn) try { conn.close(); } catch {}
+    this.players = this.players.filter((p) => p.id !== pid);
+    if (this.startPlayers.filter((p) => !this.gone.has(p.id)).length < 2) return this.finish(true);
+    this.broadcast({ t: "players", players: this.players });
+    if (this.away.size) this.awayPause(); else this.resumeAfterAway();
+  }
+  rejoin(conn, pid) {
+    const old = this.conns.get(pid);
+    conn.pid = pid; this.conns.set(pid, conn);
+    if (old && old !== conn) try { old.close(); } catch {}
+    if (!this.players.some((p) => p.id === pid)) this.players.push({ ...this.startPlayers.find((p) => p.id === pid) });
+    if (this.lastSeen) this.lastSeen[pid] = Date.now();
+    conn.send({ t: "rejoin", total: this.qlist.length, players: this.startPlayers, settings: this.settings, roomRank: this.roomRank, scores: this.scores, ranked: !!this.ranked });
+    this.broadcast({ t: "players", players: this.players });
+    if (this.away && this.away.has(pid)) this.back(pid);
+    else if (this.paused && this.away && this.away.size) this.awayPause();
+  }
+  // 2秒ごとに合図を送る（相手からの返事で、切れたことに早く気づく。PeerJS の切断の知らせは30秒ほど遅れるため）
+  heartbeat() {
+    clearInterval(this.hb);
+    if (!this.online) return;
+    let lastTick = Date.now();
+    this.hb = setInterval(() => {
+      const now = Date.now();
+      if (now - lastTick > NET_SILENT_MS) client.lastAwayAt = now;
+      if (this.ranked && this.inGame) touchPending();
+      if (now - lastTick > 4000) { // 自分（部屋を立てた人）の画面が止まっていた
+        for (const k in this.lastSeen) this.lastSeen[k] = now;
+        if (this.ranked && this.inGame && now - lastTick > (RANKED_GRACE_SEC + 10) * 1000) { lastTick = now; return this.selfGone(); } // 相手はもう待つのをやめている
+      }
+      lastTick = now;
+      for (const c of this.conns.values()) try { c.send({ t: "ping" }); } catch {}
+      if (!this.ranked || !this.inGame) return;
+      for (const p of this.startPlayers) if (p.id !== profile.id && !this.gone.has(p.id) && !this.away.has(p.id) && now - (this.lastSeen[p.id] || 0) > NET_SILENT_MS) this.markAway(p.id);
+      for (const [pid, until] of [...this.away]) if (now > until && this.inGame) this.giveUp(pid);
+    }, 1000);
+  }
+  // 部屋を立てた人の画面が長く止まっていて、戻ったときには相手が待つのをやめていた：自分が切断で負け扱い
+  selfGone() {
+    clearInterval(this.hb);
+    this.inGame = false; this.finished = true;
+    rankedDisconnectEnd("lost");
   }
   setSettings(s) {
     if (s.mode === 2) s.input = "choice"; // 方式2は同時に複数人が答えるため音声入力は不可
@@ -642,6 +726,9 @@ class Host {
     this.log = [];
     this.gameId = rid();
     this.qi = -1;
+    this.away = new Map(); this.gone = new Set(); this.awayFrom = 0;
+    this.lastSeen = Object.fromEntries(this.players.map((p) => [p.id, Date.now()]));
+    this.heartbeat();
     this.broadcast({ t: "start", total: this.qlist.length, players: this.startPlayers, roomRank: this.roomRank, settings: s });
     this.later(() => this.next(), 800);
   }
@@ -730,15 +817,20 @@ class Host {
     this.broadcast({ t: "reveal", q: c.q, results: c.results, scores: this.scores, review: !!c.review });
     this.later(() => this.next(), c.passed ? 1500 : 2500); // パスしたときはテンポよく次へ
   }
-  finish() {
+  // voided：ランクマッチで切断した人が戻らず、残りが1人になった（打ち切り・無効試合）
+  finish(voided) {
+    clearInterval(this.hb);
+    const c = this.cur;
+    if (c && !c.closed) { c.closed = true; c.endTimer.cancel(); clearTimeout(c.batch); }
     this.inGame = false;
     this.finished = true; // ランクマッチ：終わった部屋には新しい人を入れない（次の番号の部屋を探してもらう）
-    this.paused = false;
-    // レーティングはランクマッチだけで動かす（2026-11-30 本人指定）。ランクマッチはまだ無いので、今はどの対戦でも変動しない
-    const ranked = !!this.ranked;
-    const deltas = ranked ? eloDeltas(this.startPlayers, this.scores) : {};
+    this.paused = false; this.timers = makeRegistry();
+    // レーティングはランクマッチだけで動かす（2026-11-30 本人指定）。切断で負け扱いになった人（gone）は計算に入れない
+    const ranked = !!this.ranked, gone = [...(this.gone || [])];
+    const active = this.startPlayers.filter((p) => !gone.includes(p.id));
+    const deltas = ranked && !voided ? eloDeltas(active, this.scores) : {};
     for (const p of this.players) p.rating += deltas[p.id] || 0;
-    this.broadcast({ t: "end", scores: this.scores, deltas, ranked, log: this.log, players: this.startPlayers });
+    this.broadcast({ t: "end", scores: this.scores, deltas, ranked, log: this.log, players: this.startPlayers, gone, voided: !!voided });
   }
   onBoo(pid, qid, on) {
     if (!this.log || !this.log.some((l) => l.qid === qid)) return;
@@ -754,7 +846,7 @@ class Host {
     const reasons = (Array.isArray(m.reasons) ? m.reasons : []).filter((x) => BOO_REASONS.includes(x));
     this.broadcast({ t: "booReason", key: pid + ":" + this.gameId, qid: m.qid, cat, name: p ? p.name : "？", reasons, text: String(m.text || "").slice(0, 200), pid });
   }
-  close() { if (this.peer) this.peer.destroy(); }
+  close() { clearInterval(this.hb); if (this.peer) this.peer.destroy(); }
 }
 
 const nameOfPlayer = (players, pid) => (players.find((p) => p.id === pid) || {}).name || "？";
@@ -1015,12 +1107,24 @@ const handlers = {
     Object.assign(client, { players: m.players, settings: m.settings, code: m.code, hostId: m.hostId, ranked: !!m.ranked });
     if ((!client.game || client.game.over) && !client.daily) renderLobby();
   },
-  reject(m) { if (client.rankedRetry && !m.same) { const f = client.rankedRetry; client.rankedRetry = null; if (client.peer) client.peer.destroy(); Object.assign(client, { conn: null, peer: null }); return f(); } alert(m.reason); leaveRoom(); },
+  reject(m) {
+    if (m.gone && client.game && !client.game.over) return rankedDisconnectEnd("lost"); // 戻るのが遅く、もう負け扱いになっていた
+    if (client.rankedRetry && !m.same) { const f = client.rankedRetry; client.rankedRetry = null; if (client.peer) client.peer.destroy(); Object.assign(client, { conn: null, peer: null }); return f(); } alert(m.reason); leaveRoom(); },
   players(m) { client.players = m.players; drawScoreboard(); },
   start(m) {
     client.game = { total: m.total, players: m.players, settings: m.settings, roomRank: m.roomRank, scores: {}, over: false, myResults: {}, qs: [] };
+    if (client.ranked) LS.set(RK_PENDING, { players: m.players, at: Date.now(), tab: TAB_ID }); // 途中でページを閉じたら、次に開いたとき負け扱いにする（終われば消す）
     renderGame();
+    netWatch();
   },
+  // 接続が切れて入り直した：途中の点数から続ける
+  rejoin(m) {
+    client.game = { total: m.total, players: m.players, settings: m.settings, roomRank: m.roomRank, scores: m.scores || {}, over: false, myResults: {}, qs: [] };
+    renderGame();
+    setStatus("接続が戻りました。");
+    netWatch();
+  },
+  ping() { client.send({ t: "pong" }); },
   q(m) { onQuestion(m); },
   right(m) { onRight(m); },
   noright() { const g = client.game; if (g && g.cur) { g.cur.myState = "noright"; if (g.settings.mode === 2) setStatus("回答枠がいっぱいでした。"); updateBuzz(); } },
@@ -1362,6 +1466,7 @@ function renderSubmit() {
 function createRoom(online) {
   client.isHost = true;
   client.host = new Host(online);
+  if (online) wakeLockOn();
   app.innerHTML = `<div class="card">部屋を準備しています…</div>`;
   client.host.open(() => {
     client.host.handle(null, { t: "join", id: profile.id, name: profile.name, rating: profile.rating });
@@ -1381,27 +1486,34 @@ function joinRoom(code, onFail) {
   app.innerHTML = full ? `<div class="card"><h2>ランクマッチ</h2><p>相手を探しています…</p></div>` : `<div class="card">部屋 ${esc(code)} に接続しています…</div>`;
   const peer = new Peer();
   client.peer = peer;
+  client.roomId = full ? code : "ehq-" + code; // 接続が切れたときの入り直し先
+  wakeLockOn();
   peer.on("open", () => {
-    const conn = peer.connect(full ? code : "ehq-" + code, { reliable: true });
+    const conn = peer.connect(client.roomId, { reliable: true });
     client.conn = conn;
     // ランクマッチ：部屋の名前は残っているのに相手が応答しない（スマホでタブが裏に回った・閉じた直後など）と、いつまでも「相手を探しています」のままだった。8秒で見切って次の部屋へ（2026-12-01）
     if (onFail) setTimeout(() => { if (client.peer === peer && !conn.open) { client.peer = null; client.conn = null; peer.destroy(); onFail({ type: "timeout" }); } }, 8000);
     conn.on("open", () => conn.send({ t: "join", id: profile.id, name: profile.name, rating: profile.rating }));
-    conn.on("data", (m) => client.onMsg(m));
-    conn.on("close", () => {
-      if (client.conn !== conn) return;
-      if (client.ranked && client.game && client.game.over) { client.conn = null; return; } // ランクマッチ：終わったあとに部屋が閉じても、結果の画面はそのまま
-      alert("部屋との接続が切れました"); leaveRoom();
-    });
+    conn.on("data", (m) => { client.lastHostMsg = Date.now(); client.onMsg(m); });
+    conn.on("close", () => onConnClose(conn));
   });
   peer.on("error", (e) => {
     if (client.peer !== peer) return; // 抜けたあと（leaveRoom 後）に届いたエラーは無視する
+    if (client.game && !client.game.over) return; // ゲーム中は入り直し（netWatch）で扱う
     if (onFail && !client.conn?.open) { client.peer = null; peer.destroy(); return onFail(e); } // ランクマッチ：入れなかったら次の部屋か、自分が部屋を立てる
     alert(e.type === "peer-unavailable" ? "その部屋は見つかりませんでした" : "通信エラー: " + e.type); leaveRoom();
   });
 }
+function onConnClose(conn) {
+  if (client.conn !== conn) return;
+  client.conn = null;
+  if (client.game && client.game.over) return; // 終わったあとに部屋が閉じても、結果の画面はそのまま
+  if (client.game) { netLost(); return; } // ゲーム中：入り直しを試す（画面が消えて戻ってきたときなど）
+  alert("部屋との接続が切れました"); leaveRoom();
+}
 function leaveRoom() {
   stopAll();
+  netStop(); wakeLockOff();
   if (typeof rankedCleanup === "function") rankedCleanup();
   if (client.host) client.host.close();
   const oldPeer = client.peer;
@@ -1974,11 +2086,13 @@ function startRecognition(inp, keep) {
 
 // ----- 一時停止（部屋の全員が止まる。誰でも押せる） -----
 function togglePause() {
-  if (!client.game || client.game.over) return;
+  if (!client.game || client.game.over || client.ranked) return; // ランクマッチは手動の一時停止なし
   client.send({ t: "pause", on: !client.paused });
 }
 function onPause(m) {
   const c = client.game?.cur;
+  client.pauseWait = m.on && m.wait ? { names: m.wait.names, until: Date.now() + m.wait.left * 1000, local: !!m.wait.local } : null; // 接続が切れた人を待っている
+  if (m.on && client.paused) return drawPause(m.by); // 待っている人が増えた・戻った人がいた（表示だけ更新）
   client.paused = m.on;
   if (m.on) {
     client.timers.pause();
@@ -1990,6 +2104,7 @@ function onPause(m) {
     if (c && c.pauseStart != null) { if (c.t0 != null) c.pausedMs += performance.now() - c.pauseStart; c.pauseStart = null; }
     const inp = $("#voice-input");
     if (c && c.myState === "answering" && inp && SR) startRecognition(inp, true);
+    if (m.redo) { stopAll(); if (c) c.myState = "over"; $("#answer-area").innerHTML = ""; setStatus("接続が戻ったので、この問題をはじめからやり直します…"); updateBuzz(); }
   }
   drawPause(m.by);
 }
@@ -1997,7 +2112,7 @@ function drawPause(by) {
   const b = $("#pause-btn");
   if (b) {
     b.textContent = client.paused ? "▶ 再開" : "⏸ 一時停止";
-    b.style.display = client.game && !client.game.over ? "" : "none";
+    b.style.display = client.game && !client.game.over && !client.ranked ? "" : "none";
     b.onclick = togglePause;
   }
   const card = $("#game-card");
@@ -2005,9 +2120,19 @@ function drawPause(by) {
   let ov = $("#pause-overlay");
   if (client.paused) {
     if (!ov) { ov = document.createElement("div"); ov.id = "pause-overlay"; card.appendChild(ov); }
-    ov.innerHTML = `<div><div style="font-size:28px">一時停止中</div><div class="muted">${esc(by || "")} さんが止めました</div><button id="resume-btn" style="margin-top:12px">▶ 再開</button></div>`;
-    $("#resume-btn").onclick = togglePause;
-  } else if (ov) ov.remove();
+    clearInterval(drawPause.tick);
+    const w = client.pauseWait;
+    if (w) { // ランクマッチ：接続が切れた人を待っている（再開ボタンは出さない）
+      const left = () => Math.max(0, Math.ceil((w.until - Date.now()) / 1000));
+      ov.innerHTML = w.local // 入った側から見て、部屋を立てた人と切れた（どちらの側が切れたかは、この時点では分からない）
+        ? `<div><div style="font-size:22px">部屋（${esc(w.names.join("・"))} さん）との接続が切れました</div><div>つなぎ直しています（あと <b id="wait-left">${left()}</b> 秒）</div><div class="muted" style="margin-top:8px">つながれば続きから遊べます。${client.ranked ? "戻れなかったときは、自分の側が切れていたなら負け扱い、相手の側なら打ち切り（無効試合）です。" : ""}</div></div>`
+        : `<div><div style="font-size:22px">${esc(w.names.join("・"))} さんの接続が切れました</div><div>戻るのを待っています（あと <b id="wait-left">${left()}</b> 秒）</div><div class="muted" style="margin-top:8px">戻ればこの問題からやり直します。戻らなければ、その人は負け扱いになります（2人の試合なら打ち切り・無効試合で、残った人のレーティングは変わりません）</div></div>`;
+      drawPause.tick = setInterval(() => { const el = $("#wait-left"); if (el) el.textContent = left(); else clearInterval(drawPause.tick); }, 500);
+    } else {
+      ov.innerHTML = `<div><div style="font-size:28px">一時停止中</div><div class="muted">${esc(by || "")} さんが止めました</div><button id="resume-btn" style="margin-top:12px">▶ 再開</button></div>`;
+      $("#resume-btn").onclick = togglePause;
+    }
+  } else { clearInterval(drawPause.tick); if (ov) ov.remove(); }
 }
 
 // ----- タイマー -----
@@ -2066,17 +2191,24 @@ function onEnd(m) {
   drawPause();
   g.myBoos = new Set();
   g.endLog = m.log;
-  const solo = m.players.length < 2;
-  const rated = !!m.ranked && !solo; // レーティングはランクマッチだけで動く（古いホストから deltas が届いても使わない）
-  const myDelta = rated ? Math.max(-RANKED_MAX_DELTA, Math.min(RANKED_MAX_DELTA, eloDeltas(m.players, m.scores)[profile.id] || 0)) : 0; // 部屋を立てた人から届く値は使わず、点数から自分で計算する
+  netStop(); wakeLockOff();
+  localStorage.removeItem(RK_PENDING); // 最後まで結果を受け取れた（途中で閉じた扱いにしない）
+  const gone = m.gone || [];
+  const active = m.players.filter((p) => !gone.includes(p.id)); // 切断で負け扱いになった人は、残った人のレーティングの計算に入れない
+  const solo = active.length < 2;
+  const rated = !!m.ranked && !solo && !m.voided; // レーティングはランクマッチだけで動く（古いホストから deltas が届いても使わない）。打ち切り（無効試合）は変動なし
+  const myDelta = rated ? Math.max(-RANKED_MAX_DELTA, Math.min(RANKED_MAX_DELTA, eloDeltas(active, m.scores)[profile.id] || 0)) : 0; // 部屋を立てた人から届く値は使わず、点数から自分で計算する
   if (rated) { profile.rating += myDelta; profile.games = (profile.games || 0) + 1; saveProfile(); }
+  // 打ち切りになったのが、部屋を立てた自分の側の切断のせい（画面が止まっていた・回線が切れていた）なら、自分が負け扱い
+  if (m.voided && client.isHost && client.host && selfWasAway(client.host.awayFrom)) return rankedDisconnectEnd("lost");
   const ranking = m.players.slice().sort((a, b) => (m.scores[b.id] || 0) - (m.scores[a.id] || 0));
   const dailyHTML = client.daily ? dailyResultHTML(m) : "";
   app.innerHTML = dailyHTML + (client.daily ? "" : `
   <div class="card">
     <h2>結果</h2>
     <table><tr><th>順位</th><th>名前</th><th>正解数</th><th>レーティング</th></tr>
-    ${ranking.map((p, i) => `<tr><td>${i + 1}</td><td>${esc(p.name)}</td><td>${m.scores[p.id] || 0}</td><td>${!rated ? "（ランクマッチ以外は変動なし）" : `${Math.round(p.rating)} → ${Math.round(p.rating + (m.deltas[p.id] || 0))}（${(m.deltas[p.id] || 0) >= 0 ? "+" : ""}${m.deltas[p.id] || 0}）`}</td></tr>`).join("")}
+    ${m.voided ? `<p class="result-ng">相手の接続が切れたまま戻らなかったため、この試合は打ち切りになりました（無効試合）。あなたのレーティングは変わりません。</p>` : ""}
+    ${ranking.map((p, i) => `<tr><td>${i + 1}</td><td>${esc(p.name)}</td><td>${m.scores[p.id] || 0}</td><td>${gone.includes(p.id) ? "切断（負け扱い）" : m.voided ? "無効試合（変動なし）" : !rated ? "（ランクマッチ以外は変動なし）" : `${Math.round(p.rating)} → ${Math.round(p.rating + (m.deltas[p.id] || 0))}（${(m.deltas[p.id] || 0) >= 0 ? "+" : ""}${m.deltas[p.id] || 0}）`}</td></tr>`).join("")}
     </table>
   </div>`) + `
   <div class="card">
@@ -2186,6 +2318,8 @@ function startRanked() {
   stopAll();
   if (typeof Peer === "undefined") { alert("通信ライブラリ（PeerJS）を読み込めませんでした"); return; }
   app.innerHTML = `<div class="card"><h2>ランクマッチ</h2><p>相手を探しています…</p></div>`;
+  checkPendingLoss();
+  wakeLockOn();
   rankedTry(1, 0);
 }
 // i 番の部屋に入ってみる。いなければ立てる。満員・ゲーム中なら次の番号
@@ -2248,3 +2382,135 @@ function renderRankedWait() {
   if (RK.startTimer) RK.tick = setInterval(() => { const el = $("#rk-status"); if (el) el.textContent = `あと ${Math.max(0, Math.ceil((RK.startAt - Date.now()) / 1000))} 秒で始まります（最大${RANKED_MAX}人）`; }, 250);
   else RK.tick = setInterval(() => { const el = $("#rk-status"); if (el) el.textContent = `相手を待っています…（あと ${Math.max(0, Math.ceil((RK.deadline - Date.now()) / 1000))} 秒）`; }, 500);
 }
+
+// ===================== 接続が切れたときの入り直し・画面の消灯防止（2026-12-02 本人指定） =====================
+// 本人「スマホが途中でスクリーンセーバーになったら落ちちゃう…復帰できるようにできればしたい」
+// 「相手が落ちた時も自分一人で続いちゃう」「不戦勝にはしてほしくない」
+// 1. 部屋に入っている間は画面の消灯を止める（Wake Lock。対応していない端末では何もしない）
+// 2. 部屋を立てた人が2秒ごとに合図を送り、7秒なにも届かなければ切れたとみなす。入った側は自動で入り直す（ゲームの途中から）
+// 3. ランクマッチで戻らなかった人は負け扱い。残った人には勝ちを付けない（2人なら打ち切り・無効試合。3人以上なら残りで続ける）
+//    切れたのが自分の側（画面が止まっていた・自分の回線が落ちていた・途中でページを閉じた）なら負け扱い、相手の側なら無効試合
+const TAB_ID = sessionStorage.getItem("ehq.tab") || rid(); // タブごとの印（読み込み直しても同じ）
+sessionStorage.setItem("ehq.tab", TAB_ID);
+const RK_PENDING = "ehq.rkPending"; // ランクマッチの試合中の印。結果を受け取れずにページを閉じたら、次に開いたとき負け扱いにする
+const WL = { lock: null, want: false };
+async function wakeLockOn() {
+  WL.want = true;
+  if (!("wakeLock" in navigator) || WL.lock || document.visibilityState !== "visible") return;
+  try { WL.lock = await navigator.wakeLock.request("screen"); WL.lock.addEventListener("release", () => { WL.lock = null; }); } catch {}
+}
+function wakeLockOff() { WL.want = false; if (WL.lock) WL.lock.release().catch(() => {}); WL.lock = null; }
+client.lastAwayAt = 0; // 自分の画面が止まっていた（裏に回った・消灯した）最後の時刻
+let hiddenSince = 0;
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) { hiddenSince = Date.now(); return; }
+  if (hiddenSince && Date.now() - hiddenSince >= NET_SILENT_MS) client.lastAwayAt = Date.now();
+  hiddenSince = 0;
+  if (WL.want) wakeLockOn(); // 裏に回ると Wake Lock は自動で外れるので、戻ったらかけ直す
+  if (client.game && !client.game.over && !client.isHost && client.roomId && !(client.conn && client.conn.open)) netLost();
+});
+// 自分の側が切れていたか（since 以降に画面が止まっていた・仲介サーバーにつながらない・端末がオフライン）
+function selfWasAway(since) {
+  return client.lastAwayAt >= (since || 0) - 10000 || !navigator.onLine || !!(client.host && client.host.peer && client.host.peer.disconnected);
+}
+function touchPending() { const p = LS.get(RK_PENDING, null); if (p) { p.alive = Date.now(); LS.set(RK_PENDING, p); } }
+// 切断で負け扱い：自分以外の全員に負けたとして計算（最大 -32）
+function rankedPenalty(players) {
+  const ps = players.map((p) => (p.id === profile.id ? { ...p, rating: profile.rating } : p));
+  const sc = Object.fromEntries(ps.map((p) => [p.id, p.id === profile.id ? 0 : 1]));
+  const d = Math.max(-RANKED_MAX_DELTA, Math.min(0, eloDeltas(ps, sc)[profile.id] || 0));
+  const before = profile.rating;
+  profile.rating += d; profile.games = (profile.games || 0) + 1; saveProfile();
+  return { before, after: profile.rating };
+}
+// ----- 入った側（部屋を立てていない人）の見張りと入り直し -----
+const NET = { iv: null, lastTick: 0, lostAt: 0, deadline: 0, trying: false, peerOk: false };
+function netStop() { clearInterval(NET.iv); Object.assign(NET, { iv: null, lostAt: 0, deadline: 0, trying: false }); }
+function netWatch() {
+  netStop();
+  if (client.isHost || !client.roomId) return;
+  client.lastHostMsg = Date.now(); NET.lastTick = Date.now();
+  NET.iv = setInterval(() => {
+    const now = Date.now(), g = client.game;
+    if (!g || g.over) return netStop();
+    const gap = now - NET.lastTick;
+    NET.lastTick = now;
+    if (gap > NET_SILENT_MS) client.lastAwayAt = now; // 自分の画面が止まっていた
+    if (client.ranked) touchPending();
+    const silent = now - client.lastHostMsg;
+    const ok = client.conn && client.conn.open && silent < NET_SILENT_MS;
+    if (ok) { if (NET.lostAt) netBack(); return; }
+    if (!NET.lostAt) netLost(gap);
+    if (!NET.trying && (!client.conn || !client.conn.open || silent > NET_SILENT_MS + 5000)) tryReconnect();
+    if (now > NET.deadline) netGiveUp();
+  }, 1000);
+}
+// 部屋を立てた人と切れた：画面を止めて、入り直しを試す
+function netLost(gap = 0) {
+  if (NET.lostAt || !client.game || client.game.over) return;
+  const now = Date.now();
+  if (!NET.iv) netWatch();
+  NET.lostAt = now; NET.peerOk = false;
+  NET.deadline = now + (gap > RANKED_GRACE_SEC * 1000 ? 15000 : (RANKED_GRACE_SEC + 5) * 1000); // 自分が長く止まっていたなら、相手はもう待っていないので早めに見切る
+  if (!client.paused) onPause({ on: true, wait: { names: [nameOf(client.hostId)], left: Math.round((NET.deadline - now) / 1000), local: true } });
+  if (!(client.conn && client.conn.open)) tryReconnect();
+}
+function netBack() {
+  NET.lostAt = 0;
+  if (client.pauseWait && client.pauseWait.local) onPause({ on: false }); // 部屋を立てた人が止めているなら、そちらから改めて届く
+}
+function tryReconnect() {
+  if (NET.trying) return;
+  NET.trying = true;
+  const old = client.peer;
+  client.conn = null;
+  const peer = new Peer();
+  client.peer = peer;
+  try { old && old.destroy(); } catch {}
+  const fail = () => { if (client.peer !== peer) return; NET.trying = false; };
+  peer.on("open", () => {
+    NET.peerOk = true; // 自分の回線は生きている（仲介サーバーまで届いた）
+    const conn = peer.connect(client.roomId, { reliable: true });
+    setTimeout(() => { if (client.peer === peer && !conn.open) { try { peer.destroy(); } catch {} fail(); } }, 8000);
+    conn.on("open", () => { if (client.peer !== peer) return; client.conn = conn; NET.trying = false; client.lastHostMsg = Date.now(); conn.send({ t: "join", id: profile.id, name: profile.name, rating: profile.rating }); });
+    conn.on("data", (m) => { if (client.peer !== peer) return; client.lastHostMsg = Date.now(); client.onMsg(m); });
+    conn.on("close", () => onConnClose(conn));
+  });
+  peer.on("error", () => { fail(); });
+}
+function netGiveUp() {
+  const fault = selfWasAway(NET.lostAt) || !NET.peerOk;
+  netStop();
+  if (!client.ranked) { alert("部屋との接続が切れました"); leaveRoom(); return; }
+  rankedDisconnectEnd(fault ? "lost" : "void");
+}
+// ランクマッチを切断で終える。lost：自分の側が切れていた（負け扱い）／void：相手の側が切れていた（無効試合）
+function rankedDisconnectEnd(kind) {
+  netStop(); wakeLockOff(); stopAll();
+  if (client.game) client.game.over = true;
+  client.paused = false; client.pauseWait = null; drawPause();
+  const pend = LS.get(RK_PENDING, null);
+  localStorage.removeItem(RK_PENDING);
+  const r = kind === "lost" && pend ? rankedPenalty(pend.players) : null;
+  if (client.host) client.host.close();
+  const old = client.peer;
+  client.peer = null; client.conn = null;
+  try { old && old.destroy(); } catch {}
+  app.innerHTML = `<div class="card"><h2>⚔ ランクマッチ</h2>${kind === "lost"
+    ? `<p class="result-ng">接続が切れたまま戻れなかったため、この試合は負け扱いになりました。</p>${r ? `<p>レーティング ${Math.round(r.before)} → ${Math.round(r.after)}</p>` : ""}<p class="muted">画面が消えたり、ほかのアプリに切り替えたりすると接続が切れることがあります。${RANKED_GRACE_SEC}秒以内に戻れば続きから遊べます。</p>`
+    : `<p class="result-ng">相手の接続が切れたまま戻らなかったため、この試合は打ち切りになりました（無効試合）。</p><p>あなたのレーティングは変わりません。</p>`}
+    <div class="row"><button id="again-ranked">もう一度ランクマッチ</button><button class="sub" id="leave">トップに戻る</button></div></div>`;
+  $("#again-ranked").onclick = () => { leaveRoom(); startRanked(); };
+  $("#leave").onclick = leaveRoom;
+}
+// 前回ランクマッチの途中でページを閉じた・読み込み直した（結果を受け取っていない）：負け扱い。
+// 別のタブで試合中（そのタブの印で、10秒以内に更新されている）なら何もしない。開いたときと、ランクマッチを始めるときに調べる
+function checkPendingLoss() {
+  const p = LS.get(RK_PENDING, null);
+  if (!p || (client.game && !client.game.over)) return;
+  if (p.tab !== TAB_ID && Date.now() - (p.alive || p.at || 0) < 10000) return;
+  localStorage.removeItem(RK_PENDING);
+  const r = rankedPenalty(p.players);
+  app.insertAdjacentHTML("afterbegin", `<div class="card"><p class="result-ng">前回のランクマッチを途中で抜けたため、負け扱いになりました（レーティング ${Math.round(r.before)} → ${Math.round(r.after)}）。</p></div>`);
+}
+checkPendingLoss();
