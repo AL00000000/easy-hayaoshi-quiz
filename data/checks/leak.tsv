@@ -7143,6 +7143,15 @@ id	指紋	機械	目視	日付	メモ
 26_zatsugaku-094	8e195dc6f4	ok	ok	2026-12-01	上級から格下げ。上級のときに目視済みの文（4問は易しい情報を足して読み直し）
 26_zatsugaku-095	5667729b7f	ok	ok	2026-12-01	上級から格下げ。上級のときに目視済みの文（4問は易しい情報を足して読み直し）
 26_zatsugaku-096	7b8804ed30	ok	ok	2026-12-01	上級から格下げ。上級のときに目視済みの文（4問は易しい情報を足して読み直し）
+26_zatsugaku-097	dd9478a89e	ok	ok	2026-12-04	
+26_zatsugaku-098	1a127c7b8c	ok	ok	2026-12-04	
+26_zatsugaku-099	9a976c4564	ok	ok	2026-12-04	
+26_zatsugaku-100	b680f5ce97	ok	ok	2026-12-04	
+26_zatsugaku-101	2856dad159	ok	ok	2026-12-04	
+26_zatsugaku-102	53ff6f20f9	ok	ok	2026-12-04	
+26_zatsugaku-103	0713af9e6d	ok	ok	2026-12-04	
+26_zatsugaku-104	18e93c59b9	ok	ok	2026-12-04	
+26_zatsugaku-105	89d2e36dcf	ok	ok	2026-12-04	
 27_ent_chara-001	f8dab5ec05	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 27_ent_chara-002	79db3c0607	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 27_ent_chara-003	c3a3e3d7e9	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
@@ -9486,6 +9495,19 @@ hard_26_zatsugaku_hard-115	ad8d51950f	ok	ok	2026-11-30	AI目視（Sonnet・全�
 hard_26_zatsugaku_hard-119	0989d4d9e2	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 hard_26_zatsugaku_hard-121	60051b1239	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 hard_26_zatsugaku_hard-122	16d67987ce	ok	ok	2026-12-04	
+hard_26_zatsugaku_hard-123	71d00c4eb3	ok	ok	2026-12-04	
+hard_26_zatsugaku_hard-124	162e09ca8d	ok	ok	2026-12-04	
+hard_26_zatsugaku_hard-125	1e7bbf38c0	ok	ok	2026-12-04	
+hard_26_zatsugaku_hard-126	33a80e658f	ok	ok	2026-12-04	
+hard_26_zatsugaku_hard-127	b30c2971c0	ok	ok	2026-12-04	
+hard_26_zatsugaku_hard-128	c1c894df93	ok	ok	2026-12-04	
+hard_26_zatsugaku_hard-129	b31fdcf88f	ok	ok	2026-12-04	
+hard_26_zatsugaku_hard-130	b33bf530ec	ok	ok	2026-12-04	
+hard_26_zatsugaku_hard-131	f4beafb9f3	ok	ok	2026-12-04	
+hard_26_zatsugaku_hard-132	c3e54b36d8	ok	ok	2026-12-04	
+hard_26_zatsugaku_hard-133	1352460e92	ok	ok	2026-12-04	
+hard_26_zatsugaku_hard-134	ef3c954a74	ok	ok	2026-12-04	
+hard_26_zatsugaku_hard-135	339f3d2e75	ok	ok	2026-12-04	
 hard_27_ent_chara_hard-001	57ae29a82a	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 hard_27_ent_chara_hard-002	29ed6bbe77	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 hard_27_ent_chara_hard-003	b56bd4eb59	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
