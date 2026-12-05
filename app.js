@@ -658,6 +658,7 @@ class Host {
     else if (m.t === "booReason") this.onBooReason(pid, m);
     else if (m.t === "pause") { if (!this.ranked) this.setPaused(!!m.on, pid); } // ランクマッチは手動の一時停止なし（相手を待たせる嫌がらせになるため）
     else if (m.t === "pass") this.onPass(pid);
+    else if (m.t === "typing") { const c = this.cur; if (this.inGame && c && !c.closed && c.rights.includes(pid) && !c.results[pid]) this.broadcast({ t: "typing", pid, text: String(m.text || "").slice(0, 40) }); }
     else if (m.t === "retry") { const c = this.cur; if (this.inGame && c && !c.closed && c.rights.includes(pid) && !c.results[pid]) this.broadcast({ t: "retry", pid }); }
   }
   leave(pid) {
@@ -785,7 +786,7 @@ class Host {
     const c = this.cur;
     if (!c || c.closed || this.paused || c.buzzes.some((b) => b.pid === pid)) return;
     if (this.ranked && !(elapsed >= RANKED_MIN_MS)) return; // ランクマッチ：問題文が出てから0.1秒未満の押下（人の反応では無理）や、数字でない申告は捨てる
-    if (this.settings.mode === 1 && c.rights.length) { this.sendTo(pid, { t: "noright" }); return; }
+    if (this.settings.mode === 1 && c.rights.length) { c.buzzes.push({ pid, elapsed, charIdx, done: true }); this.sendTo(pid, { t: "noright" }); return; } // 遅れて押した人の秒数も、正解発表で出す
     c.buzzes.push({ pid, elapsed, charIdx, done: false });
     if (!c.batch) c.batch = setTimeout(() => this.assign(), COLLECT_MS);
   }
@@ -798,7 +799,7 @@ class Host {
       if (c.rights.length < c.slots) {
         c.rights.push(b.pid);
         if (this.settings.mode === 1) c.endTimer.cancel(); // 方式1は解答が終わるまで待つ
-        this.broadcast({ t: "right", pid: b.pid, order: c.rights.length, charIdx: b.charIdx });
+        this.broadcast({ t: "right", pid: b.pid, order: c.rights.length, charIdx: b.charIdx, ms: Math.round(b.elapsed) });
       } else this.sendTo(b.pid, { t: "noright" });
     }
   }
@@ -850,7 +851,8 @@ class Host {
     for (const [pid, r] of Object.entries(c.results)) if (r.ok) this.scores[pid] = (this.scores[pid] || 0) + 1;
     this.log.push({ qid: c.q.id, results: c.results });
     this.queueReview(c);
-    this.broadcast({ t: "reveal", q: c.q, results: c.results, scores: this.scores, review: !!c.review });
+    const buzzes = c.buzzes.filter((b) => Number.isFinite(b.elapsed)).sort((a, b) => a.elapsed - b.elapsed).map((b) => ({ pid: b.pid, ms: Math.round(b.elapsed) }));
+    this.broadcast({ t: "reveal", q: c.q, results: c.results, scores: this.scores, review: !!c.review, buzzes });
     this.later(() => this.next(), c.passed ? 1500 : 2500); // パスしたときはテンポよく次へ
   }
   // forfeit：ランクマッチで切断した人が戻らず、残りが1人になった（その時点で打ち切り・残った人の不戦勝）
@@ -1077,7 +1079,9 @@ document.addEventListener("pointerdown", (e) => {
 
 function pickQuestions(count, rank, genre = "all", stats = "off") {
   const gp = typeof stats === "object" && stats && Array.isArray(stats.gpick) && stats.gpick.length;
-  if (rank === "D" && count && !gp) { // ジャンルをしぼっているときはランクD専用の問題を混ぜない
+  // ジャンルをしぼっているときと、ポケモン版・株式版ではランクD専用の問題を混ぜない
+  // （ランクDの問題は一般向けなので、ポケモン版の部屋に一般版の問題が出ていた。2026-12-06 本人指摘「ポケモン版で部屋たてると一般盤の問題がでてしまう」）
+  if (rank === "D" && count && !gp && genre === "all") {
     // ランクD：4割をランクD専用の問題から、残りをふつうの問題（ランクCの狙い）から出し、混ぜる
     const dpool = shuffle(window.QUESTIONS.filter((GENRE_FILTERS[genre] || GENRE_FILTERS.all)[1]).filter((q) => q.rankD));
     const nd = Math.min(dpool.length, Math.round(count * RANK_D_SHARE));
@@ -1170,6 +1174,7 @@ const handlers = {
     netWatch();
   },
   ping() { client.send({ t: "pong" }); },
+  typing(m) { const c = client.game?.cur; if (!c || m.pid === profile.id) return; (c.typing ||= {})[m.pid] = m.text; drawTyping(); },
   q(m) { onQuestion(m); },
   right(m) { onRight(m); },
   noright() { const g = client.game; if (g && g.cur) { g.cur.myState = "noright"; if (g.settings.mode === 2) setStatus("回答枠がいっぱいでした。"); updateBuzz(); } },
@@ -1739,12 +1744,14 @@ function showBug() {
 function renderLobby() {
   stopAll();
   if (client.ranked) return renderRankedWait();
+  setTimeout(bindInvite, 0);
   const s = client.settings;
   const solo = client.isHost && !client.host.online;
   const dis = client.isHost ? "" : "disabled";
   app.innerHTML = `
   <div class="card">
-    ${solo ? "<h2>ひとりで練習</h2>" : `<h2>部屋番号</h2><div class="code">${esc(client.code)}</div><p class="muted">この番号を一緒に遊ぶ人に伝えてください。</p>`}
+    ${solo ? "<h2>ひとりで練習</h2>" : `<h2>部屋番号</h2><div class="code">${esc(client.code)}</div><p class="muted">この番号を一緒に遊ぶ人に伝えてください。招待URLを送れば、開くだけで入れます。</p>
+    <div class="invite-row"><input type="text" class="invite-url" readonly value="${esc(inviteUrl(client.code))}"><button class="sub" id="invite-copy">招待URLをコピー</button>${navigator.share ? `<button class="sub" id="invite-share">送る</button>` : ""}</div>`}
     <div class="players">${client.players.map((p) => `<span>${esc(p.name)} <span class="rank">${rankOf(p.rating)}</span></span>`).join("")}</div>
   </div>
   <div class="card">
@@ -1805,6 +1812,7 @@ function renderGame() {
     <div id="qimg"></div>
     <div id="qtext"></div>
     <div class="status" id="status"></div>
+    <div id="others-typing"></div>
     <div id="answer-area"></div>
     <button id="buzz" disabled>押す！${TOUCH ? "" : "（スペース）"}</button>
     ${canPass() ? `<button id="pass-btn" class="sub">パス${TOUCH ? "" : "（S）"}</button>` : ""}
@@ -1818,7 +1826,9 @@ function renderGame() {
 function drawScoreboard() {
   const g = client.game, el = $("#scoreboard");
   if (!g || !el) return;
-  el.innerHTML = g.players.map((p) => `<span>${esc(p.name)}：${g.scores[p.id] || 0}</span>`).join("");
+  // 点数を大きく出す（2026-12-06 本人指定「点数を目立たせてほしい」）。首位（0点より上）には色を付ける
+  const top = Math.max(0, ...g.players.map((p) => g.scores[p.id] || 0));
+  el.innerHTML = g.players.map((p) => { const sc = g.scores[p.id] || 0; return `<span class="score-chip${p.id === profile.id ? " me" : ""}${top > 0 && sc === top ? " lead" : ""}"><span class="score-name">${esc(p.name)}</span><b class="score-num">${sc}</b></span>`; }).join("");
 }
 const setStatus = (h) => { const el = $("#status"); if (el) el.innerHTML = h; };
 const nameOf = (pid) => { const p = (client.game?.players || client.players).find((x) => x.id === pid); return p ? p.name : "？"; };
@@ -1827,6 +1837,7 @@ function onQuestion(m) {
   const g = client.game;
   stopAll();
   g.cur = { q: m.q, chars: qUnits(m.q), shown: 0, t0: null, pausedMs: 0, myState: "wait", token: rid(), slots: m.slots };
+  drawTyping();
   preloadMedia(m.q);
   Sound.start();
   g.qs.push(m.q);
@@ -1908,7 +1919,8 @@ function statChart(bs, shown, all) {
 }
 function updateBuzz() {
   const b = $("#buzz"), c = client.game?.cur;
-  if (b) b.disabled = !(c && c.myState === "listen" && c.t0 != null);
+  // 方式1で相手が解答中でも、押した時間を記録するために1回だけ押せる（2026-12-06 本人指定「どっちがどれくらい押し勝ったか見れるように」）
+  if (b) b.disabled = !(c && c.t0 != null && (c.myState === "listen" || (c.myState === "locked" && !c.lateBuzz)));
   const p = $("#pass-btn");
   if (p) p.disabled = !(c && ["wait", "listen", "buzzed", "answering"].includes(c.myState));
 }
@@ -1927,6 +1939,12 @@ function pass() {
 }
 function buzz() {
   const c = client.game?.cur;
+  if (c && c.myState === "locked" && !c.lateBuzz && c.t0 != null && !client.paused) { // 押し負け：時間だけ記録（回答権はない）
+    c.lateBuzz = true;
+    updateBuzz();
+    client.send({ t: "buzz", elapsed: performance.now() - c.t0 - c.pausedMs, charIdx: c.shown });
+    return;
+  }
   if (!c || c.myState !== "listen" || c.t0 == null || client.paused) return;
   c.myState = "buzzed";
   c.buzzSoundPlayed = true;
@@ -1943,20 +1961,22 @@ function onRight(m) {
   if (m.pid === profile.id) {
     c.myState = "answering";
     updateBuzz();
-    setStatus(`<b>回答権を得ました</b>${g.settings.mode === 2 ? `（${m.order}番目）` : ""}`);
+    setStatus(`<b>回答権を得ました</b>${g.settings.mode === 2 ? `（${m.order}番目）` : ""}${m.ms != null ? `（${secStr(m.ms)}）` : ""}`);
     if (g.settings.input === "voice") startVoiceAnswer(); else startChoiceAnswer();
   } else {
     if (g.settings.mode === 1) {
       pauseStream();
       if (c.myState === "listen" || c.myState === "buzzed") c.myState = "locked";
       updateBuzz();
-      setStatus(`${esc(nameOf(m.pid))} さんが解答中…`);
+      setStatus(`${esc(nameOf(m.pid))} さんが解答中…${m.ms != null ? `（${secStr(m.ms)}）` : ""}`);
     } else {
-      setStatus(`${esc(nameOf(m.pid))} さんが押しました（${m.order}/${c.slots}）`);
+      setStatus(`${esc(nameOf(m.pid))} さんが押しました（${m.order}/${c.slots}${m.ms != null ? `・${secStr(m.ms)}` : ""}）`);
     }
   }
 }
 function onAnswered(m) {
+  const tc = client.game?.cur;
+  if (tc && tc.typing && tc.typing[m.pid] != null) { delete tc.typing[m.pid]; drawTyping(); }
   if (m.pid === profile.id) return;
   if (m.ok) Sound.correct(); else Sound.wrong();
   const g = client.game;
@@ -1999,6 +2019,7 @@ function pickChoice(i) {
   const r = choiceSeq(c.q);
   const pick = c.choices[i];
   c.typed.push(pick);
+  sendTyping(c.typed.join(""));
   if (pick !== r[c.typed.length - 1]) return submitAnswer(false, c.typed.join(""));
   if (c.typed.length === r.length) return submitAnswer(true, c.typed.join(""));
   drawChoices();
@@ -2035,6 +2056,7 @@ function startVoiceAnswer() {
     }
     submitAnswer(ok, inp.value);
   };
+  inp.oninput = () => sendTyping(inp.value);
   inp.onkeydown = (e) => { if (client.paused) { e.preventDefault(); return; } if (e.key === "Enter" && !e.isComposing) { e.preventDefault(); submit(); } };
   $("#voice-ok").onclick = () => submit();
   if (SR) { $("#voice-retry").onclick = () => { inp.value = ""; startRecognition(inp); }; startRecognition(inp); }
@@ -2120,6 +2142,7 @@ function startRecognition(inp, keep) {
       t += best;
     }
     inp.value = base + t.replace(/[。、]/g, "");
+    sendTyping(inp.value);
   };
   rec.onerror = (e) => {
     if (e.error === "not-allowed" || e.error === "service-not-allowed") { rec.denied = true; setStatus("マイクが許可されていません。答えを入力して Enter で解答してください。"); }
@@ -2230,6 +2253,12 @@ function onReveal(m) {
   const rows = Object.entries(m.results).map(([pid, r]) => `<div>${esc(nameOf(pid))}：<span class="${r.ok ? "result-ok" : "result-ng"}">${r.ok ? "○" : "×"}</span> <span class="muted">${esc(r.text)}</span></div>`).join("");
   $("#answer-area").innerHTML = `<div style="font-size:22px">正解：<b>${esc(m.q.answer)}</b> <span class="muted">（${esc(m.q.reading)}）</span></div>${m.q.note ? `<div class="muted">${esc(m.q.note)}</div>` : ""}${rows || `<div class="muted">誰も押しませんでした</div>`}`;
   setStatus("");
+  if (c.typing) { c.typing = {}; drawTyping(); }
+  // 押した秒数（0.01秒単位）と、1番に押した人からの差（2026-12-06 本人指定「どっちがどれくらい押し勝ったか見れるように」）
+  if (m.buzzes && m.buzzes.length) {
+    const t0 = m.buzzes[0].ms;
+    $("#answer-area").insertAdjacentHTML("beforeend", `<div class="buzz-times"><span class="muted">押した時間</span>${m.buzzes.map((b, i) => `<span class="buzz-time${b.pid === profile.id ? " me" : ""}">${i + 1}. ${esc(nameOf(b.pid))} <b>${secStr(b.ms)}</b>${i ? `<span class="muted">（+${((b.ms - t0) / 1000).toFixed(2)}秒）</span>` : ""}</span>`).join("")}</div>`);
+  }
   g.resultsLog = g.resultsLog || {};
   g.resultsLog[m.q.id] = m.results;
   drawGhosts(true);
@@ -2596,4 +2625,48 @@ function recordEarlyEnd(scores, players, done, total) {
   me.rk.log.push({ at: new Date().toISOString(), done, total, mine, lead, opp: players.filter((p) => p.id !== profile.id).map((p) => p.id) });
   if (me.rk.log.length > 20) me.rk.log.splice(0, me.rk.log.length - 20);
   saveMe();
+}
+
+// ===================== 解答中の文字を、ほかの人にも見せる（2026-12-06 本人指定「相手が入力している間の途中の文字を見れるようにして」） =====================
+// 4択で1文字選ぶたび・音声で聞き取るたびに部屋を立てた人へ送り、全員に配る（回答権を持っている人の分だけ）。送るのは0.15秒に1回まで
+const secStr = (ms) => (ms / 1000).toFixed(2) + "秒";
+const TYPING = { last: 0, timer: null, text: "" };
+function sendTyping(text) {
+  const g = client.game;
+  if (!g || g.over || !g.players || g.players.length < 2) return; // ひとりのときは送らない
+  TYPING.text = String(text || "");
+  const go = () => { TYPING.last = Date.now(); TYPING.timer = null; client.send({ t: "typing", text: TYPING.text }); };
+  const wait = 150 - (Date.now() - TYPING.last);
+  if (wait <= 0) go(); else if (!TYPING.timer) TYPING.timer = setTimeout(go, wait);
+}
+function drawTyping() {
+  const el = $("#others-typing"), c = client.game?.cur;
+  if (!el) return;
+  const ent = c && c.typing ? Object.entries(c.typing) : [];
+  if (!ent.length) { el.innerHTML = ""; return; }
+  const choice = client.game.settings.input !== "voice";
+  const total = choice ? choiceSeq(c.q).length : 0;
+  el.innerHTML = ent.map(([pid, text]) => {
+    const n = [...text].length;
+    const rest = choice && total > n ? `<span class="muted">${"＿".repeat(total - n)}</span>` : "";
+    return `<div class="others-typing"><span class="muted">${esc(nameOf(pid))} さんの解答：</span><b>${esc(text)}</b>${rest}<span class="typing-caret">▌</span></div>`;
+  }).join("");
+}
+
+// ===================== 招待URL（2026-12-06 本人指定「部屋を作ったら、招待URLで直接入れるようにしてほしい」） =====================
+// 部屋の画面に「この版のURL?room=部屋番号」を出し、そのURLを開いた人はそのまま部屋に入る（全体版・ポケモン版・株式版どれでも）
+const inviteUrl = (code) => location.origin + location.pathname + "?room=" + code;
+(() => {
+  const sp = new URLSearchParams(location.search), code = sp.get("room");
+  if (!code) return;
+  sp.delete("room");
+  history.replaceState(null, "", location.pathname + (sp.toString() ? "?" + sp : "") + location.hash); // 読み込み直しで同じ部屋に入り直さないように消す
+  if (/^\d{5}$/.test(code)) joinRoom(code);
+})();
+function bindInvite() {
+  const c = $("#invite-copy"), sh = $("#invite-share");
+  if (!c || !client.code) return;
+  const url = inviteUrl(client.code);
+  c.onclick = async () => { try { await navigator.clipboard.writeText(url); c.textContent = "コピーしました"; } catch { $(".invite-url").select(); c.textContent = "選んだ文字をコピーしてください"; } };
+  if (sh) sh.onclick = () => navigator.share({ title: document.title, text: `かんたん早押しクイズの部屋（${client.code}）に招待します`, url }).catch(() => {});
 }

@@ -144,3 +144,20 @@ body.gpick-mode header h1 a::after { content: "🎯 ジャンルしぼりこみ�
 #qimg:not(:empty) ~ #qtext { min-height: 44px; } /* 絵の問題は文が短いので、空きを詰める */
 @media (max-width: 600px) { #qimg img { max-height: clamp(150px, calc(100dvh - 480px), 55vh); } } /* 縦長の絵でも「押す！」を画面の中に入れる */
 .gpick-media { display: flex; flex-direction: column; gap: 6px; margin: 8px 0 12px; padding: 10px; border: 1px dashed #999; border-radius: 8px; }
+
+/* 点数を大きく（2026-12-06 本人指定「点数を目立たせてほしい」） */
+#scoreboard { display: flex; flex-wrap: wrap; gap: 8px; }
+#scoreboard .score-chip { display: inline-flex; align-items: baseline; gap: 8px; padding: 6px 14px; margin: 0; border-radius: 14px; background: #e8edf5; border: 2px solid transparent; }
+#scoreboard .score-chip.me { border-color: #4a7bd0; }
+#scoreboard .score-chip.lead { background: #fff1c9; }
+#scoreboard .score-name { font-size: 15px; }
+#scoreboard .score-num { font-size: 30px; line-height: 1; font-variant-numeric: tabular-nums; }
+/* 解答中のほかの人の文字・押した時間 */
+.others-typing { font-size: 20px; margin: 6px 0; }
+.typing-caret { animation: caret-blink 1s steps(1) infinite; color: #4a7bd0; }
+@keyframes caret-blink { 50% { opacity: 0; } }
+.buzz-times { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 8px; font-size: 15px; align-items: baseline; }
+.buzz-time.me b { color: #4a7bd0; }
+/* 招待URL */
+.invite-row { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; }
+.invite-url { flex: 1; min-width: 220px; font-size: 13px; }
