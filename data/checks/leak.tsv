@@ -8914,6 +8914,16 @@ id	指紋	機械	目視	日付	メモ
 34_catchcopy-217	77ad5322df	ok	ok	2026-12-03	Claude 全文を読んで確認
 34_catchcopy-218	5e7429212a	ok	ok	2026-12-03	Claude 全文を読んで確認
 34_catchcopy-219	f22db7ff26	ok	ok	2026-12-03	Claude 全文を読んで確認
+35_nightly-001	5097bbe578	ok	ok	2026-12-08	2026-12-08 夜間作問 目視
+35_nightly-002	2b067a3775	ok	ok	2026-12-08	2026-12-08 夜間作問 目視
+35_nightly-003	2a6f94464d	ok	ok	2026-12-08	2026-12-08 夜間作問 目視
+35_nightly-004	4bec1fea7b	ok	ok	2026-12-08	2026-12-08 夜間作問 目視
+35_nightly-005	d9add7e2e9	ok	ok	2026-12-08	2026-12-08 夜間作問 目視
+35_nightly-006	fa475f6575	ok	ok	2026-12-08	2026-12-08 夜間作問 目視
+35_nightly-007	b4cd3cfb92	ok	ok	2026-12-08	2026-12-08 夜間作問 目視
+35_nightly-008	0521bbe899	ok	ok	2026-12-08	2026-12-08 夜間作問 目視
+35_nightly-009	06d50e0234	ok	ok	2026-12-08	2026-12-08 夜間作問 目視
+35_nightly-010	c0fa2412f5	ok	ok	2026-12-08	2026-12-08 夜間作問 目視
 an-dokin	f62d91729f	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 an-jam	8579686abe	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
 an-masuo	dd2df1f73b	ok	ok	2026-11-30	AI目視（Sonnet・全問読み）
