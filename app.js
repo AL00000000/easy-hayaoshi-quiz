@@ -1898,9 +1898,11 @@ function statChart(bs, shown, all) {
   const ang = { H: -90, A: -30, B: 30, S: 90, D: 150, C: 210 };
   const pt = (k, r) => { const a = (ang[k] * Math.PI) / 180; return [cx + r * Math.cos(a), cy + r * Math.sin(a)]; };
   const vis = (i) => shown >= i + 2; // i番目（H=0）を出したか
-  const grid = [1, 2 / 3, 1 / 3].map((f) => `<polygon points="${STAT_KEYS.map((k) => pt(k, R * f).join(",")).join(" ")}" fill="none" stroke="#ccc" stroke-width="${f === 1 ? 1.5 : 1}" ${f === 1 ? "" : 'stroke-dasharray="3 3"'}/>`).join("");
+  // 線を結ぶ順番は、出す順番（H・A・B・C・D・S）ではなく、置いた位置の時計回り。出す順番のまま結ぶと B–S と C–H の辺が切れて、B–C と S–H が中を横切る（本人指摘・2026-12-14）
+  const RING = ["H", "A", "B", "S", "D", "C"];
+  const grid = [1, 2 / 3, 1 / 3].map((f) => `<polygon points="${RING.map((k) => pt(k, R * f).join(",")).join(" ")}" fill="none" stroke="#ccc" stroke-width="${f === 1 ? 1.5 : 1}" ${f === 1 ? "" : 'stroke-dasharray="3 3"'}/>`).join("");
   const axes = STAT_KEYS.map((k) => `<line x1="${cx}" y1="${cy}" x2="${pt(k, R)[0]}" y2="${pt(k, R)[1]}" stroke="#ddd"/>`).join("");
-  const poly = (useAll) => STAT_KEYS.map((k, i) => pt(k, (useAll || vis(i) ? Math.min(bs[i], MAX * 1.2) / MAX : 0) * R).join(",")).join(" ");
+  const poly = (useAll) => RING.map((k) => { const i = STAT_KEYS.indexOf(k); return pt(k, (useAll || vis(i) ? Math.min(bs[i], MAX * 1.2) / MAX : 0) * R).join(","); }).join(" ");
   const full = all && shown < 7 ? `<polygon points="${poly(true)}" fill="rgba(150,150,150,.15)" stroke="#bbb" stroke-dasharray="4 3"/>` : "";
   const shape = shown >= 2 ? `<polygon points="${poly(false)}" fill="rgba(230,126,34,.35)" stroke="#e67e22" stroke-width="2"/>` : "";
   const dots = STAT_KEYS.map((k, i) => (vis(i) ? `<circle cx="${pt(k, Math.min(bs[i], MAX * 1.2) / MAX * R)[0]}" cy="${pt(k, Math.min(bs[i], MAX * 1.2) / MAX * R)[1]}" r="3.5" fill="#e67e22"/>` : "")).join("");
