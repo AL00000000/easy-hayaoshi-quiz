@@ -18,8 +18,13 @@ label { display: block; margin: 8px 0; }
 .code { font-size: 32px; font-weight: bold; letter-spacing: .2em; }
 #qtext { font-size: 22px; line-height: 1.7; min-height: 120px; white-space: pre-wrap; }
 #qtext .rest { color: #bbb; }
-#buzz { display: block; width: 100%; height: 90px; font-size: 28px; background: #c0392b; border-color: #c0392b; margin-top: 10px; }
-#buzz:disabled { background: #999; border-color: #999; }
+/* 押すボタン：ねんど風（太い黒の縁＋下に厚みの影。押すと沈む）。2026-12-14 本人指定「元々の2番のボタンを本番環境に」（見た目の案5例の「2. ねんど風」） */
+#buzz { display: block; width: 170px; height: 170px; margin: 14px auto 20px; padding: 0; border-radius: 50%; font-size: 28px; font-weight: 900; line-height: 1.2; color: #fff; background: #EF4444; border: 4px solid #0F172A; box-shadow: 0 10px 0 #0F172A, inset -10px -14px 0 rgba(0,0,0,.15); transition: transform .06s, box-shadow .06s; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+#buzz small { display: block; font-size: 13px; font-weight: 700; opacity: .9; }
+#buzz:active:not(:disabled) { transform: translateY(8px); box-shadow: 0 2px 0 #0F172A, inset -8px -10px 0 rgba(0,0,0,.18); }
+#buzz:focus-visible { outline: 3px solid #2563EB; outline-offset: 4px; }
+#buzz:disabled { background: #b8bcc4; border-color: #6b7280; box-shadow: 0 10px 0 #6b7280, inset -10px -14px 0 rgba(0,0,0,.08); opacity: .6; }
+@media (prefers-reduced-motion: reduce) { #buzz { transition: none; } }
 #pass-btn { display: block; width: 100%; margin-top: 8px; font-size: 18px; }
 .status { font-size: 18px; margin: 10px 0; min-height: 28px; }
 .typed { font-size: 30px; letter-spacing: .1em; min-height: 44px; border-bottom: 2px solid #263a5c; margin: 8px 0; }

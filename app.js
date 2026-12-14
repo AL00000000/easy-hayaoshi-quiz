@@ -1814,7 +1814,7 @@ function renderGame() {
     <div class="status" id="status"></div>
     <div id="others-typing"></div>
     <div id="answer-area"></div>
-    <button id="buzz" disabled>押す！${TOUCH ? "" : "（スペース）"}</button>
+    <button id="buzz" disabled>押す！${TOUCH ? "" : "<small>（スペース）</small>"}</button>
     ${canPass() ? `<button id="pass-btn" class="sub">パス${TOUCH ? "" : "（S）"}</button>` : ""}
   </div>`;
   $("#buzz").onclick = buzz;
