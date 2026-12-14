@@ -916,7 +916,8 @@ function stockScopeOptions() {
   const sectors = [...new Set(qs.flatMap((q) => stockGroupsOf(q).filter((g) => g.startsWith("sector:"))))].map((k) => [k, "業種：" + k.slice(7)]).filter(([k]) => n(k) >= 3).sort((a, b) => n(b[0]) - n(a[0]));
   return [...STOCK_SCOPES, ...sectors].map(([k, l]) => [k, l, n(k)]).filter(([k, , c]) => k === "all" || c > 0);
 }
-const GENRE_FILTERS = { all: ["すべて", (q) => q.genre !== "株式" && !isPokemonEditionQ(q)], pokemon: ["ポケモンだけ", (q) => q.genre === "ポケモン" || /ポケモン|ポケットモンスター/.test(q.text)], stock: ["株式だけ", (q) => q.genre === "株式"] };
+// ポケモン版は、問題文に「ポケモン」とあるだけの声優・科学・企業の問題（答えは林原めぐみ・水晶など）を拾わない。作品を扱うアニメ・漫画・ゲームの問題だけ足す（2026-12-06 本人指摘・2026-12-14 修正）
+const GENRE_FILTERS = { all: ["すべて", (q) => q.genre !== "株式" && !isPokemonEditionQ(q)], pokemon: ["ポケモンだけ", (q) => q.genre === "ポケモン" || (["アニメ", "漫画", "ゲーム"].includes(q.genre) && /ポケモン|ポケットモンスター/.test(q.text))], stock: ["株式だけ", (q) => q.genre === "株式"] };
 // 種族値の問題（ポケモン版の細かいジャンル「種族値」）は、ポケモンだけを出すときに設定で選ぶ（本人の要望・2026-11-28）。
 //   off＝出さない（既定。本人の指定）／mix＝まぜる（数が多いので、出題の約3割になるように重みを下げる）／only＝種族値だけ
 // 全体版の「すべて」と今日の10問には出さない（全員が同じ問題を解く今日の10問を、設定で変えないため）
@@ -1079,8 +1080,7 @@ document.addEventListener("pointerdown", (e) => {
 
 function pickQuestions(count, rank, genre = "all", stats = "off") {
   const gp = typeof stats === "object" && stats && Array.isArray(stats.gpick) && stats.gpick.length;
-  // ジャンルをしぼっているときと、ポケモン版・株式版ではランクD専用の問題を混ぜない
-  // （ランクDの問題は一般向けなので、ポケモン版の部屋に一般版の問題が出ていた。2026-12-06 本人指摘「ポケモン版で部屋たてると一般盤の問題がでてしまう」）
+  // ジャンルをしぼっているときと、ポケモン版・株式版ではランクD専用の問題を混ぜない（ランクDの問題はほとんどが一般向けのため）
   if (rank === "D" && count && !gp && genre === "all") {
     // ランクD：4割をランクD専用の問題から、残りをふつうの問題（ランクCの狙い）から出し、混ぜる
     const dpool = shuffle(window.QUESTIONS.filter((GENRE_FILTERS[genre] || GENRE_FILTERS.all)[1]).filter((q) => q.rankD));
