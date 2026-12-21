@@ -2665,6 +2665,8 @@ const inviteUrl = (code) => location.origin + location.pathname + "?room=" + cod
   history.replaceState(null, "", location.pathname + (sp.toString() ? "?" + sp : "") + location.hash); // 読み込み直しで同じ部屋に入り直さないように消す
   if (/^\d{5}$/.test(code)) joinRoom(code);
 })();
+// 新しい版が出たとき、自動で読み込み直してよい画面か（update.js）。トップ画面だけ。部屋は、読み込み直すと消えるか抜けてしまうので待合室でも行わない
+window.canReload = () => !!$("#solo") && !document.querySelector("[id$=-overlay]");
 function bindInvite() {
   const c = $("#invite-copy"), sh = $("#invite-share");
   if (!c || !client.code) return;
