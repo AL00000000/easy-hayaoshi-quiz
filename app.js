@@ -1470,7 +1470,7 @@ function renderHome() {
 // 2つの出し方（2026-12-27 本人指定「問題を直接と、答えのみを投稿してAIが問題をつくる機能」）：
 //   問題を投稿 … 問題文・答え・読みを送る。Claude が文法だけ整える。
 //   答えだけ投稿 … 答え（と任意のメモ）だけ送る。Claude が裏取りして問題文を作る。問題文の欄に「【答えのみ】メモ」を入れて見分ける。
-// どちらも毎晩の定時タスク（nightly-hayaoshi-quiz）が下書きにし、本人が確認したものだけ data/07_user.txt に足して公開する（2026-12-27 本人の選択。命令を混ぜた投稿への対策）。
+// Claude は回答シートを読まない（2026-12-27 本人指定。命令を混ぜた投稿への対策）。本人が読んで使うものをチャットで伝え、Claude が data/07_user.txt に足して公開する。
 // どの版から送ったかは、ジャンルの欄の末尾に「［版:all|pokemon|stock］」を付けて伝える。
 const SUBMIT_URL = "https://docs.google.com/forms/d/e/1FAIpQLSexB_m447RgeWP5t8gJQqU6bRbGO9hgQ1y_ywN8swWUWByBZg/formResponse";
 const SUBMIT_FIELDS = { text: "entry.1221034603", answer: "entry.588971532", reading: "entry.885368661", accept: "entry.1858969264", genre: "entry.1758969097", name: "entry.818392278" };
