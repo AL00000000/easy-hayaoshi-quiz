@@ -1461,21 +1461,37 @@ function renderHome() {
   $("#create").onclick = () => { client.daily = null; createRoom(true); };
   $("#join").onclick = () => joinRoom($("#code").value.trim());
   $("#stats").onclick = renderStats;
-  $("#submit-q").onclick = renderSubmit;
+  $("#submit-q").onclick = () => renderSubmit("full");
   $("#cloud").onclick = () => (typeof renderCloud === "function" ? renderCloud() : alert("読み込み中です。少し待ってからもう一度押してください"));
 }
 
 // ---------- 画面: 問題の投稿 ----------
 // 投稿は Google フォームに送る（回答はフォーム所有者のスプレッドシートにだけ入り、外からは見えない）。
-// 送られた問題は Claude が文法だけ整えて data/07_user.txt に足す（手動。ジャンル「投稿」を付ける）。
+// 2つの出し方（2026-12-27 本人指定「問題を直接と、答えのみを投稿してAIが問題をつくる機能」）：
+//   問題を投稿 … 問題文・答え・読みを送る。Claude が文法だけ整える。
+//   答えだけ投稿 … 答え（と任意のメモ）だけ送る。Claude が裏取りして問題文を作る。問題文の欄に「【答えのみ】メモ」を入れて見分ける。
+// どちらも毎晩の定時タスク（nightly-hayaoshi-quiz）が処理し、裏取りが通ったものだけ data/07_user.txt に足して公開する（本人の指定）。
+// どの版から送ったかは、ジャンルの欄の末尾に「［版:all|pokemon|stock］」を付けて伝える。
 const SUBMIT_URL = "https://docs.google.com/forms/d/e/1FAIpQLSexB_m447RgeWP5t8gJQqU6bRbGO9hgQ1y_ywN8swWUWByBZg/formResponse";
 const SUBMIT_FIELDS = { text: "entry.1221034603", answer: "entry.588971532", reading: "entry.885368661", accept: "entry.1858969264", genre: "entry.1758969097", name: "entry.818392278" };
-function renderSubmit() {
+const ANSWER_ONLY_MARK = "【答えのみ】";
+function renderSubmit(mode) {
   stopAll();
+  const ans = mode === "answer";
+  const tab = (m, label) => `<button class="${(m === "answer") === ans ? "" : "sub"}" data-sqmode="${m}" aria-pressed="${(m === "answer") === ans}">${label}</button>`;
   app.innerHTML = `
   <div class="card">
     <h2>問題を投稿する</h2>
-    <p class="muted">投稿された問題は、文法だけ整えてから出題に加えます（反映は不定期）。加わった問題にも、ほかの問題と同じように👎が付けられます。</p>
+    <div class="row" style="margin-bottom:8px">${tab("full", "問題を書いて投稿")}${tab("answer", "答えだけ投稿（AIが問題を作る）")}</div>
+    ${ans ? `
+    <p class="muted">答えにしてほしい言葉だけ送ってください。AI（Claude）が事実を調べて問題文を作り、毎晩まとめて出題に加えます。調べても事実を確かめられなかったものは加えません。</p>
+    <div class="row">
+      <label style="flex:1">答え（必須）<input type="text" id="sq-answer" maxlength="40" style="width:100%" placeholder="例：インビジブルゴリラ"></label>
+      <label style="flex:1">答えの読み・ひらがな（任意）<input type="text" id="sq-reading" maxlength="40" style="width:100%"></label>
+    </div>
+    <label>入れてほしい話・メモ（任意）<textarea id="sq-memo" rows="2" maxlength="200" style="width:100%" placeholder="例：前振りに「〇〇を受賞した」を入れてほしい"></textarea></label>
+    <label>ジャンル（任意）<input type="text" id="sq-genre" maxlength="20" style="width:100%"></label>` : `
+    <p class="muted">投稿された問題は、文法だけ整え、事実を確かめてから出題に加えます（毎晩まとめて反映）。加わった問題にも、ほかの問題と同じように👎が付けられます。</p>
     <ul class="muted" style="margin:6px 0 12px 1.2em;padding:0">
       <li>難しいヒントから先に書き、だんだん易しくなるように</li>
       <li>答えが一つに決まるように（同じ種類の言葉で別の答えにならないように）</li>
@@ -1489,25 +1505,36 @@ function renderSubmit() {
     <div class="row">
       <label style="flex:1">別の正解（あれば。「、」区切り）<input type="text" id="sq-accept" maxlength="80" style="width:100%"></label>
       <label style="flex:1">ジャンル（任意）<input type="text" id="sq-genre" maxlength="20" style="width:100%"></label>
-    </div>
+    </div>`}
     <label>投稿者名（任意）<input type="text" id="sq-name" maxlength="20" value="${esc(profile.name)}"></label>
     <div class="row" style="margin-top:12px"><button id="sq-send">送信する</button><button class="sub" id="back">戻る</button><span id="sq-msg" class="muted"></span></div>
   </div>`;
   $("#back").onclick = renderHome;
+  app.querySelectorAll("[data-sqmode]").forEach((b) => (b.onclick = () => { if ((b.dataset.sqmode === "answer") !== ans) renderSubmit(b.dataset.sqmode); }));
   $("#sq-send").onclick = async () => {
-    const v = (id) => $("#" + id).value.trim();
-    const d = { text: v("sq-text"), answer: v("sq-answer"), reading: toHira(v("sq-reading").normalize("NFKC")), accept: v("sq-accept"), genre: v("sq-genre"), name: v("sq-name") };
+    const v = (id) => ($("#" + id) ? $("#" + id).value.trim() : "");
     const msg = (t) => ($("#sq-msg").textContent = t);
-    if (!d.text || !d.answer || !d.reading) return msg("問題文・答え・読みは必須です");
-    if (!/^[ぁ-んー]+$/.test(d.reading)) return msg("読みはひらがなで入力してください");
-    if (norm(d.text).includes(norm(d.answer))) return msg("問題文の中に答えが入っています");
+    const reading = toHira(v("sq-reading").normalize("NFKC"));
+    const genre = (v("sq-genre") + " ［版:" + EDITION + "］").trim();
+    let d;
+    if (ans) {
+      if (!v("sq-answer")) return msg("答えは必須です");
+      if (reading && !/^[ぁ-んー]+$/.test(reading)) return msg("読みはひらがなで入力してください");
+      // フォームの必須の欄を空にしないよう、問題文の欄には目印を、読みが空なら「-」を入れる
+      d = { text: ANSWER_ONLY_MARK + v("sq-memo"), answer: v("sq-answer"), reading: reading || "-", accept: "", genre, name: v("sq-name") };
+    } else {
+      d = { text: v("sq-text"), answer: v("sq-answer"), reading, accept: v("sq-accept"), genre, name: v("sq-name") };
+      if (!d.text || !d.answer || !d.reading) return msg("問題文・答え・読みは必須です");
+      if (!/^[ぁ-んー]+$/.test(d.reading)) return msg("読みはひらがなで入力してください");
+      if (norm(d.text).includes(norm(d.answer))) return msg("問題文の中に答えが入っています");
+    }
     const body = new URLSearchParams();
     for (const [k, f] of Object.entries(SUBMIT_FIELDS)) body.append(f, d[k]);
     $("#sq-send").disabled = true; msg("送信中…");
     try {
       await fetch(SUBMIT_URL, { method: "POST", mode: "no-cors", body });
       msg("送信しました。ありがとうございます！");
-      for (const id of ["sq-text", "sq-answer", "sq-reading", "sq-accept"]) $("#" + id).value = "";
+      for (const id of ["sq-text", "sq-answer", "sq-reading", "sq-accept", "sq-memo"]) if ($("#" + id)) $("#" + id).value = "";
     } catch (e) { msg("送信できませんでした：" + e.message); }
     $("#sq-send").disabled = false;
   };
