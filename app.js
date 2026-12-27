@@ -1470,7 +1470,7 @@ function renderHome() {
 // 2つの出し方（2026-12-27 本人指定「問題を直接と、答えのみを投稿してAIが問題をつくる機能」）：
 //   問題を投稿 … 問題文・答え・読みを送る。Claude が文法だけ整える。
 //   答えだけ投稿 … 答え（と任意のメモ）だけ送る。Claude が裏取りして問題文を作る。問題文の欄に「【答えのみ】メモ」を入れて見分ける。
-// どちらも毎晩の定時タスク（nightly-hayaoshi-quiz）が処理し、裏取りが通ったものだけ data/07_user.txt に足して公開する（本人の指定）。
+// どちらも毎晩の定時タスク（nightly-hayaoshi-quiz）が下書きにし、本人が確認したものだけ data/07_user.txt に足して公開する（2026-12-27 本人の選択。命令を混ぜた投稿への対策）。
 // どの版から送ったかは、ジャンルの欄の末尾に「［版:all|pokemon|stock］」を付けて伝える。
 const SUBMIT_URL = "https://docs.google.com/forms/d/e/1FAIpQLSexB_m447RgeWP5t8gJQqU6bRbGO9hgQ1y_ywN8swWUWByBZg/formResponse";
 const SUBMIT_FIELDS = { text: "entry.1221034603", answer: "entry.588971532", reading: "entry.885368661", accept: "entry.1858969264", genre: "entry.1758969097", name: "entry.818392278" };
@@ -1484,14 +1484,14 @@ function renderSubmit(mode) {
     <h2>問題を投稿する</h2>
     <div class="row" style="margin-bottom:8px">${tab("full", "問題を書いて投稿")}${tab("answer", "答えだけ投稿（AIが問題を作る）")}</div>
     ${ans ? `
-    <p class="muted">答えにしてほしい言葉だけ送ってください。AI（Claude）が事実を調べて問題文を作り、毎晩まとめて出題に加えます。調べても事実を確かめられなかったものは加えません。</p>
+    <p class="muted">答えにしてほしい言葉だけ送ってください。AI（Claude）が事実を調べて問題文を作り、運営が確認してから出題に加えます（反映は不定期）。事実を確かめられなかったものは加えません。</p>
     <div class="row">
       <label style="flex:1">答え（必須）<input type="text" id="sq-answer" maxlength="40" style="width:100%" placeholder="例：インビジブルゴリラ"></label>
       <label style="flex:1">答えの読み・ひらがな（任意）<input type="text" id="sq-reading" maxlength="40" style="width:100%"></label>
     </div>
     <label>入れてほしい話・メモ（任意）<textarea id="sq-memo" rows="2" maxlength="200" style="width:100%" placeholder="例：前振りに「〇〇を受賞した」を入れてほしい"></textarea></label>
     <label>ジャンル（任意）<input type="text" id="sq-genre" maxlength="20" style="width:100%"></label>` : `
-    <p class="muted">投稿された問題は、文法だけ整え、事実を確かめてから出題に加えます（毎晩まとめて反映）。加わった問題にも、ほかの問題と同じように👎が付けられます。</p>
+    <p class="muted">投稿された問題は、文法だけ整え、事実を確かめ、運営が確認してから出題に加えます（反映は不定期）。加わった問題にも、ほかの問題と同じように👎が付けられます。</p>
     <ul class="muted" style="margin:6px 0 12px 1.2em;padding:0">
       <li>難しいヒントから先に書き、だんだん易しくなるように</li>
       <li>答えが一つに決まるように（同じ種類の言葉で別の答えにならないように）</li>
