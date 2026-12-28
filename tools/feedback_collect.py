@@ -14,7 +14,7 @@
 使い方:
   python tools/feedback_collect.py                          … 集めて台帳と一覧を更新（変化がなければ何も書かない）
   python tools/feedback_collect.py --set <qid> <状態> "<メモ>" … 課題の状態を記録する
-  python tools/feedback_collect.py --open                   … 未対応の課題を一覧で出す（AI が読む用）
+  python tools/feedback_collect.py --open                   … 未対応の課題を一覧で出す（AI が読む用。自由記入の文と名前は出さない）
 """
 import json, os, sys, urllib.request, datetime
 
@@ -168,16 +168,32 @@ def set_status(qid, status, note):
     print(qid, "→", STATUS[status], note)
 
 
+# サイトの「よくない理由」の選択肢（app.js の BOO_REASONS と同じ）。これ以外の文字列は数だけ数え、中身は出さない
+BOO_REASONS = ["答えが複数ありうる", "事実の誤り", "易しすぎる", "難しすぎる", "問題文が分かりにくい", "読み・選択肢がおかしい", "その他"]
+
+
 def show_open():
+    """AI が読む用の未対応一覧。
+    プレイヤーが自由に書いた文（理由の自由記入・名前）は出さない（2026-12-28 本人指定「読ませないようにする」。
+    命令を混ぜた書き込みへの対策）。自由記入は本人が ISSUES.md で読む。出すのは問題の中身・👎の数・選択肢の理由の数・自由記入の件数だけ。"""
     db = load_db()
     qmap = {q["id"]: q for q in load()}
+    unknown = 0
     for qid, it in db["issues"].items():
         if it["status"] != "open":
             continue
+        q = qmap.get(qid)
+        if not q:  # 問題IDもプレイヤー側から来る値。存在しない問題の課題は中身を出さない
+            unknown += 1
+            continue
         votes, reasons, comments = summarize(it)
-        q = qmap.get(qid, {})
-        print(json.dumps({"qid": qid, "answer": q.get("answer"), "accept": q.get("accept"), "text": texts(q) if q else None,
-                          "votes": votes, "reasons": reasons, "comments": comments, "note": it.get("note", "")}, ensure_ascii=False))
+        known = {k: v for k, v in reasons.items() if k in BOO_REASONS}
+        other = sum(v for k, v in reasons.items() if k not in BOO_REASONS)
+        print(json.dumps({"qid": qid, "answer": q.get("answer"), "accept": q.get("accept"), "text": texts(q),
+                          "votes": votes, "reasons": known, "unknown_reasons": other, "free_text_count": len(comments),
+                          "note": it.get("note", "")}, ensure_ascii=False))
+    if unknown:
+        print(json.dumps({"skipped_unknown_qid": unknown}, ensure_ascii=False))
 
 
 if __name__ == "__main__":
